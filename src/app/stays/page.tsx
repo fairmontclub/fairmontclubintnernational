@@ -1,0 +1,133 @@
+import React from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { PROPERTIES } from "@/data/properties";
+import { StaysInquiryForm } from "@/components/stays/StaysInquiryForm";
+
+export const metadata: Metadata = {
+  title: "Check Availability & Bespoke Reservations",
+  description:
+    "Explore suite rates and submit a bespoke stay request with our Aurelia Travel Curators.",
+};
+
+export default async function StaysPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    destination?: string;
+    checkIn?: string;
+    checkOut?: string;
+    adults?: string;
+    children?: string;
+    suites?: string;
+  }>;
+}) {
+  const params = await searchParams;
+  const selectedSlug = params.destination || "";
+  const matchingProperties = selectedSlug
+    ? PROPERTIES.filter((p) => p.slug === selectedSlug)
+    : PROPERTIES;
+
+  const checkIn = params.checkIn || "2027-06-12";
+  const checkOut = params.checkOut || "2027-06-16";
+  const adults = Number(params.adults || 2);
+  const children = Number(params.children || 0);
+  const suites = Number(params.suites || 1);
+
+  return (
+    <div className="pt-28 lg:pt-36 bg-white">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-12 border-b border-[#e5e2dc]">
+        <p className="eyebrow text-[#9a8468] mb-4">
+          Reservations &amp; Curated Stays
+        </p>
+        <h1 className="font-serif text-4xl sm:text-5xl font-light text-[#1a1a1a] mb-4">
+          Availability &amp; Bespoke Inquiry
+        </h1>
+        <p className="text-sm sm:text-base text-[#555555] max-w-2xl">
+          Showing indicative seasonal rates for{" "}
+          <span className="text-[#1a1a1a] font-medium">
+            {adults + children} {adults + children === 1 ? "guest" : "guests"}
+          </span>{" "}
+          across{" "}
+          <span className="text-[#1a1a1a] font-medium">
+            {suites} {suites === 1 ? "suite" : "suites"}
+          </span>{" "}
+          ({checkIn} to {checkOut}). Full live booking engine integration is scheduled for Phase 2.
+        </p>
+      </div>
+
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 grid grid-cols-1 lg:grid-cols-12 gap-14">
+        {/* Matching Sanctuaries */}
+        <div className="lg:col-span-7 space-y-8">
+          <div className="flex items-center justify-between">
+            <h2 className="font-serif text-2xl font-light text-[#1a1a1a]">
+              {selectedSlug ? "Selected Sanctuary" : "Available Portfolio"}
+            </h2>
+            {selectedSlug && (
+              <Link href="/stays" className="link-underline text-[#1a1a1a]">
+                Show All Sanctuaries
+              </Link>
+            )}
+          </div>
+
+          {matchingProperties.map((prop) => (
+            <div
+              key={prop.slug}
+              className="grid grid-cols-1 sm:grid-cols-12 border border-[#e5e2dc] bg-white"
+            >
+              <div className="sm:col-span-5 relative aspect-[4/3] sm:aspect-auto min-h-[220px] bg-[#f4f2ef]">
+                <Image
+                  src={prop.image}
+                  alt={prop.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 280px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#9a8468] mb-1.5">
+                    {prop.eyebrow}
+                  </p>
+                  <h3 className="font-serif text-2xl font-light text-[#1a1a1a] mb-2">
+                    {prop.name}
+                  </h3>
+                  <p className="text-sm text-[#555555] leading-relaxed mb-4">
+                    {prop.tagline}
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-[#e5e2dc] flex items-center justify-between gap-4">
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-[0.18em] text-[#6b6b6b]">
+                      Indicative Rate
+                    </span>
+                    <span className="font-serif text-xl text-[#1a1a1a]">
+                      ${prop.startingRateUsd.toLocaleString()} / night
+                    </span>
+                  </div>
+                  <Link
+                    href={`/destinations/${prop.slug}`}
+                    className="link-underline text-[#1a1a1a]"
+                  >
+                    View Sanctuary <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Concierge Request Form */}
+        <div className="lg:col-span-5">
+          <StaysInquiryForm
+            initialDestination={selectedSlug}
+            initialCheckIn={checkIn}
+            initialCheckOut={checkOut}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

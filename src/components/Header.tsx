@@ -1,0 +1,648 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  ArrowRight,
+  ChevronRight,
+  Globe,
+  Menu,
+  Phone,
+  Search,
+  X,
+} from "lucide-react";
+import { BrandMark } from "./BrandMark";
+import { CURRENCIES, PRIMARY_NAV, NavItem, SITE_BRAND } from "@/data/siteConfig";
+import { PROPERTIES, Region } from "@/data/properties";
+import { JOURNAL_ARTICLES } from "@/data/editorial";
+
+export function Header() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === "/";
+
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [finderOpen, setFinderOpen] = useState(false);
+  const [expandedNavId, setExpandedNavId] = useState<string | null>("hotels");
+  const [selectedCurrency, setSelectedCurrency] = useState<string>("USD");
+  const [currencyOpen, setCurrencyOpen] = useState(false);
+
+  // Discovery / Search state
+  const [query, setQuery] = useState("");
+  const [regionFilter, setRegionFilter] = useState<"All" | Region>("All");
+  const [checkIn, setCheckIn] = useState("2027-06-12");
+  const [checkOut, setCheckOut] = useState("2027-06-16");
+  const [guests, setGuests] = useState(2);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 360);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setFinderOpen(false);
+    setCurrencyOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setFinderOpen(false);
+        setCurrencyOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (menuOpen || finderOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen, finderOpen]);
+
+  const activeCategory: NavItem | undefined = useMemo(
+    () => PRIMARY_NAV.find((n) => n.id === expandedNavId),
+    [expandedNavId]
+  );
+
+  const filteredFinder = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return PROPERTIES.filter((p) => {
+      const matchRegion = regionFilter === "All" || p.region === regionFilter;
+      const matchQuery =
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.location.toLowerCase().includes(q) ||
+        p.country.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q);
+      return matchRegion && matchQuery;
+    });
+  }, [query, regionFilter]);
+
+  const handleGoToStays = (slug?: string) => {
+    const params = new URLSearchParams();
+    if (slug) params.set("destination", slug);
+    if (checkIn) params.set("checkIn", checkIn);
+    if (checkOut) params.set("checkOut", checkOut);
+    params.set("adults", String(guests));
+    params.set("suites", "1");
+    setFinderOpen(false);
+    setMenuOpen(false);
+    router.push(`/stays?${params.toString()}`);
+  };
+
+  return (
+    <>
+      {/* Top Brand Wordmark — Centered over Hero on Home (scrolls with hero), clean white bar on Subpages */}
+      {isHome ? (
+        <header className="pointer-events-none absolute top-0 left-0 right-0 z-30 flex justify-center pt-6 sm:pt-8">
+          <Link
+            href="/"
+            aria-label="Aurelia Home"
+            className="pointer-events-auto inline-flex flex-col items-center"
+          >
+            <BrandMark light showSubtitle />
+          </Link>
+        </header>
+      ) : (
+        <header className="fixed top-0 left-0 right-0 z-30 h-20 bg-white/95 backdrop-blur-md border-b border-[#e5e2dc]">
+          <div className="max-w-[1440px] mx-auto h-full px-5 sm:px-8 lg:px-12 flex items-center justify-between">
+            <Link
+              href="/"
+              className="text-[10px] uppercase tracking-[0.22em] text-[#6b6b6b] hover:text-[#0f0f0f] transition-colors hidden sm:inline-block"
+            >
+              Aurelia Home
+            </Link>
+            <Link href="/" aria-label="Aurelia Home" className="mx-auto sm:mx-0">
+              <BrandMark />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setFinderOpen(true)}
+              className="hidden sm:inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] border border-[#0f0f0f] px-4 py-2 hover:bg-[#0f0f0f] hover:text-white transition-colors cursor-pointer"
+            >
+              <Search className="w-3.5 h-3.5" /> Find Stay
+            </button>
+          </div>
+        </header>
+      )}
+
+      {/* Signature Floating Bottom-Center Pill Dock (Four Seasons Yachts style) */}
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40">
+        <div className="flex items-center gap-1.5 rounded-full bg-[#161818]/78 backdrop-blur-md border border-white/15 p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.38)] transition-all duration-500">
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(true);
+              setFinderOpen(false);
+            }}
+            aria-label="Open navigation menu"
+            className="inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white bg-white/[0.04] border border-white/25 hover:bg-white/15 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <Menu className="w-3.5 h-3.5" />
+            <span>Menu</span>
+          </button>
+
+          {(scrolled || !isHome) && (
+            <button
+              type="button"
+              onClick={() => {
+                setFinderOpen(true);
+                setMenuOpen(false);
+              }}
+              aria-label="Find my stay or voyage"
+              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white bg-white/[0.12] border border-white/15 hover:bg-white hover:text-black transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Search className="w-3.5 h-3.5" />
+              <span>Find My Stay</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Full-Screen Atmospheric Navigation Overlay */}
+      {menuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+          className="fixed inset-0 z-50 bg-[#0d100f]/96 backdrop-blur-xl text-white overflow-y-auto animate-overlay-in flex flex-col justify-between"
+        >
+          {/* Overlay Top Bar */}
+          <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 pt-7 pb-6 flex items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close navigation menu"
+              className="w-11 h-11 flex items-center justify-center text-white/85 hover:text-white transition-colors cursor-pointer"
+            >
+              <X className="w-6 h-6 stroke-[1.25]" />
+            </button>
+
+            <div className="flex items-center gap-3">
+              <Link
+                href="/stays"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-full border border-white/45 px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white hover:bg-white hover:text-black transition-colors whitespace-nowrap"
+              >
+                Inquire Now
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setFinderOpen(true);
+                }}
+                className="rounded-full bg-white text-[#0d100f] px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] hover:bg-[#e5e2dc] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Stay Finder
+              </button>
+            </div>
+          </div>
+
+          {/* Overlay Center 2-Column Content */}
+          <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 py-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center flex-1">
+            {/* Left Primary Navigation List */}
+            <nav
+              aria-label="Full screen menu"
+              className="lg:col-span-5 space-y-3 sm:space-y-4"
+            >
+              <Link
+                href="/"
+                onClick={() => setMenuOpen(false)}
+                className={`group flex items-center gap-3 text-xl sm:text-2xl font-light uppercase tracking-[0.12em] transition-opacity ${
+                  isHome ? "text-white" : "text-white/70 hover:text-white"
+                }`}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full bg-white transition-opacity ${
+                    isHome ? "opacity-100" : "opacity-0 group-hover:opacity-60"
+                  }`}
+                />
+                <span>Home</span>
+              </Link>
+
+              {PRIMARY_NAV.map((item) => {
+                const isActive = expandedNavId === item.id;
+                const isRouteActive = pathname.startsWith(item.href) && item.href !== "/";
+                return (
+                  <div key={item.id} className="space-y-2">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full bg-white transition-opacity ${
+                          isRouteActive || isActive ? "opacity-100" : "opacity-0"
+                        }`}
+                      />
+                      {item.columns ? (
+                        <button
+                          type="button"
+                          onMouseEnter={() => setExpandedNavId(item.id)}
+                          onClick={() =>
+                            setExpandedNavId(isActive ? null : item.id)
+                          }
+                          className={`flex items-center gap-2.5 text-xl sm:text-2xl font-light uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                            isActive ? "text-white" : "text-white/75 hover:text-white"
+                          }`}
+                        >
+                          <span>{item.label}</span>
+                          <ChevronRight
+                            className={`w-4 h-4 transition-transform duration-300 ${
+                              isActive ? "translate-x-1 text-white" : "text-white/50"
+                            }`}
+                          />
+                        </button>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          onClick={() => setMenuOpen(false)}
+                          className="text-xl sm:text-2xl font-light uppercase tracking-[0.12em] text-white/75 hover:text-white transition-colors"
+                        >
+                          {item.label}
+                        </Link>
+                      )}
+                    </div>
+
+                    {/* Mobile / Accordion Sublinks */}
+                    {item.columns && isActive && (
+                      <div className="lg:hidden pl-6 py-2 space-y-3 border-l border-white/15 ml-0.5">
+                        {item.columns.map((col) => (
+                          <div key={col.heading} className="space-y-1.5">
+                            <p className="text-[10px] uppercase tracking-[0.2em] text-white/45">
+                              {col.heading}
+                            </p>
+                            {col.links.map((link) => (
+                              <Link
+                                key={link.label}
+                                href={link.href}
+                                onClick={() => setMenuOpen(false)}
+                                className="block text-sm text-white/80 hover:text-white py-0.5"
+                              >
+                                {link.label}
+                              </Link>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
+
+            {/* Right Desktop Subcategory + Featured Editorial Cards */}
+            <div className="hidden lg:grid lg:col-span-7 grid-cols-12 gap-8 items-start">
+              {/* Subcategory Links */}
+              <div className="col-span-5 space-y-6 border-l border-white/12 pl-8">
+                {activeCategory?.columns ? (
+                  activeCategory.columns.map((col) => (
+                    <div key={col.heading}>
+                      <p className="text-[10px] uppercase tracking-[0.22em] text-white/45 mb-3">
+                        {col.heading}
+                      </p>
+                      <ul className="space-y-2.5">
+                        {col.links.map((sub) => (
+                          <li key={sub.label}>
+                            <Link
+                              href={sub.href}
+                              onClick={() => setMenuOpen(false)}
+                              className="text-sm text-white/80 hover:text-white transition-colors block"
+                            >
+                              {sub.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))
+                ) : (
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-white/45 mb-3">
+                      Curated Dispatches
+                    </p>
+                    <ul className="space-y-2.5">
+                      {JOURNAL_ARTICLES.slice(0, 3).map((art) => (
+                        <li key={art.slug}>
+                          <Link
+                            href={`/journal/${art.slug}`}
+                            onClick={() => setMenuOpen(false)}
+                            className="text-sm text-white/80 hover:text-white transition-colors block"
+                          >
+                            {art.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              {/* Two Featured Visual Cards (matching Four Seasons Yachts overlay) */}
+              <div className="col-span-7 grid grid-cols-2 gap-5">
+                <Link
+                  href="/destinations/amalfi-ravello"
+                  onClick={() => setMenuOpen(false)}
+                  className="group block"
+                >
+                  <div className="relative aspect-square w-full overflow-hidden bg-white/5 mb-3">
+                    <Image
+                      src="/images/dest-amalfi.jpg"
+                      alt="Aurelia Ravello Cliffside"
+                      fill
+                      sizes="260px"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/55 mb-1">
+                    Featured Sanctuary
+                  </p>
+                  <p className="font-serif text-lg text-white group-hover:text-[#dff3fb] transition-colors">
+                    Aurelia Ravello Cliffside
+                  </p>
+                </Link>
+
+                <Link
+                  href="/voyages"
+                  onClick={() => setMenuOpen(false)}
+                  className="group block"
+                >
+                  <div className="relative aspect-square w-full overflow-hidden bg-white/5 mb-3">
+                    <Image
+                      src="/images/voyage-yacht.jpg"
+                      alt="Aurelia Yachts & Private Jet"
+                      fill
+                      sizes="260px"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/55 mb-1">
+                    2027 Horizons
+                  </p>
+                  <p className="font-serif text-lg text-white group-hover:text-[#dff3fb] transition-colors">
+                    Aurelia Jet &amp; Yachts
+                  </p>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Overlay Bottom Utility Strip */}
+          <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 pb-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-white/80">
+            <div className="flex items-center gap-6">
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setFinderOpen(true);
+                }}
+                className="inline-flex items-center gap-2 hover:text-white transition-colors cursor-pointer"
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span>Search Portfolio</span>
+              </button>
+
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setCurrencyOpen((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
+                >
+                  <Globe className="w-3.5 h-3.5" />
+                  <span>{selectedCurrency}</span>
+                </button>
+                {currencyOpen && (
+                  <div className="absolute left-0 bottom-full mb-2 w-48 bg-[#161818] border border-white/20 py-1.5">
+                    {CURRENCIES.map((c) => (
+                      <button
+                        key={c.code}
+                        type="button"
+                        onClick={() => {
+                          setSelectedCurrency(c.code);
+                          setCurrencyOpen(false);
+                        }}
+                        className="w-full text-left px-4 py-2 text-[11px] hover:bg-white/10 flex justify-between cursor-pointer"
+                      >
+                        <span>{c.code}</span>
+                        <span className="text-white/55">{c.symbol}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-6">
+              <Link
+                href="/stays"
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-white/50 pb-0.5 hover:text-white transition-colors"
+              >
+                Contact Us
+              </Link>
+              <span className="inline-flex items-center gap-2 text-white/85">
+                <Phone className="w-3.5 h-3.5" />
+                <span>{SITE_BRAND.conciergePhone}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full-Screen Stay & Voyage Discovery Overlay (Four Seasons Yachts Voyage Finder inspired) */}
+      {finderOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search for your sanctuary"
+          className="fixed inset-0 z-50 bg-white text-[#0f0f0f] overflow-y-auto animate-overlay-in"
+        >
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-8">
+            <div className="flex items-center justify-between pb-6 border-b border-[#e5e2dc]">
+              <button
+                type="button"
+                onClick={() => setFinderOpen(false)}
+                aria-label="Close stay finder"
+                className="w-10 h-10 flex items-center justify-center hover:opacity-60 transition-opacity cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <BrandMark />
+              <button
+                type="button"
+                onClick={() => handleGoToStays()}
+                className="btn-luxury-dark py-2.5 px-5 cursor-pointer"
+              >
+                Full Availability
+              </button>
+            </div>
+
+            <div className="text-center py-10">
+              <p className="eyebrow text-[#8e795e] mb-2">Bespoke Discovery</p>
+              <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#0f0f0f]">
+                Search For Your Perfect Sanctuary
+              </h2>
+            </div>
+
+            {/* Underline Filter Bar matching Four Seasons Yachts Finder */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 pb-10 border-b border-[#e5e2dc]">
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.2em] text-[#666666] mb-1.5">
+                  Region
+                </label>
+                <select
+                  value={regionFilter}
+                  onChange={(e) => setRegionFilter(e.target.value as "All" | Region)}
+                  className="w-full border-b border-[#0f0f0f] bg-transparent py-2.5 text-xs uppercase tracking-[0.14em] focus:outline-none"
+                >
+                  <option value="All">All Regions</option>
+                  <option value="Europe">Europe</option>
+                  <option value="Asia-Pacific">Asia-Pacific</option>
+                  <option value="Middle East & Africa">Middle East &amp; Africa</option>
+                  <option value="Americas">Americas</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.2em] text-[#666666] mb-1.5">
+                  Search Destination
+                </label>
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Ravello, Kyoto, Maldives..."
+                  className="w-full border-b border-[#0f0f0f] bg-transparent py-2.5 text-sm focus:outline-none placeholder:text-[#999999]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.2em] text-[#666666] mb-1.5">
+                  Check-In
+                </label>
+                <input
+                  type="date"
+                  value={checkIn}
+                  onChange={(e) => setCheckIn(e.target.value)}
+                  className="w-full border-b border-[#0f0f0f] bg-transparent py-2.5 text-xs focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.2em] text-[#666666] mb-1.5">
+                  Check-Out
+                </label>
+                <input
+                  type="date"
+                  value={checkOut}
+                  min={checkIn}
+                  onChange={(e) => setCheckOut(e.target.value)}
+                  className="w-full border-b border-[#0f0f0f] bg-transparent py-2.5 text-xs focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.2em] text-[#666666] mb-1.5">
+                  Guests
+                </label>
+                <select
+                  value={guests}
+                  onChange={(e) => setGuests(Number(e.target.value))}
+                  className="w-full border-b border-[#0f0f0f] bg-transparent py-2.5 text-xs uppercase tracking-[0.14em] focus:outline-none"
+                >
+                  {[1, 2, 3, 4, 6, 8].map((n) => (
+                    <option key={n} value={n}>
+                      {n} {n === 1 ? "Guest" : "Guests"}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="py-6 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#666666]">
+              <span>{filteredFinder.length} Sanctuaries Available</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setRegionFilter("All");
+                }}
+                className="hover:text-[#0f0f0f] cursor-pointer"
+              >
+                Reset Filters
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-12">
+              {filteredFinder.map((prop) => (
+                <article
+                  key={prop.slug}
+                  className="group bg-[#f8f7f5] flex flex-col border border-[#ece9e4]"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#e5e2dc]">
+                    <Image
+                      src={prop.image}
+                      alt={prop.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 31vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    {prop.isNewOpening && (
+                      <span className="absolute top-3.5 left-3.5 rounded-full bg-white px-3.5 py-1 text-[9px] font-medium uppercase tracking-[0.2em] text-[#0f0f0f]">
+                        New Opening
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-6 flex flex-col flex-1">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#666666] mb-1">
+                      {prop.eyebrow}
+                    </p>
+                    <h3 className="font-serif text-2xl font-light text-[#0f0f0f] mb-2">
+                      {prop.name}
+                    </h3>
+                    <p className="text-xs text-[#555555] mb-5 flex-1">
+                      {prop.tagline}
+                    </p>
+                    <div className="flex items-center justify-between border border-[#d8d4cd] bg-white px-3.5 py-2.5 text-xs mb-4">
+                      <span>{prop.seasonWindow}</span>
+                      <span className="font-medium">
+                        from ${prop.startingRateUsd.toLocaleString()}/night
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <Link
+                        href={`/destinations/${prop.slug}`}
+                        onClick={() => setFinderOpen(false)}
+                        className="btn-luxury-outline py-3 text-center"
+                      >
+                        Explore
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => handleGoToStays(prop.slug)}
+                        className="btn-luxury-dark py-3 cursor-pointer inline-flex items-center justify-center gap-1.5"
+                      >
+                        Inquire <ArrowRight className="w-3 h-3" />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
