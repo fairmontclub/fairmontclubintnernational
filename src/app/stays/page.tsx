@@ -22,10 +22,17 @@ export default async function StaysPage({
     adults?: string;
     children?: string;
     suites?: string;
+    safari?: string;
+    stay?: string;
   }>;
 }) {
   const params = await searchParams;
   const selectedSlug = params.destination || "";
+  const safariPref = params.safari
+    ? params.stay
+      ? `Wildlife Safari Inquiry: ${params.safari} — ${params.stay}`
+      : `Wildlife Safari Inquiry: ${params.safari}`
+    : "";
   const matchingProperties = selectedSlug
     ? PROPERTIES.filter((p) => p.slug === selectedSlug)
     : PROPERTIES;
@@ -125,6 +132,7 @@ export default async function StaysPage({
             initialDestination={selectedSlug}
             initialCheckIn={checkIn}
             initialCheckOut={checkOut}
+            initialNotes={safariPref}
           />
         </div>
       </div>

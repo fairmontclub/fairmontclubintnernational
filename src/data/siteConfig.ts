@@ -155,7 +155,7 @@ export const PRIMARY_NAV: NavItem[] = [
         links: [
           { label: "Culinary & Dining", href: "/experiences#culinary" },
           { label: "Wellness Sanctuaries", href: "/experiences#wellness" },
-          { label: "Safari & Expeditions", href: "/experiences#expedition" },
+          { label: "Safari & Wildlife Expeditions", href: "/safari" },
           { label: "Seasonal Offers & Privileges", href: "/offers" },
         ],
       },
@@ -166,6 +166,36 @@ export const PRIMARY_NAV: NavItem[] = [
       description: "Architectural thermal baths and restorative retreats tailored to the season.",
       image: "/images/exp-wellness.jpg",
       href: "/experiences",
+    },
+  },
+  {
+    id: "safari",
+    label: "Wildlife Safari",
+    href: "/safari",
+    columns: [
+      {
+        heading: "Safari Collections",
+        links: [
+          { label: "Explore Wildlife Safari", href: "/safari", description: "India tiger reserves & African savannah lodges" },
+          { label: "Meet the Residents", href: "/safari#wildlife", description: "Lion, Bengal tiger, elephant, giraffe & zebra" },
+          { label: "Safari Lodges & Camps", href: "/safari#rooms", description: "25 handpicked properties across Kenya, Tanzania, India & Southern Africa" },
+        ],
+      },
+      {
+        heading: "Signature Experiences",
+        links: [
+          { label: "Follow the Great Migration", href: "/safari#migration" },
+          { label: "A Day in the Wild", href: "/safari#day" },
+          { label: "Night Safari Torchlight", href: "/safari#night" },
+        ],
+      },
+    ],
+    featured: {
+      eyebrow: "Exclusively Curated",
+      title: "Wildlife Safari Holidays",
+      description: "Private game drives, bush breakfasts, and luxury tented suites across India and Africa.",
+      image: "/safari/images/animals/safari1.webp",
+      href: "/safari",
     },
   },
   {
@@ -204,6 +234,7 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "Private Air Journeys", href: "/voyages#private-jet" },
       { label: "Cruise Holidays", href: "/voyages#yachts" },
+      { label: "Wildlife Safari", href: "/safari" },
       { label: "Culinary & Dining", href: "/experiences#culinary" },
       { label: "Wellness Sanctuaries", href: "/experiences#wellness" },
     ],

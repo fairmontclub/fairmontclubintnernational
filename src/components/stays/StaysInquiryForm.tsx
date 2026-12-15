@@ -8,15 +8,17 @@ export function StaysInquiryForm({
   initialDestination = "",
   initialCheckIn = "2027-06-12",
   initialCheckOut = "2027-06-16",
+  initialNotes = "",
 }: {
   initialDestination?: string;
   initialCheckIn?: string;
   initialCheckOut?: string;
+  initialNotes?: string;
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [destination, setDestination] = useState(initialDestination);
-  const [notes, setNotes] = useState("");
+  const [notes, setNotes] = useState(initialNotes);
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {

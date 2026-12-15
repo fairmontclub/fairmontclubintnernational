@@ -2,15 +2,21 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Check } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { FOOTER_COLUMNS, LANGUAGES, SITE_BRAND } from "@/data/siteConfig";
 import { validateNewsletterInput } from "@/lib/validation";
 
 export function Footer() {
+  const pathname = usePathname();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "error" | "subscribed">("idle");
   const [language, setLanguage] = useState("EN");
+
+  if (pathname.startsWith("/safari")) {
+    return null;
+  }
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();

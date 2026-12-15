@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowRight,
   ChevronRight,
+  Compass,
   Globe,
   Menu,
   Phone,
@@ -23,6 +24,7 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const isHome = pathname === "/";
+  const isSafari = pathname.startsWith("/safari");
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -112,7 +114,7 @@ export function Header() {
 
   return (
     <>
-      {/* Top Brand Wordmark — Centered over Hero on Home (scrolls with hero), clean white bar on Subpages */}
+      {/* Top Brand Wordmark — Centered over Hero on Home (scrolls with hero), clean white bar on Subpages (omitted on /safari which uses its own pill navbar) */}
       {isHome ? (
         <header className="pointer-events-none absolute top-0 left-0 right-0 z-30 flex justify-center pt-6 sm:pt-8">
           <Link
@@ -123,7 +125,7 @@ export function Header() {
             <BrandMark light showSubtitle />
           </Link>
         </header>
-      ) : (
+      ) : !isSafari ? (
         <header className="fixed top-0 left-0 right-0 z-30 h-20 bg-white/95 backdrop-blur-md border-b border-[#e5e2dc]">
           <div className="max-w-[1440px] mx-auto h-full px-5 sm:px-8 lg:px-12 flex items-center justify-between">
             <Link
@@ -144,7 +146,7 @@ export function Header() {
             </button>
           </div>
         </header>
-      )}
+      ) : null}
 
       {/* Signature Floating Bottom-Center Pill Dock */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40">
@@ -161,6 +163,19 @@ export function Header() {
             <Menu className="w-3.5 h-3.5" />
             <span>Menu</span>
           </button>
+
+          <Link
+            href="/safari"
+            aria-label="Explore Wildlife Safari"
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] border transition-colors whitespace-nowrap ${
+              isSafari
+                ? "bg-[#A8714F] text-white border-[#C79A73]/60"
+                : "text-[#f2d6be] bg-[#A8714F]/22 border-[#C79A73]/35 hover:bg-[#A8714F] hover:text-white"
+            }`}
+          >
+            <Compass className="w-3.5 h-3.5" />
+            <span>Safari</span>
+          </Link>
 
           {(scrolled || !isHome) && (
             <button
@@ -187,7 +202,7 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-50 bg-[#0d100f]/96 backdrop-blur-xl text-white overflow-y-auto animate-overlay-in flex flex-col justify-between focus:outline-none"
+          className="fixed inset-0 z-[600] bg-[#0d100f]/96 backdrop-blur-xl text-white overflow-y-auto animate-overlay-in flex flex-col justify-between focus:outline-none"
         >
           {/* Overlay Top Bar */}
           <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 pt-7 pb-6 flex items-center justify-between gap-4">
@@ -476,7 +491,7 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Search for your sanctuary"
-          className="fixed inset-0 z-50 bg-white text-[#0f0f0f] overflow-y-auto animate-overlay-in focus:outline-none"
+          className="fixed inset-0 z-[600] bg-white text-[#0f0f0f] overflow-y-auto animate-overlay-in focus:outline-none"
         >
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-8">
             <div className="flex items-center justify-between pb-6 border-b border-[#e5e2dc]">

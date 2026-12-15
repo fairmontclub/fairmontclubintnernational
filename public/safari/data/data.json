@@ -1,0 +1,2718 @@
+{
+  "amenityLabels": {
+    "wifi": "Wi-Fi",
+    "food": "Food",
+    "ac": "Air Conditioned",
+    "pool": "Swimming Pool",
+    "roomservice": "Room Service",
+    "gamedrive": "Game Drives",
+    "spa": "Spa",
+    "transfer": "Airport Transfers",
+    "bath": "Outdoor Bath"
+  },
+  "regions": [
+    {
+      "id": "kenya",
+      "name": "Kenya",
+      "tagline": "Savannah, migration & the Big Five"
+    },
+    {
+      "id": "tanzania",
+      "name": "Tanzania",
+      "tagline": "Serengeti plains & crater country"
+    },
+    {
+      "id": "india",
+      "name": "India",
+      "tagline": "Tiger reserves & jungle lodges"
+    },
+    {
+      "id": "southern-africa",
+      "name": "Southern Africa",
+      "tagline": "Deltas, deserts & private reserves"
+    }
+  ],
+  "properties": [
+    {
+      "id": "mara-river-tented-camp",
+      "name": "Mara River Tented Camp",
+      "region": "kenya",
+      "location": "Masai Mara",
+      "state": "Narok County",
+      "country": "Kenya",
+      "address": "Talek River, Masai Mara National Reserve, Narok County, Kenya",
+      "description": "Mara River Tented Camp is a handpicked Fairmont Club International safari property in Masai Mara, Kenya, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari3.webp",
+      "featured": true,
+      "accommodations": [
+        {
+          "id": "mara-river-tented-camp--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 320,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Mara River Tented Camp, set in Masai Mara. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari3.webp",
+            "/safari/images/animals/safari10.webp"
+          ]
+        },
+        {
+          "id": "mara-river-tented-camp--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 430,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Mara River Tented Camp, set in Masai Mara. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari2.webp",
+            "/safari/images/animals/safari8.webp"
+          ]
+        },
+        {
+          "id": "mara-river-tented-camp--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 575,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Mara River Tented Camp, set in Masai Mara. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari10.webp",
+            "/safari/images/animals/safari15.webp"
+          ]
+        },
+        {
+          "id": "mara-river-tented-camp--family-tent",
+          "name": "Family Tent",
+          "price": 495,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Mara River Tented Camp, set in Masai Mara. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari8.webp",
+            "/safari/images/animals/safari4.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "olare-treehouse-lodge",
+      "name": "Olare Treehouse Lodge",
+      "region": "kenya",
+      "location": "Olare Motorogi Conservancy",
+      "state": "Narok County",
+      "country": "Kenya",
+      "address": "Olare Motorogi Conservancy, off Talek Gate Road, Narok County, Kenya",
+      "description": "Olare Treehouse Lodge is a handpicked Fairmont Club International safari property in Olare Motorogi Conservancy, Kenya, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari2.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "olare-treehouse-lodge--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 620,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Olare Treehouse Lodge, set in Olare Motorogi Conservancy. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari2.webp",
+            "/safari/images/animals/safari8.webp"
+          ]
+        },
+        {
+          "id": "olare-treehouse-lodge--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 830,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Olare Treehouse Lodge, set in Olare Motorogi Conservancy. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari10.webp",
+            "/safari/images/animals/safari15.webp"
+          ]
+        },
+        {
+          "id": "olare-treehouse-lodge--family-tent",
+          "name": "Family Tent",
+          "price": 715,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Olare Treehouse Lodge, set in Olare Motorogi Conservancy. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari8.webp",
+            "/safari/images/animals/safari4.webp"
+          ]
+        },
+        {
+          "id": "olare-treehouse-lodge--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 735,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Olare Treehouse Lodge, set in Olare Motorogi Conservancy. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari15.webp",
+            "/safari/images/animals/safari17.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kilima-elephant-camp",
+      "name": "Kilima Elephant Camp",
+      "region": "kenya",
+      "location": "Amboseli",
+      "state": "Kajiado County",
+      "country": "Kenya",
+      "address": "Kimana Gate Road, Amboseli National Park, Kajiado County, Kenya",
+      "description": "Kilima Elephant Camp is a handpicked Fairmont Club International safari property in Amboseli, Kenya, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari10.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "kilima-elephant-camp--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 505,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Kilima Elephant Camp, set in Amboseli. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari10.webp",
+            "/safari/images/animals/safari15.webp"
+          ]
+        },
+        {
+          "id": "kilima-elephant-camp--family-tent",
+          "name": "Family Tent",
+          "price": 435,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Kilima Elephant Camp, set in Amboseli. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari8.webp",
+            "/safari/images/animals/safari4.webp"
+          ]
+        },
+        {
+          "id": "kilima-elephant-camp--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 450,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Kilima Elephant Camp, set in Amboseli. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari15.webp",
+            "/safari/images/animals/safari17.webp"
+          ]
+        },
+        {
+          "id": "kilima-elephant-camp--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 280,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Kilima Elephant Camp, set in Amboseli. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari4.webp",
+            "/safari/images/animals/safari3.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ewaso-riverside-lodge",
+      "name": "Ewaso Riverside Lodge",
+      "region": "kenya",
+      "location": "Samburu",
+      "state": "Samburu County",
+      "country": "Kenya",
+      "address": "Ewaso Ng'iro River, Samburu National Reserve, Samburu County, Kenya",
+      "description": "Ewaso Riverside Lodge is a handpicked Fairmont Club International safari property in Samburu, Kenya, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari8.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "ewaso-riverside-lodge--family-tent",
+          "name": "Family Tent",
+          "price": 405,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Ewaso Riverside Lodge, set in Samburu. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari8.webp",
+            "/safari/images/animals/safari4.webp"
+          ]
+        },
+        {
+          "id": "ewaso-riverside-lodge--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 415,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Ewaso Riverside Lodge, set in Samburu. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari15.webp",
+            "/safari/images/animals/safari17.webp"
+          ]
+        },
+        {
+          "id": "ewaso-riverside-lodge--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 260,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Ewaso Riverside Lodge, set in Samburu. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari4.webp",
+            "/safari/images/animals/safari3.webp"
+          ]
+        },
+        {
+          "id": "ewaso-riverside-lodge--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 350,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Ewaso Riverside Lodge, set in Samburu. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari17.webp",
+            "/safari/images/animals/safari2.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ol-pejeta-plains-camp",
+      "name": "Ol Pejeta Plains Camp",
+      "region": "kenya",
+      "location": "Laikipia",
+      "state": "Laikipia County",
+      "country": "Kenya",
+      "address": "Ol Pejeta Conservancy, Nanyuki, Laikipia County, Kenya",
+      "description": "Ol Pejeta Plains Camp is a handpicked Fairmont Club International safari property in Laikipia, Kenya, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari15.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "ol-pejeta-plains-camp--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 480,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Ol Pejeta Plains Camp, set in Laikipia. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari15.webp",
+            "/safari/images/animals/safari17.webp"
+          ]
+        },
+        {
+          "id": "ol-pejeta-plains-camp--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 300,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Ol Pejeta Plains Camp, set in Laikipia. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari4.webp",
+            "/safari/images/animals/safari3.webp"
+          ]
+        },
+        {
+          "id": "ol-pejeta-plains-camp--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 405,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Ol Pejeta Plains Camp, set in Laikipia. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari17.webp",
+            "/safari/images/animals/safari2.webp"
+          ]
+        },
+        {
+          "id": "ol-pejeta-plains-camp--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 540,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Ol Pejeta Plains Camp, set in Laikipia. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari3.webp",
+            "/safari/images/animals/safari10.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "red-earth-safari-lodge",
+      "name": "Red Earth Safari Lodge",
+      "region": "kenya",
+      "location": "Tsavo East",
+      "state": "Taita-Taveta County",
+      "country": "Kenya",
+      "address": "Voi Gate, Tsavo East National Park, Taita-Taveta County, Kenya",
+      "description": "Red Earth Safari Lodge is a handpicked Fairmont Club International safari property in Tsavo East, Kenya, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari4.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "red-earth-safari-lodge--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 210,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Red Earth Safari Lodge, set in Tsavo East. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari4.webp",
+            "/safari/images/animals/safari3.webp"
+          ]
+        },
+        {
+          "id": "red-earth-safari-lodge--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 285,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Red Earth Safari Lodge, set in Tsavo East. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari17.webp",
+            "/safari/images/animals/safari2.webp"
+          ]
+        },
+        {
+          "id": "red-earth-safari-lodge--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 380,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Red Earth Safari Lodge, set in Tsavo East. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari3.webp",
+            "/safari/images/animals/safari10.webp"
+          ]
+        },
+        {
+          "id": "red-earth-safari-lodge--family-tent",
+          "name": "Family Tent",
+          "price": 325,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Red Earth Safari Lodge, set in Tsavo East. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari2.webp",
+            "/safari/images/animals/safari8.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "naivasha-lakeside-house",
+      "name": "Naivasha Lakeside House",
+      "region": "kenya",
+      "location": "Lake Naivasha",
+      "state": "Nakuru County",
+      "country": "Kenya",
+      "address": "Moi South Lake Road, Naivasha, Nakuru County, Kenya",
+      "description": "Naivasha Lakeside House is a handpicked Fairmont Club International safari property in Lake Naivasha, Kenya, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari17.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "naivasha-lakeside-house--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 255,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Naivasha Lakeside House, set in Lake Naivasha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari17.webp",
+            "/safari/images/animals/safari2.webp"
+          ]
+        },
+        {
+          "id": "naivasha-lakeside-house--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 340,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Naivasha Lakeside House, set in Lake Naivasha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari3.webp",
+            "/safari/images/animals/safari10.webp"
+          ]
+        },
+        {
+          "id": "naivasha-lakeside-house--family-tent",
+          "name": "Family Tent",
+          "price": 295,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Naivasha Lakeside House, set in Lake Naivasha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari2.webp",
+            "/safari/images/animals/safari8.webp"
+          ]
+        },
+        {
+          "id": "naivasha-lakeside-house--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 305,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Naivasha Lakeside House, set in Lake Naivasha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari10.webp",
+            "/safari/images/animals/safari15.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serengeti-sky-lodge",
+      "name": "Serengeti Sky Lodge",
+      "region": "tanzania",
+      "location": "Central Serengeti",
+      "state": "Mara Region",
+      "country": "Tanzania",
+      "address": "Seronera Valley, Serengeti National Park, Mara Region, Tanzania",
+      "description": "Serengeti Sky Lodge is a handpicked Fairmont Club International safari property in Central Serengeti, Tanzania, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari3.webp",
+      "featured": true,
+      "accommodations": [
+        {
+          "id": "serengeti-sky-lodge--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 755,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Serengeti Sky Lodge, set in Central Serengeti. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari3.webp",
+            "/safari/images/animals/safari10.webp"
+          ]
+        },
+        {
+          "id": "serengeti-sky-lodge--family-tent",
+          "name": "Family Tent",
+          "price": 650,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Serengeti Sky Lodge, set in Central Serengeti. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari2.webp",
+            "/safari/images/animals/safari8.webp"
+          ]
+        },
+        {
+          "id": "serengeti-sky-lodge--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 670,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Serengeti Sky Lodge, set in Central Serengeti. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari10.webp",
+            "/safari/images/animals/safari15.webp"
+          ]
+        },
+        {
+          "id": "serengeti-sky-lodge--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 420,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Serengeti Sky Lodge, set in Central Serengeti. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari8.webp",
+            "/safari/images/animals/safari4.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crater-rim-house",
+      "name": "Crater Rim House",
+      "region": "tanzania",
+      "location": "Ngorongoro",
+      "state": "Arusha Region",
+      "country": "Tanzania",
+      "address": "Ngorongoro Crater Rim, Ngorongoro Conservation Area, Arusha Region, Tanzania",
+      "description": "Crater Rim House is a handpicked Fairmont Club International safari property in Ngorongoro, Tanzania, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari2.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "crater-rim-house--family-tent",
+          "name": "Family Tent",
+          "price": 745,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Crater Rim House, set in Ngorongoro. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari2.webp",
+            "/safari/images/animals/safari8.webp"
+          ]
+        },
+        {
+          "id": "crater-rim-house--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 770,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Crater Rim House, set in Ngorongoro. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari10.webp",
+            "/safari/images/animals/safari15.webp"
+          ]
+        },
+        {
+          "id": "crater-rim-house--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 480,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Crater Rim House, set in Ngorongoro. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari8.webp",
+            "/safari/images/animals/safari4.webp"
+          ]
+        },
+        {
+          "id": "crater-rim-house--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 650,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Crater Rim House, set in Ngorongoro. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari15.webp",
+            "/safari/images/animals/safari17.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baobab-valley-camp",
+      "name": "Baobab Valley Camp",
+      "region": "tanzania",
+      "location": "Tarangire",
+      "state": "Manyara Region",
+      "country": "Tanzania",
+      "address": "Tarangire River, Tarangire National Park, Manyara Region, Tanzania",
+      "description": "Baobab Valley Camp is a handpicked Fairmont Club International safari property in Tarangire, Tanzania, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari10.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "baobab-valley-camp--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 400,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Baobab Valley Camp, set in Tarangire. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari10.webp",
+            "/safari/images/animals/safari15.webp"
+          ]
+        },
+        {
+          "id": "baobab-valley-camp--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 250,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Baobab Valley Camp, set in Tarangire. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari8.webp",
+            "/safari/images/animals/safari4.webp"
+          ]
+        },
+        {
+          "id": "baobab-valley-camp--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 340,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Baobab Valley Camp, set in Tarangire. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari15.webp",
+            "/safari/images/animals/safari17.webp"
+          ]
+        },
+        {
+          "id": "baobab-valley-camp--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 450,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Baobab Valley Camp, set in Tarangire. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari4.webp",
+            "/safari/images/animals/safari3.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruaha-river-lodge",
+      "name": "Ruaha River Lodge",
+      "region": "tanzania",
+      "location": "Ruaha",
+      "state": "Iringa Region",
+      "country": "Tanzania",
+      "address": "Great Ruaha River, Ruaha National Park, Iringa Region, Tanzania",
+      "description": "Ruaha River Lodge is a handpicked Fairmont Club International safari property in Ruaha, Tanzania, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari8.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "ruaha-river-lodge--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 270,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Ruaha River Lodge, set in Ruaha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari8.webp",
+            "/safari/images/animals/safari4.webp"
+          ]
+        },
+        {
+          "id": "ruaha-river-lodge--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 365,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Ruaha River Lodge, set in Ruaha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari15.webp",
+            "/safari/images/animals/safari17.webp"
+          ]
+        },
+        {
+          "id": "ruaha-river-lodge--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 485,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Ruaha River Lodge, set in Ruaha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari4.webp",
+            "/safari/images/animals/safari3.webp"
+          ]
+        },
+        {
+          "id": "ruaha-river-lodge--family-tent",
+          "name": "Family Tent",
+          "price": 420,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Ruaha River Lodge, set in Ruaha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari17.webp",
+            "/safari/images/animals/safari2.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manyara-treetops",
+      "name": "Manyara Treetops",
+      "region": "tanzania",
+      "location": "Lake Manyara",
+      "state": "Manyara Region",
+      "country": "Tanzania",
+      "address": "Mto wa Mbu, Lake Manyara National Park, Manyara Region, Tanzania",
+      "description": "Manyara Treetops is a handpicked Fairmont Club International safari property in Lake Manyara, Tanzania, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari15.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "manyara-treetops--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 310,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Manyara Treetops, set in Lake Manyara. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari15.webp",
+            "/safari/images/animals/safari17.webp"
+          ]
+        },
+        {
+          "id": "manyara-treetops--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 415,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Manyara Treetops, set in Lake Manyara. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari4.webp",
+            "/safari/images/animals/safari3.webp"
+          ]
+        },
+        {
+          "id": "manyara-treetops--family-tent",
+          "name": "Family Tent",
+          "price": 355,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Manyara Treetops, set in Lake Manyara. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari17.webp",
+            "/safari/images/animals/safari2.webp"
+          ]
+        },
+        {
+          "id": "manyara-treetops--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 370,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Manyara Treetops, set in Lake Manyara. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari3.webp",
+            "/safari/images/animals/safari10.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rufiji-riverside-camp",
+      "name": "Rufiji Riverside Camp",
+      "region": "tanzania",
+      "location": "Nyerere (Selous)",
+      "state": "Pwani Region",
+      "country": "Tanzania",
+      "address": "Rufiji River, Nyerere National Park, Pwani Region, Tanzania",
+      "description": "Rufiji Riverside Camp is a handpicked Fairmont Club International safari property in Nyerere (Selous), Tanzania, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari4.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "rufiji-riverside-camp--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 520,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Rufiji Riverside Camp, set in Nyerere (Selous). Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari4.webp",
+            "/safari/images/animals/safari3.webp"
+          ]
+        },
+        {
+          "id": "rufiji-riverside-camp--family-tent",
+          "name": "Family Tent",
+          "price": 450,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Rufiji Riverside Camp, set in Nyerere (Selous). Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari17.webp",
+            "/safari/images/animals/safari2.webp"
+          ]
+        },
+        {
+          "id": "rufiji-riverside-camp--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 465,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Rufiji Riverside Camp, set in Nyerere (Selous). Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari3.webp",
+            "/safari/images/animals/safari10.webp"
+          ]
+        },
+        {
+          "id": "rufiji-riverside-camp--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 290,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Rufiji Riverside Camp, set in Nyerere (Selous). Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari2.webp",
+            "/safari/images/animals/safari8.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aravalli-tiger-retreat",
+      "name": "Aravalli Tiger Retreat",
+      "region": "india",
+      "location": "Ranthambore",
+      "state": "Rajasthan",
+      "country": "India",
+      "address": "Ranthambore Road, Sawai Madhopur, Rajasthan, India",
+      "description": "Aravalli Tiger Retreat is a handpicked Fairmont Club International safari property in Ranthambore, India, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari6.webp",
+      "featured": true,
+      "accommodations": [
+        {
+          "id": "aravalli-tiger-retreat--family-lodge-room",
+          "name": "Family Lodge Room",
+          "price": 225,
+          "beds": 2,
+          "guests": 4,
+          "size": "64 m²",
+          "description": "A family lodge room at Aravalli Tiger Retreat, set in Ranthambore. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari6.webp",
+            "/safari/images/animals/safari1.webp"
+          ]
+        },
+        {
+          "id": "aravalli-tiger-retreat--machan-treehouse",
+          "name": "Machan Treehouse",
+          "price": 195,
+          "beds": 1,
+          "guests": 2,
+          "size": "44 m²",
+          "description": "A machan treehouse at Aravalli Tiger Retreat, set in Ranthambore. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari6.webp"
+          ]
+        },
+        {
+          "id": "aravalli-tiger-retreat--jungle-cottage",
+          "name": "Jungle Cottage",
+          "price": 150,
+          "beds": 1,
+          "guests": 2,
+          "size": "38 m²",
+          "description": "A jungle cottage at Aravalli Tiger Retreat, set in Ranthambore. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari1.webp",
+            "/safari/images/animals/safari12.webp"
+          ]
+        },
+        {
+          "id": "aravalli-tiger-retreat--heritage-suite",
+          "name": "Heritage Suite",
+          "price": 210,
+          "beds": 1,
+          "guests": 2,
+          "size": "56 m²",
+          "description": "A heritage suite at Aravalli Tiger Retreat, set in Ranthambore. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari6.webp",
+            "/safari/images/animals/safari1.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ramganga-forest-house",
+      "name": "Ramganga Forest House",
+      "region": "india",
+      "location": "Jim Corbett",
+      "state": "Uttarakhand",
+      "country": "India",
+      "address": "Dhikuli, Ramnagar, Nainital District, Uttarakhand, India",
+      "description": "Ramganga Forest House is a handpicked Fairmont Club International safari property in Jim Corbett, India, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari12.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "ramganga-forest-house--machan-treehouse",
+          "name": "Machan Treehouse",
+          "price": 170,
+          "beds": 1,
+          "guests": 2,
+          "size": "44 m²",
+          "description": "A machan treehouse at Ramganga Forest House, set in Jim Corbett. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari6.webp"
+          ]
+        },
+        {
+          "id": "ramganga-forest-house--jungle-cottage",
+          "name": "Jungle Cottage",
+          "price": 130,
+          "beds": 1,
+          "guests": 2,
+          "size": "38 m²",
+          "description": "A jungle cottage at Ramganga Forest House, set in Jim Corbett. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari1.webp",
+            "/safari/images/animals/safari12.webp"
+          ]
+        },
+        {
+          "id": "ramganga-forest-house--heritage-suite",
+          "name": "Heritage Suite",
+          "price": 180,
+          "beds": 1,
+          "guests": 2,
+          "size": "56 m²",
+          "description": "A heritage suite at Ramganga Forest House, set in Jim Corbett. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari6.webp",
+            "/safari/images/animals/safari1.webp"
+          ]
+        },
+        {
+          "id": "ramganga-forest-house--forest-pool-villa",
+          "name": "Forest Pool Villa",
+          "price": 245,
+          "beds": 1,
+          "guests": 2,
+          "size": "80 m²",
+          "description": "A forest pool villa at Ramganga Forest House, set in Jim Corbett. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "spa"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari6.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanha-meadows-lodge",
+      "name": "Kanha Meadows Lodge",
+      "region": "india",
+      "location": "Kanha",
+      "state": "Madhya Pradesh",
+      "country": "India",
+      "address": "Mukki Gate, Kanha National Park, Balaghat District, Madhya Pradesh, India",
+      "description": "Kanha Meadows Lodge is a handpicked Fairmont Club International safari property in Kanha, India, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari1.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "kanha-meadows-lodge--jungle-cottage",
+          "name": "Jungle Cottage",
+          "price": 140,
+          "beds": 1,
+          "guests": 2,
+          "size": "38 m²",
+          "description": "A jungle cottage at Kanha Meadows Lodge, set in Kanha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari1.webp",
+            "/safari/images/animals/safari12.webp"
+          ]
+        },
+        {
+          "id": "kanha-meadows-lodge--heritage-suite",
+          "name": "Heritage Suite",
+          "price": 195,
+          "beds": 1,
+          "guests": 2,
+          "size": "56 m²",
+          "description": "A heritage suite at Kanha Meadows Lodge, set in Kanha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari6.webp",
+            "/safari/images/animals/safari1.webp"
+          ]
+        },
+        {
+          "id": "kanha-meadows-lodge--forest-pool-villa",
+          "name": "Forest Pool Villa",
+          "price": 265,
+          "beds": 1,
+          "guests": 2,
+          "size": "80 m²",
+          "description": "A forest pool villa at Kanha Meadows Lodge, set in Kanha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "spa"
+          ],
+          "images": [
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari6.webp"
+          ]
+        },
+        {
+          "id": "kanha-meadows-lodge--family-lodge-room",
+          "name": "Family Lodge Room",
+          "price": 210,
+          "beds": 2,
+          "guests": 4,
+          "size": "64 m²",
+          "description": "A family lodge room at Kanha Meadows Lodge, set in Kanha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari1.webp",
+            "/safari/images/animals/safari12.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bandhavgarh-fort-camp",
+      "name": "Bandhavgarh Fort Camp",
+      "region": "india",
+      "location": "Bandhavgarh",
+      "state": "Madhya Pradesh",
+      "country": "India",
+      "address": "Tala Village, Bandhavgarh National Park, Umaria District, Madhya Pradesh, India",
+      "description": "Bandhavgarh Fort Camp is a handpicked Fairmont Club International safari property in Bandhavgarh, India, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari6.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "bandhavgarh-fort-camp--heritage-suite",
+          "name": "Heritage Suite",
+          "price": 190,
+          "beds": 1,
+          "guests": 2,
+          "size": "56 m²",
+          "description": "A heritage suite at Bandhavgarh Fort Camp, set in Bandhavgarh. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari6.webp",
+            "/safari/images/animals/safari1.webp"
+          ]
+        },
+        {
+          "id": "bandhavgarh-fort-camp--forest-pool-villa",
+          "name": "Forest Pool Villa",
+          "price": 255,
+          "beds": 1,
+          "guests": 2,
+          "size": "80 m²",
+          "description": "A forest pool villa at Bandhavgarh Fort Camp, set in Bandhavgarh. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "spa"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari6.webp"
+          ]
+        },
+        {
+          "id": "bandhavgarh-fort-camp--family-lodge-room",
+          "name": "Family Lodge Room",
+          "price": 200,
+          "beds": 2,
+          "guests": 4,
+          "size": "64 m²",
+          "description": "A family lodge room at Bandhavgarh Fort Camp, set in Bandhavgarh. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari1.webp",
+            "/safari/images/animals/safari12.webp"
+          ]
+        },
+        {
+          "id": "bandhavgarh-fort-camp--machan-treehouse",
+          "name": "Machan Treehouse",
+          "price": 175,
+          "beds": 1,
+          "guests": 2,
+          "size": "44 m²",
+          "description": "A machan treehouse at Bandhavgarh Fort Camp, set in Bandhavgarh. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari6.webp",
+            "/safari/images/animals/safari1.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brahmaputra-grassland-lodge",
+      "name": "Brahmaputra Grassland Lodge",
+      "region": "india",
+      "location": "Kaziranga",
+      "state": "Assam",
+      "country": "India",
+      "address": "Kohora, Kaziranga National Park, Golaghat District, Assam, India",
+      "description": "Brahmaputra Grassland Lodge is a handpicked Fairmont Club International safari property in Kaziranga, India, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari12.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "brahmaputra-grassland-lodge--forest-pool-villa",
+          "name": "Forest Pool Villa",
+          "price": 230,
+          "beds": 1,
+          "guests": 2,
+          "size": "80 m²",
+          "description": "A forest pool villa at Brahmaputra Grassland Lodge, set in Kaziranga. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "spa"
+          ],
+          "images": [
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari6.webp"
+          ]
+        },
+        {
+          "id": "brahmaputra-grassland-lodge--family-lodge-room",
+          "name": "Family Lodge Room",
+          "price": 180,
+          "beds": 2,
+          "guests": 4,
+          "size": "64 m²",
+          "description": "A family lodge room at Brahmaputra Grassland Lodge, set in Kaziranga. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari1.webp",
+            "/safari/images/animals/safari12.webp"
+          ]
+        },
+        {
+          "id": "brahmaputra-grassland-lodge--machan-treehouse",
+          "name": "Machan Treehouse",
+          "price": 155,
+          "beds": 1,
+          "guests": 2,
+          "size": "44 m²",
+          "description": "A machan treehouse at Brahmaputra Grassland Lodge, set in Kaziranga. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari6.webp",
+            "/safari/images/animals/safari1.webp"
+          ]
+        },
+        {
+          "id": "brahmaputra-grassland-lodge--jungle-cottage",
+          "name": "Jungle Cottage",
+          "price": 120,
+          "beds": 1,
+          "guests": 2,
+          "size": "38 m²",
+          "description": "A jungle cottage at Brahmaputra Grassland Lodge, set in Kaziranga. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari6.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gir-lion-lodge",
+      "name": "Gir Lion Lodge",
+      "region": "india",
+      "location": "Sasan Gir",
+      "state": "Gujarat",
+      "country": "India",
+      "address": "Sasan Gir, Gir National Park, Junagadh District, Gujarat, India",
+      "description": "Gir Lion Lodge is a handpicked Fairmont Club International safari property in Sasan Gir, India, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari1.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "gir-lion-lodge--family-lodge-room",
+          "name": "Family Lodge Room",
+          "price": 190,
+          "beds": 2,
+          "guests": 4,
+          "size": "64 m²",
+          "description": "A family lodge room at Gir Lion Lodge, set in Sasan Gir. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari1.webp",
+            "/safari/images/animals/safari12.webp"
+          ]
+        },
+        {
+          "id": "gir-lion-lodge--machan-treehouse",
+          "name": "Machan Treehouse",
+          "price": 160,
+          "beds": 1,
+          "guests": 2,
+          "size": "44 m²",
+          "description": "A machan treehouse at Gir Lion Lodge, set in Sasan Gir. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari6.webp",
+            "/safari/images/animals/safari1.webp"
+          ]
+        },
+        {
+          "id": "gir-lion-lodge--jungle-cottage",
+          "name": "Jungle Cottage",
+          "price": 125,
+          "beds": 1,
+          "guests": 2,
+          "size": "38 m²",
+          "description": "A jungle cottage at Gir Lion Lodge, set in Sasan Gir. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari6.webp"
+          ]
+        },
+        {
+          "id": "gir-lion-lodge--heritage-suite",
+          "name": "Heritage Suite",
+          "price": 175,
+          "beds": 1,
+          "guests": 2,
+          "size": "56 m²",
+          "description": "A heritage suite at Gir Lion Lodge, set in Sasan Gir. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari1.webp",
+            "/safari/images/animals/safari12.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pench-jungle-camp",
+      "name": "Pench Jungle Camp",
+      "region": "india",
+      "location": "Pench",
+      "state": "Madhya Pradesh",
+      "country": "India",
+      "address": "Turia Gate, Pench National Park, Seoni District, Madhya Pradesh, India",
+      "description": "Pench Jungle Camp is a handpicked Fairmont Club International safari property in Pench, India, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari6.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "pench-jungle-camp--machan-treehouse",
+          "name": "Machan Treehouse",
+          "price": 145,
+          "beds": 1,
+          "guests": 2,
+          "size": "44 m²",
+          "description": "A machan treehouse at Pench Jungle Camp, set in Pench. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari6.webp",
+            "/safari/images/animals/safari1.webp"
+          ]
+        },
+        {
+          "id": "pench-jungle-camp--jungle-cottage",
+          "name": "Jungle Cottage",
+          "price": 110,
+          "beds": 1,
+          "guests": 2,
+          "size": "38 m²",
+          "description": "A jungle cottage at Pench Jungle Camp, set in Pench. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari6.webp"
+          ]
+        },
+        {
+          "id": "pench-jungle-camp--heritage-suite",
+          "name": "Heritage Suite",
+          "price": 155,
+          "beds": 1,
+          "guests": 2,
+          "size": "56 m²",
+          "description": "A heritage suite at Pench Jungle Camp, set in Pench. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari1.webp",
+            "/safari/images/animals/safari12.webp"
+          ]
+        },
+        {
+          "id": "pench-jungle-camp--forest-pool-villa",
+          "name": "Forest Pool Villa",
+          "price": 210,
+          "beds": 1,
+          "guests": 2,
+          "size": "80 m²",
+          "description": "A forest pool villa at Pench Jungle Camp, set in Pench. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "spa"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari6.webp",
+            "/safari/images/animals/safari1.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sabi-sands-lodge",
+      "name": "Sabi Sands Lodge",
+      "region": "southern-africa",
+      "location": "Kruger",
+      "state": "Mpumalanga",
+      "country": "South Africa",
+      "address": "Sabi Sand Game Reserve, bordering Kruger National Park, Mpumalanga, South Africa",
+      "description": "Sabi Sands Lodge is a handpicked Fairmont Club International safari property in Kruger, South Africa, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari17.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "sabi-sands-lodge--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 520,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Sabi Sands Lodge, set in Kruger. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari17.webp",
+            "/safari/images/animals/safari2.webp"
+          ]
+        },
+        {
+          "id": "sabi-sands-lodge--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 700,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Sabi Sands Lodge, set in Kruger. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari3.webp",
+            "/safari/images/animals/safari10.webp"
+          ]
+        },
+        {
+          "id": "sabi-sands-lodge--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 935,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Sabi Sands Lodge, set in Kruger. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari2.webp",
+            "/safari/images/animals/safari8.webp"
+          ]
+        },
+        {
+          "id": "sabi-sands-lodge--family-tent",
+          "name": "Family Tent",
+          "price": 805,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Sabi Sands Lodge, set in Kruger. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari10.webp",
+            "/safari/images/animals/safari15.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "okavango-delta-camp",
+      "name": "Okavango Delta Camp",
+      "region": "southern-africa",
+      "location": "Okavango Delta",
+      "state": "North-West District",
+      "country": "Botswana",
+      "address": "Moremi Game Reserve, Okavango Delta, North-West District, Botswana",
+      "description": "Okavango Delta Camp is a handpicked Fairmont Club International safari property in Okavango Delta, Botswana, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari3.webp",
+      "featured": true,
+      "accommodations": [
+        {
+          "id": "okavango-delta-camp--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 755,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Okavango Delta Camp, set in Okavango Delta. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari3.webp",
+            "/safari/images/animals/safari10.webp"
+          ]
+        },
+        {
+          "id": "okavango-delta-camp--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 1010,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Okavango Delta Camp, set in Okavango Delta. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari2.webp",
+            "/safari/images/animals/safari8.webp"
+          ]
+        },
+        {
+          "id": "okavango-delta-camp--family-tent",
+          "name": "Family Tent",
+          "price": 870,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Okavango Delta Camp, set in Okavango Delta. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari10.webp",
+            "/safari/images/animals/safari15.webp"
+          ]
+        },
+        {
+          "id": "okavango-delta-camp--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 895,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Okavango Delta Camp, set in Okavango Delta. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari8.webp",
+            "/safari/images/animals/safari4.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chobe-riverfront-lodge",
+      "name": "Chobe Riverfront Lodge",
+      "region": "southern-africa",
+      "location": "Chobe",
+      "state": "Chobe District",
+      "country": "Botswana",
+      "address": "Chobe Riverfront, Kasane, Chobe District, Botswana",
+      "description": "Chobe Riverfront Lodge is a handpicked Fairmont Club International safari property in Chobe, Botswana, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari2.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "chobe-riverfront-lodge--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 610,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Chobe Riverfront Lodge, set in Chobe. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari2.webp",
+            "/safari/images/animals/safari8.webp"
+          ]
+        },
+        {
+          "id": "chobe-riverfront-lodge--family-tent",
+          "name": "Family Tent",
+          "price": 525,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Chobe Riverfront Lodge, set in Chobe. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari9.webp",
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari10.webp",
+            "/safari/images/animals/safari15.webp"
+          ]
+        },
+        {
+          "id": "chobe-riverfront-lodge--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 545,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Chobe Riverfront Lodge, set in Chobe. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari8.webp",
+            "/safari/images/animals/safari4.webp"
+          ]
+        },
+        {
+          "id": "chobe-riverfront-lodge--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 340,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Chobe Riverfront Lodge, set in Chobe. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari15.webp",
+            "/safari/images/animals/safari17.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etosha-salt-pan-lodge",
+      "name": "Etosha Salt Pan Lodge",
+      "region": "southern-africa",
+      "location": "Etosha",
+      "state": "Kunene Region",
+      "country": "Namibia",
+      "address": "Andersson Gate, Etosha National Park, Kunene Region, Namibia",
+      "description": "Etosha Salt Pan Lodge is a handpicked Fairmont Club International safari property in Etosha, Namibia, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari10.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "etosha-salt-pan-lodge--family-tent",
+          "name": "Family Tent",
+          "price": 405,
+          "beds": 2,
+          "guests": 4,
+          "size": "84 m²",
+          "description": "A family tent at Etosha Salt Pan Lodge, set in Etosha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "pool",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari7.webp",
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari10.webp",
+            "/safari/images/animals/safari15.webp"
+          ]
+        },
+        {
+          "id": "etosha-salt-pan-lodge--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 415,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Etosha Salt Pan Lodge, set in Etosha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari8.webp",
+            "/safari/images/animals/safari4.webp"
+          ]
+        },
+        {
+          "id": "etosha-salt-pan-lodge--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 260,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Etosha Salt Pan Lodge, set in Etosha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari15.webp",
+            "/safari/images/animals/safari17.webp"
+          ]
+        },
+        {
+          "id": "etosha-salt-pan-lodge--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 350,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Etosha Salt Pan Lodge, set in Etosha. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari4.webp",
+            "/safari/images/animals/safari3.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luangwa-valley-camp",
+      "name": "Luangwa Valley Camp",
+      "region": "southern-africa",
+      "location": "South Luangwa",
+      "state": "Eastern Province",
+      "country": "Zambia",
+      "address": "Mfuwe, South Luangwa National Park, Eastern Province, Zambia",
+      "description": "Luangwa Valley Camp is a handpicked Fairmont Club International safari property in South Luangwa, Zambia, combining comfortable rooms with private game viewing and attentive local guides.",
+      "image": "/safari/images/animals/safari8.webp",
+      "featured": false,
+      "accommodations": [
+        {
+          "id": "luangwa-valley-camp--honeymoon-treehouse",
+          "name": "Honeymoon Treehouse",
+          "price": 480,
+          "beds": 1,
+          "guests": 2,
+          "size": "58 m²",
+          "description": "A honeymoon treehouse at Luangwa Valley Camp, set in South Luangwa. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "spa",
+            "roomservice",
+            "bath"
+          ],
+          "images": [
+            "/safari/images/animals/safari16.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari8.webp",
+            "/safari/images/animals/safari4.webp"
+          ]
+        },
+        {
+          "id": "luangwa-valley-camp--classic-safari-tent",
+          "name": "Classic Safari Tent",
+          "price": 300,
+          "beds": 1,
+          "guests": 2,
+          "size": "42 m²",
+          "description": "A classic safari tent at Luangwa Valley Camp, set in South Luangwa. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "gamedrive",
+            "roomservice",
+            "transfer"
+          ],
+          "images": [
+            "/safari/images/animals/safari12.webp",
+            "/safari/images/animals/safari5.webp",
+            "/safari/images/animals/safari15.webp",
+            "/safari/images/animals/safari17.webp"
+          ]
+        },
+        {
+          "id": "luangwa-valley-camp--luxury-tented-suite",
+          "name": "Luxury Tented Suite",
+          "price": 405,
+          "beds": 1,
+          "guests": 2,
+          "size": "65 m²",
+          "description": "A luxury tented suite at Luangwa Valley Camp, set in South Luangwa. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "gamedrive",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari11.webp",
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari4.webp",
+            "/safari/images/animals/safari3.webp"
+          ]
+        },
+        {
+          "id": "luangwa-valley-camp--plunge-pool-villa",
+          "name": "Plunge-Pool Villa",
+          "price": 540,
+          "beds": 1,
+          "guests": 2,
+          "size": "90 m²",
+          "description": "A plunge-pool villa at Luangwa Valley Camp, set in South Luangwa. Wake to the sounds of the wild, enjoy guided game viewing with expert naturalists, and return each evening to warm hospitality and dinner under the stars.",
+          "amenities": [
+            "wifi",
+            "food",
+            "ac",
+            "pool",
+            "roomservice"
+          ],
+          "images": [
+            "/safari/images/animals/safari14.webp",
+            "/safari/images/animals/safari13.webp",
+            "/safari/images/animals/safari17.webp",
+            "/safari/images/animals/safari2.webp"
+          ]
+        }
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Janvi kapoor",
+      "when": "5 months ago",
+      "rating": 5,
+      "source": "Google",
+      "title": "Exceptional stay at The Machan, Lonavala with Fairmont Club International",
+      "text": "We had an incredible experience at The Machan, Lonavala, arranged by Fairmont Club International. From start to finish, everything was perfectly managed, making our trip truly memorable. The room was absolutely amazing—spacious, comfortable, well-maintained, and thoughtfully designed to blend with nature. The food was equally outstanding, with delicious options and excellent quality throughout our stay. The highlight of the trip was the breathtaking view. Waking up to the stunning greenery and peaceful surroundings was an unforgettable experience. A big thank you to Fairmont Club International for their excellent arrangements and seamless service. Highly recommended for anyone looking for a relaxing and luxurious vacation experience!",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "Deepak Singh",
+      "when": "11 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "I went for a dubai trip it was very good and amazing we stayed in hyatt regency thanks to reservation team Rishab is really supportive we looking same service in future",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "deepak kaakde",
+      "when": "a month ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "Best holiday service provider … I planed a Manali trip and I have experienced wonderful service from Fairmont Club International",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "himanshu122 2",
+      "when": "4 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "Our family vacation was much easier to organize through Fairmont Club International. The booking support was responsive, the stay was comfortable, and the entire trip felt properly planned. The membership has been useful for turning our regular family breaks into something we genuinely look forward to.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "Sachin Verma",
+      "when": "2 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "Happy with the service and support received from Fairmont Club. Would consider them again for future holidays.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "Top Color",
+      "when": "2 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "Its fabulous experience. From reservation step to actual hotel stay. Shanaya Nakul aswell marketing staff Kamesh all are vvery much helpful in this booking.. Hotel etc. entire experience. Big thank u for making my trip memorable.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "Dhanraj Sahani",
+      "when": "4 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "Our family holiday became so much more enjoyable because everything was planned smoothly. The stay was comfortable, the location was beautiful, and we could simply relax and enjoy our time together. Thanks to Fairmont Club International for making our vacation so memorable.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "Manoj kumar Singh",
+      "when": "3 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "Great support from the Fairmont Club International team. They made our trip simple and enjoyable.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "Himanshu mishra",
+      "when": "4 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "Our latest family trip reminded us why taking regular holidays is important. We explored the destination during the day and had a comfortable place to return to afterward. The entire experience felt relaxed and enjoyable. Happy to have planned it through Fairmont Club International.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "sonia saraf",
+      "when": "4 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "We just took our first trip with Fairmont Club and loved the experience. Their team is very helpful and the property options were also very good. We enjoyed our holiday and looking forward to many more.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "Evilシ Roy",
+      "when": "3 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "Sometimes you don't need to travel far to enjoy a refreshing change. My stay at The Resort offered the peaceful escape I needed from Mumbai's fast-paced routine. A big thanks to Fairmont Club International for making this quick getaway so relaxing.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "premsagar majhwar",
+      "when": "3 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "We liked the idea of having holidays planned ahead rather than making last-minute arrangements every time. Fairmont Club International has given us a more organised approach to our vacations.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "Abhishek Tiwari",
+      "when": "4 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "I wanted to surprise my family with a relaxing vacation, and seeing everyone enjoy the trip made it completely worthwhile. We had a comfortable stay and created some wonderful memories together. Thanks to Fairmont Club International for making it possible.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "Mr Kamlesh Sahani",
+      "when": "3 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "We joined Fairmont Club International because we wanted to spend more quality time travelling with family. It has been nice having something that encourages us to actually schedule those trips instead of just talking about them.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "SURAJ VERMA",
+      "when": "3 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "Having a holiday membership is a different concept, but we're glad we explored it. For someone who enjoys travelling and likes planning vacations in advance, Fairmont Club International is definitely worth considering.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    },
+    {
+      "name": "Dharmraj Dharmraj",
+      "when": "3 months ago",
+      "rating": 5,
+      "source": "Google",
+      "text": "We were looking for a way to make family vacations more regular, and this seemed like a practical option. The experience so far has been positive, especially because we can plan our holidays with more structure.",
+      "link": "https://share.google/KBZQv3YohAHCSkDyh"
+    }
+  ]
+}

@@ -1,0 +1,5338 @@
+/* Wildlife Safari Experience — Scoped strictly under .safari-root to protect global Fairmont Club styles */
+
+.safari-root {
+  --color-primary-50: #faf7f5;
+  --color-primary-100: #f5efeb;
+  --color-primary-200: #e7d9d0;
+  --color-primary-300: #d8bdac;
+  --color-primary-400: #c39679;
+  --color-primary-500: #a8714f;
+  --color-primary-600: #926245;
+  --color-primary-700: #764f37;
+  --color-primary-800: #5a3d2a;
+  --color-primary-900: #432f23;
+  --color-primary-950: #2b1f17;
+  --color-secondary-50: #f9f8f6;
+  --color-secondary-100: #f2f0ed;
+  --color-secondary-200: #e6e1da;
+  --color-secondary-300: #cec4b6;
+  --color-secondary-400: #b2a18a;
+  --color-secondary-500: #988467;
+  --color-secondary-600: #806f56;
+  --color-secondary-700: #675946;
+  --color-secondary-800: #4f4435;
+  --color-secondary-900: #3b342b;
+  --color-secondary-950: #27221c;
+
+  --ink: #2f2219;
+  --ink-2: #1e1610;
+  --accent: #a8714f;
+  --accent-2: #c79a73;
+  --sage: #8c9a7e;
+  --bg: #ffffff;
+  --soft: #f3f1ee;
+  --soft-2: #ece8e3;
+  --line: #e6e1da;
+  --text: #6e6862;
+  --head: #2b2420;
+
+  --serif: "Marcellus", Georgia, serif;
+  --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --wrap: 1200px;
+
+  position: relative;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.safari-root *,
+.safari-root *::before,
+.safari-root *::after {
+  box-sizing: border-box;
+}
+
+.safari-root img {
+  display: block;
+  max-width: 100%;
+}
+
+.safari-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.safari-root button,
+.safari-root input,
+.safari-root select {
+  font: inherit;
+  color: inherit;
+}
+
+.safari-root button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.safari-root ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.safari-root :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.safari-root .sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.safari-root .skip {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 999;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 99px;
+  font-size: 13px;
+  transition: top 0.3s;
+}
+
+.safari-root .skip:focus {
+  top: 16px;
+}
+
+.safari-root .wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.safari-root .frame {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, #d9c6a3, #8a6a4f);
+}
+
+.safari-root .frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.safari-root img.img-fail {
+  opacity: 0;
+}
+
+/* hidden-before-animate (only when Motion is present) */
+.safari-root[data-motion="on"] [data-reveal],
+.safari-root[data-motion="on"] [data-stagger] > * {
+  opacity: 0;
+}
+
+/* ===================================================================
+   TYPE
+   =================================================================== */
+.safari-root .kicker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.safari-root .kicker.left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.safari-root .kicker svg {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+  stroke-width: 1.3;
+}
+
+.safari-root .eyebrow {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--head);
+}
+
+.safari-root .h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.15;
+  color: var(--head);
+  letter-spacing: -0.2px;
+  margin: 0;
+}
+
+.safari-root .h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.25;
+  color: var(--head);
+  margin: 0;
+}
+
+/* ===================================================================
+   BUTTONS
+   =================================================================== */
+.safari-root .btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 10px 0 24px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.safari-root .btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  border-radius: inherit;
+  transform: scale(0);
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
+  transition: transform 0.55s var(--ease);
+  z-index: -1;
+}
+
+.safari-root .btn:hover::before {
+  transform: scale(2.4);
+}
+
+.safari-root .btn:hover {
+  box-shadow: 0 12px 26px -10px rgba(47, 34, 25, 0.55);
+}
+
+.safari-root .btn .bi {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ease), background 0.3s;
+}
+
+.safari-root .btn .bi svg {
+  width: 13px;
+  height: 13px;
+}
+
+.safari-root .btn:hover .bi {
+  transform: rotate(-45deg);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.safari-root .btn--accent {
+  background: var(--accent);
+}
+
+.safari-root .btn--accent::before {
+  background: var(--ink);
+}
+
+.safari-root .btn--sm {
+  height: 38px;
+  padding: 0 8px 0 18px;
+  font-size: 11px;
+}
+
+.safari-root .btn--sm .bi {
+  width: 24px;
+  height: 24px;
+}
+
+/* ===================================================================
+   SCROLL PROGRESS + NAV
+   =================================================================== */
+.safari-root .progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 38;
+}
+
+.safari-root .nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 14px;
+  z-index: 36;
+  padding: 0 24px;
+  transition: transform 0.5s var(--ease);
+}
+
+.safari-root .nav.hide {
+  transform: translateY(-130%);
+}
+
+.safari-root .nav-bar {
+  max-width: 1240px;
+  margin: 0 auto;
+  height: 62px;
+  padding: 0 10px 0 22px;
+  border-radius: 99px;
+  background: rgba(243, 241, 238, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(230, 225, 218, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+
+.safari-root .nav.scrolled .nav-bar {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 14px 40px -18px rgba(47, 34, 25, 0.25);
+}
+
+.safari-root .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.safari-root .home-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--head);
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+  white-space: nowrap;
+}
+
+.safari-root .home-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #fff;
+}
+
+.safari-root .logo {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.safari-root .logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.safari-root .nav-act {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Safari Properties trigger */
+.safari-root .props-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--head);
+  transition: color 0.3s;
+}
+
+.safari-root .props-btn::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 26px;
+  bottom: 7px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease);
+}
+
+.safari-root .props-btn:hover,
+.safari-root .props-btn[aria-expanded="true"] {
+  color: var(--accent);
+}
+
+.safari-root .props-btn:hover::after,
+.safari-root .props-btn[aria-expanded="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.safari-root .props-btn .chev {
+  width: 11px;
+  height: 11px;
+  transition: transform 0.45s var(--ease);
+}
+
+.safari-root .props-btn[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+
+/* mega menu */
+.safari-root .mega {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 12px);
+  width: min(1100px, calc(100vw - 48px));
+  max-height: calc(100dvh - 104px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 60px 120px -50px rgba(30, 22, 16, 0.5),
+    0 20px 40px -26px rgba(30, 22, 16, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -10px) scale(0.985);
+  transform-origin: 50% 0;
+  transition: opacity 0.3s var(--ease), transform 0.45s var(--ease), visibility 0s 0.45s;
+}
+
+.safari-root .mega.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+  transition: opacity 0.3s var(--ease), transform 0.45s var(--ease);
+}
+
+.safari-root .mega-body {
+  display: grid;
+  grid-template-columns: 272px 1fr;
+  min-height: 0;
+  flex: 1;
+}
+
+.safari-root .mega-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: var(--soft);
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+
+.safari-root .search-box {
+  position: relative;
+}
+
+.safari-root .search-box svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translateY(-50%);
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.safari-root .search-box input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px 0 38px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.safari-root .search-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(168, 113, 79, 0.12);
+}
+
+.safari-root .side-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--text);
+  padding: 4px 6px 0;
+}
+
+.safari-root .tabs {
+  position: relative;
+  display: grid;
+  gap: 2px;
+}
+
+.safari-root .tab-ind {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 24px -14px rgba(47, 34, 25, 0.45), 0 0 0 1px var(--line);
+  transition: transform 0.45s var(--ease), height 0.45s var(--ease), opacity 0.3s;
+  pointer-events: none;
+}
+
+.safari-root .tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.safari-root .tab .ti {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.safari-root .tab .ti svg {
+  width: 17px;
+  height: 17px;
+}
+
+.safari-root .tab b {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--head);
+}
+
+.safari-root .tab small {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.safari-root .tab[aria-selected="true"] .ti {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.safari-root .tab .arr {
+  margin-left: auto;
+  width: 13px;
+  height: 13px;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all 0.35s var(--ease);
+}
+
+.safari-root .tab[aria-selected="true"] .arr {
+  opacity: 1;
+  transform: none;
+}
+
+.safari-root .side-help {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.safari-root .side-help b {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--head);
+  margin-bottom: 2px;
+}
+
+.safari-root .side-help a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.safari-root .side-help a svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.3s var(--ease);
+}
+
+.safari-root .side-help a:hover svg {
+  transform: translateX(4px);
+}
+
+.safari-root .mega-main {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 22px;
+  padding: 20px 22px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-content: start;
+}
+
+.safari-root .mega-main.search {
+  grid-template-columns: 1fr;
+}
+
+.safari-root .mega-main.search .mega-feature {
+  display: none;
+}
+
+.safari-root .mm-head {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.safari-root .mm-head h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.15;
+  color: var(--head);
+  margin: 0;
+}
+
+.safari-root .mm-head p {
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.safari-root .view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--head);
+  padding: 8px 12px;
+  border-radius: 99px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.safari-root .view-all:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+
+.safari-root .view-all svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.3s var(--ease);
+}
+
+.safari-root .view-all:hover svg {
+  transform: translateX(3px);
+}
+
+.safari-root .prop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+  align-content: start;
+}
+
+.safari-root .mega-main.search .prop-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.safari-root .prop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 14px;
+  text-align: left;
+  transition: background 0.25s;
+}
+
+.safari-root .prop:hover,
+.safari-root .prop:focus-visible {
+  background: var(--soft);
+}
+
+.safari-root .prop .pt {
+  display: block;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.safari-root .prop .pt .frame {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.safari-root .prop .pt img {
+  transition: transform 0.6s var(--ease);
+}
+
+.safari-root .prop:hover .pt img {
+  transform: scale(1.12);
+}
+
+.safari-root .prop b {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 15.5px;
+  line-height: 1.25;
+  color: var(--head);
+  transition: color 0.25s;
+}
+
+.safari-root .prop:hover b {
+  color: var(--accent);
+}
+
+.safari-root .prop small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.safari-root .prop .go {
+  margin-left: auto;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 0.3s var(--ease);
+}
+
+.safari-root .prop:hover .go,
+.safari-root .prop:focus-visible .go {
+  opacity: 1;
+  transform: none;
+}
+
+.safari-root .mega.open .prop,
+.safari-root .mega.open .mega-feature {
+  animation: safariMegaIn 0.45s var(--ease) both;
+  animation-delay: calc(var(--n, 0) * 28ms);
+}
+
+@keyframes safariMegaIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.safari-root .mega-feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 270px;
+  padding: 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #fff;
+  text-align: left;
+  isolation: isolate;
+}
+
+.safari-root .mega-feature .frame {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.safari-root .mega-feature .frame img {
+  transition: transform 1s var(--ease);
+}
+
+.safari-root .mega-feature:hover .frame img {
+  transform: scale(1.07);
+}
+
+.safari-root .mega-feature::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(30, 22, 16, 0) 30%, rgba(30, 22, 16, 0.85) 100%);
+}
+
+.safari-root .mega-feature .tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--head);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.safari-root .mega-feature b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.safari-root .mega-feature small {
+  font-size: 12.5px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.safari-root .mega-feature .ex {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.safari-root .mega-feature .ex svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.3s var(--ease);
+}
+
+.safari-root .mega-feature:hover .ex svg {
+  transform: translateX(4px);
+}
+
+.safari-root .no-match {
+  grid-column: 1 / -1;
+  padding: 24px 4px;
+  font-size: 14px;
+}
+
+.safari-root .mega-trust {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  font-size: 12.5px;
+}
+
+.safari-root .mega-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.safari-root .mega-trust svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.safari-root .mega-trust a {
+  margin-left: auto;
+}
+
+.safari-root .mega-main.swap > * {
+  animation: safariMegaIn 0.4s var(--ease) both;
+}
+
+.safari-root .burger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: none;
+}
+
+.safari-root .burger span {
+  width: 16px;
+  height: 1.5px;
+  background: var(--head);
+  transition: transform 0.35s var(--ease), opacity 0.3s;
+}
+
+.safari-root .burger[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+.safari-root .burger[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.safari-root .burger[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
+/* mobile drawer */
+.safari-root .drawer {
+  position: fixed;
+  inset: 88px 12px auto 12px;
+  max-height: calc(100dvh - 100px);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 30px 60px -24px rgba(47, 34, 25, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px) scale(0.98);
+  transform-origin: top;
+  transition: opacity 0.35s var(--ease), transform 0.4s var(--ease), visibility 0s 0.4s;
+}
+
+.safari-root .drawer.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.35s var(--ease), transform 0.4s var(--ease);
+}
+
+.safari-root .drawer-head {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.safari-root .drawer-head .eyebrow {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.safari-root .drawer-head .search-box {
+  flex: none;
+}
+
+.safari-root .drawer-list {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px 8px;
+}
+
+.safari-root .drawer-list details {
+  border-bottom: 1px solid var(--line);
+}
+
+.safari-root .drawer-list details:last-child {
+  border-bottom: 0;
+}
+
+.safari-root .drawer-list summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 8px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--head);
+}
+
+.safari-root .drawer-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.safari-root .drawer-list summary span {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.safari-root .drawer-list summary svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.35s var(--ease);
+}
+
+.safari-root .drawer-list details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.safari-root .drawer-list .prop {
+  padding: 8px 6px;
+}
+
+.safari-root .drawer-list .prop .pt {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.safari-root .drawer-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.safari-root .drawer-foot .btn {
+  justify-content: space-between;
+}
+
+.safari-root .btn--ghost {
+  background: var(--soft);
+  color: var(--head);
+}
+
+.safari-root .btn--ghost .bi {
+  background: #fff;
+}
+
+.safari-root .btn--ghost:hover {
+  color: #fff;
+}
+
+.safari-root .nav-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 33;
+  background: rgba(30, 22, 16, 0.28);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s, visibility 0s 0.35s;
+}
+
+.safari-root .nav-dim.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s;
+}
+
+/* ===================================================================
+   HERO
+   =================================================================== */
+.safari-root .hero {
+  position: relative;
+  padding: 150px 0 0;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, #f7f3ee 0%, #fff 70%);
+}
+
+.safari-root .hero-spores {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.safari-root .pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  background: #f5ede6;
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.safari-root .pill-tag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: safariBlink 2s ease-in-out infinite;
+}
+
+@keyframes safariBlink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.safari-root .hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(42px, 6.2vw, 84px);
+  line-height: 1.04;
+  color: var(--head);
+  letter-spacing: -0.5px;
+  margin: 22px auto 18px;
+  max-width: 16ch;
+}
+
+.safari-root .hero h1 .w {
+  display: inline-block;
+  will-change: transform, filter;
+}
+
+.safari-root .hero-sub {
+  font-size: 15.5px;
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+/* floating 3D tiles */
+.safari-root .tiles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.safari-root .tile-wrap {
+  position: absolute;
+}
+
+.safari-root .tile {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.18),
+    0 18px 30px -10px rgba(47, 34, 25, 0.4);
+  animation: safariFloat var(--d, 6s) ease-in-out infinite;
+  transform: rotate(var(--r, 0deg));
+}
+
+.safari-root .tile svg {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+}
+
+.safari-root .tile.sage {
+  background: linear-gradient(145deg, #a7b39a, #6f7d63);
+}
+
+.safari-root .tile.white {
+  background: linear-gradient(145deg, #fff, #e9e4dd);
+  color: var(--ink);
+}
+
+.safari-root .tile.dark {
+  background: linear-gradient(145deg, #5b4636, #2a1d14);
+}
+
+.safari-root .tile.copper {
+  background: linear-gradient(145deg, #cf9d77, #9a6343);
+}
+
+.safari-root .tile.cal {
+  background: linear-gradient(180deg, #d28d6a 0 30%, #fff 30% 100%);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 26px;
+  padding-top: 14px;
+}
+
+@keyframes safariFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-16px) rotate(calc(var(--r, 0deg) + 4deg));
+  }
+}
+
+.safari-root .t1 {
+  left: 9%;
+  top: 19%;
+}
+.safari-root .t1 .tile {
+  --r: -14deg;
+  --d: 6.5s;
+}
+.safari-root .t2 {
+  left: 19%;
+  top: 34%;
+}
+.safari-root .t2 .tile {
+  --r: 8deg;
+  --d: 5.5s;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+}
+.safari-root .t3 {
+  left: 4%;
+  top: 38%;
+}
+.safari-root .t3 .tile {
+  --r: -10deg;
+  --d: 7s;
+}
+.safari-root .t4 {
+  right: 9%;
+  top: 18%;
+}
+.safari-root .t4 .tile {
+  --r: 12deg;
+  --d: 6s;
+}
+.safari-root .t5 {
+  right: 20%;
+  top: 34%;
+}
+.safari-root .t5 .tile {
+  --r: -8deg;
+  --d: 5.8s;
+  width: 56px;
+  height: 56px;
+}
+.safari-root .t6 {
+  right: 5%;
+  top: 37%;
+}
+.safari-root .t6 .tile {
+  --r: 14deg;
+  --d: 6.8s;
+}
+
+@keyframes safariSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 3D kinetic arch deck */
+.safari-root .arc {
+  position: relative;
+  margin-top: 36px;
+  overflow: hidden;
+  padding: 34px 0 18px;
+}
+
+.safari-root .arc-row {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100vw, 820px);
+  height: clamp(280px, 38vw, 560px);
+  display: flex;
+  gap: max(1.25vw, 10px);
+  align-items: center;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.safari-root .arc-panel {
+  position: relative;
+  flex: 1 1 0;
+  height: 86%;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 113, 79, 0.26);
+  box-shadow: 0 28px 56px -30px rgba(47, 34, 25, 0.48);
+  will-change: transform;
+  transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.safari-root .arc-panel::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 244, 228, 0.38) 50%,
+    transparent 65%
+  );
+  transform: translateX(-100%) rotate(12deg);
+  transition: transform 0.85s var(--ease);
+}
+
+.safari-root .arc-panel:hover::after {
+  transform: translateX(100%) rotate(12deg);
+}
+
+.safari-root .arc-panel:nth-child(odd) {
+  margin-top: -26px;
+}
+
+.safari-root .arc-panel:nth-child(even) {
+  margin-top: 26px;
+}
+
+.safari-root .arc-panel .frame {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.safari-root .arc-panel img {
+  transform: scale(1.1);
+  will-change: transform;
+}
+
+.safari-root [data-clip] img {
+  transition: none !important;
+}
+
+.safari-root .arc-panel:hover {
+  border-color: rgba(199, 154, 115, 0.8);
+  box-shadow: 0 36px 70px -24px rgba(47, 34, 25, 0.6);
+}
+
+.safari-root .arc-panel:hover img {
+  transform: scale(1.2);
+}
+
+.safari-root .scroll-cue {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px auto 0;
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  color: var(--head);
+}
+
+.safari-root .scroll-cue svg {
+  width: 13px;
+  height: 13px;
+  color: var(--accent);
+  animation: safariBob 1.8s ease-in-out infinite;
+}
+
+@keyframes safariBob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* ===================================================================
+   FEATURES
+   =================================================================== */
+.safari-root .sec {
+  padding: 110px 0;
+}
+
+.safari-root .features .kicker {
+  margin-bottom: 56px;
+}
+
+.safari-root .feat-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.safari-root .feat-beams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.safari-root .feat-beams .beam-bg {
+  fill: none;
+  stroke: rgba(168, 113, 79, 0.22);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 6;
+}
+
+.safari-root .feat-beams .beam-pulse {
+  fill: none;
+  stroke: #c79a73;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 20 138;
+  animation: safariBeamFlow 1.6s linear infinite;
+}
+
+@keyframes safariBeamFlow {
+  to {
+    stroke-dashoffset: -158;
+  }
+}
+
+.safari-root .feat-col {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 28px;
+}
+
+.safari-root .feat {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 16px 14px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.35s var(--ease), border-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease), transform 0.3s var(--ease);
+  outline-offset: 3px;
+}
+
+.safari-root .feat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(199, 154, 115, 0.18),
+    transparent 70%
+  );
+}
+
+.safari-root .feat:hover::before,
+.safari-root .feat.on::before {
+  opacity: 1;
+}
+
+.safari-root .feat .fi {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  transition: transform 0.5s var(--ease), color 0.35s;
+}
+
+.safari-root .feat:hover,
+.safari-root .feat:focus-visible,
+.safari-root .feat.on {
+  background: rgba(248, 242, 233, 0.82);
+  border-color: rgba(168, 113, 79, 0.36);
+  box-shadow: 0 20px 40px -26px rgba(47, 34, 25, 0.42);
+}
+
+.safari-root .feat.on {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.safari-root .feat.on .fi,
+.safari-root .feat:hover .fi {
+  transform: translateY(-4px) scale(1.12);
+  color: var(--head);
+}
+
+.safari-root .feat .fi svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.2;
+}
+
+.safari-root .feat h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--head);
+  margin-bottom: 4px;
+}
+
+.safari-root .feat p {
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.safari-root .compass-wrap {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 8px 0;
+}
+
+.safari-root .compass-stage {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  perspective: 950px;
+  transform-style: preserve-3d;
+  transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out;
+}
+
+.safari-root .gyro-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  border: 1px solid rgba(168, 113, 79, 0.4);
+  box-shadow: inset 0 0 18px rgba(199, 154, 115, 0.12);
+}
+
+.safari-root .gyro-ring span {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #c79a73;
+  box-shadow: 0 0 12px 2px rgba(199, 154, 115, 0.85);
+}
+
+.safari-root .gyro-ring.r1 {
+  inset: 2%;
+  animation: safariGyroA 11s linear infinite;
+}
+
+.safari-root .gyro-ring.r2 {
+  inset: 6%;
+  border-style: dashed;
+  border-color: rgba(47, 34, 25, 0.28);
+  animation: safariGyroB 15s linear infinite;
+}
+
+.safari-root .gyro-ring.r3 {
+  inset: -3%;
+  border-color: rgba(199, 154, 115, 0.35);
+  animation: safariGyroC 19s linear infinite;
+}
+
+.safari-root .compass-stage.warp .gyro-ring {
+  animation-duration: 1.6s;
+}
+
+@keyframes safariGyroA {
+  0% {
+    transform: rotateX(66deg) rotateY(18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(66deg) rotateY(18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes safariGyroB {
+  0% {
+    transform: rotateX(-58deg) rotateY(32deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(-58deg) rotateY(32deg) rotateZ(0deg);
+  }
+}
+
+@keyframes safariGyroC {
+  0% {
+    transform: rotateX(36deg) rotateY(-54deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(36deg) rotateY(-54deg) rotateZ(360deg);
+  }
+}
+
+.safari-root .compass-wave {
+  position: absolute;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 2px solid #c79a73;
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.safari-root .compass-wave.pulse-go {
+  animation: safariGyroShock 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes safariGyroShock {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+.safari-root .compass-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.safari-root .compass-ring svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.safari-root .compass-ring.outer {
+  animation: safariSpin 44s linear infinite;
+}
+
+.safari-root .compass-ring.outer text {
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 2px;
+  fill: var(--head);
+  opacity: 0.65;
+}
+
+.safari-root .compass-ring.inner {
+  transform: rotate(var(--deg, 0deg));
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.safari-root .compass-lens {
+  position: relative;
+  width: 71%;
+  height: 71%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #fff;
+  box-shadow: 0 32px 66px -22px rgba(47, 34, 25, 0.58),
+    0 0 0 1px rgba(168, 113, 79, 0.32);
+  background: #1f1712;
+  transform: translateZ(26px);
+}
+
+.safari-root .compass-lens img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.22) rotate(5deg);
+  clip-path: circle(18% at 50% 50%);
+  filter: blur(6px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s;
+}
+
+.safari-root .compass-lens img.on {
+  opacity: 1;
+  transform: scale(1.02) rotate(0deg);
+  clip-path: circle(75% at 50% 50%);
+  filter: blur(0px);
+}
+
+.safari-root .compass-sheen {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 35%,
+    rgba(255, 246, 232, 0.48) 50%,
+    transparent 65%
+  );
+  transform: translateX(-110%);
+}
+
+.safari-root .compass-sheen.go {
+  animation: safariLensSheen 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes safariLensSheen {
+  0% {
+    opacity: 0.9;
+    transform: translateX(-110%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+}
+
+.safari-root .compass-vignette {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.16), transparent 48%),
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(20, 14, 10, 0.34) 100%);
+}
+
+.safari-root .compass-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(42px);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: rgba(47, 34, 25, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(199, 154, 115, 0.44);
+  color: #faf6f0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.safari-root .compass-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c79a73;
+  box-shadow: 0 0 0 3px rgba(199, 154, 115, 0.28);
+  animation: safariBlink 1.6s ease-in-out infinite;
+}
+
+/* ===================================================================
+   STORY ROWS
+   =================================================================== */
+.safari-root .rows {
+  background: var(--soft);
+}
+
+.safari-root .rows .kicker {
+  margin-bottom: 48px;
+}
+
+.safari-root .stack {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flow-root;
+}
+
+.safari-root .row {
+  position: sticky;
+  top: calc(108px + var(--i, 0) * 22px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 34px 0;
+  margin: 0;
+  background: var(--soft);
+  border-top: 1px solid var(--line);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.safari-root .row + .row {
+  margin-top: 26vh;
+}
+
+.safari-root .stack-end {
+  height: 24vh;
+}
+
+.safari-root .row .shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #2f2219;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.safari-root .row .frame {
+  aspect-ratio: 1.4 / 1;
+  border-radius: 0;
+}
+
+.safari-root .row .frame img {
+  will-change: transform;
+  transform: scale(1.15);
+}
+
+.safari-root .row-num {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+.safari-root .row-ic {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.safari-root .row .eyebrow {
+  display: block;
+  font-size: 9.5px;
+  margin-bottom: 6px;
+}
+
+.safari-root .row h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(20px, 2vw, 24px);
+  color: var(--head);
+  line-height: 1.25;
+}
+
+.safari-root .row p {
+  font-size: 12.5px;
+  line-height: 1.85;
+  margin: 14px 0 20px;
+}
+
+/* ===================================================================
+   ACCOMMODATIONS
+   =================================================================== */
+.safari-root .acc {
+  padding: 110px 0 90px;
+  overflow: hidden;
+}
+
+.safari-root .acc .kicker {
+  margin-bottom: 48px;
+}
+
+.safari-root .acc-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 40px 32px 40px max(32px, calc((100vw - 1240px) / 2));
+  overscroll-behavior-x: contain;
+}
+
+.safari-root .acc-track::-webkit-scrollbar {
+  display: none;
+}
+
+.safari-root .acc-track.drag a {
+  pointer-events: none;
+}
+
+.safari-root .acc-track.has-cursor,
+.safari-root .acc-track.has-cursor * {
+  cursor: none !important;
+}
+
+.safari-root .room {
+  position: relative;
+  flex: 0 0 clamp(240px, 21vw, 300px);
+  user-select: none;
+}
+
+.safari-root .room:hover {
+  z-index: 2;
+}
+
+.safari-root .room-in {
+  transition: transform 0.7s var(--ease);
+  transform-origin: 50% 50%;
+}
+
+.safari-root .room:hover .room-in {
+  transform: scale(1.07);
+}
+
+.safari-root .acc-track.drag .room:hover .room-in {
+  transform: none;
+}
+
+.safari-root .room .frame {
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+
+.safari-root .room .frame img {
+  transition: transform 1.1s var(--ease);
+  -webkit-user-drag: none;
+}
+
+.safari-root .room:hover .frame img {
+  transform: scale(1.05);
+}
+
+.safari-root .drag-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 260;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.safari-root .drag-cursor span {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  box-shadow: 0 14px 30px -10px rgba(168, 113, 79, 0.6);
+  transform: scale(0);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.3s, height 0.3s;
+}
+
+.safari-root .drag-cursor.on span {
+  transform: scale(1);
+}
+
+.safari-root .drag-cursor.down span {
+  transform: scale(0.78);
+}
+
+.safari-root .room-body {
+  padding: 16px 2px 0;
+}
+
+.safari-root .room h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--head);
+  line-height: 1.25;
+}
+
+.safari-root .acc-rail {
+  position: relative;
+  max-width: min(760px, calc(100% - 64px));
+  margin: 40px auto 0;
+  height: 34px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.safari-root .acc-rail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--line);
+}
+
+.safari-root .acc-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.safari-root .acc-knob {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  transition: box-shadow 0.3s;
+}
+
+.safari-root .acc-knob svg {
+  width: 14px;
+  height: 14px;
+}
+
+.safari-root .acc-rail:hover .acc-knob {
+  box-shadow: 0 0 0 6px rgba(168, 113, 79, 0.12);
+}
+
+.safari-root .acc-sub {
+  font-size: 14px;
+  max-width: 560px;
+  margin-top: 2px;
+}
+
+.safari-root .acc-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.safari-root .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 13px;
+  color: var(--head);
+  transition: all 0.3s var(--ease);
+}
+
+.safari-root .chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.safari-root .chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.safari-root .chip.prop-chip {
+  background: #f5ede6;
+  border-color: #ead9c9;
+  color: var(--accent);
+  padding-right: 6px;
+}
+
+.safari-root .chip.prop-chip i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--head);
+  transition: background 0.3s, color 0.3s;
+}
+
+.safari-root .chip.prop-chip:hover i {
+  background: var(--accent);
+  color: #fff;
+}
+
+.safari-root .acc-empty {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.safari-root .room-loc {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.safari-root .room-loc svg {
+  width: 12px;
+  height: 12px;
+}
+
+.safari-root .view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  height: 38px;
+  padding: 0 5px 0 16px;
+  border-radius: 99px;
+  border: 1px solid var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+.safari-root .view-btn span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ease), background 0.3s;
+}
+
+.safari-root .view-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.safari-root .view-btn:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.safari-root .view-btn:hover span {
+  background: var(--accent);
+  transform: rotate(-45deg);
+}
+
+.safari-root .acc-track.drag button {
+  pointer-events: none;
+}
+
+/* ===================================================================
+   DETAIL MODAL (View Detail)
+   =================================================================== */
+.safari-root .dm {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.safari-root .dm[hidden] {
+  display: none;
+}
+
+.safari-root .dm-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 22, 16, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.safari-root .dm-panel {
+  position: relative;
+  width: min(1000px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  transition: opacity 0.4s var(--ease), transform 0.55s var(--ease);
+}
+
+.safari-root .dm.open .dm-backdrop {
+  opacity: 1;
+}
+
+.safari-root .dm.open .dm-panel {
+  opacity: 1;
+  transform: none;
+}
+
+.safari-root .dm-media {
+  position: relative;
+  aspect-ratio: 16 / 7.2;
+  overflow: hidden;
+  background: var(--soft);
+  touch-action: pan-y;
+}
+
+.safari-root .dm-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.7s var(--ease);
+}
+
+.safari-root .dm-track .frame {
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.safari-root .dm-track img {
+  transform: scale(1.06);
+  transition: transform 6s linear;
+}
+
+.safari-root .dm-track .frame.on img {
+  transform: scale(1);
+}
+
+.safari-root .dm-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(180deg, transparent, rgba(30, 22, 16, 0.35));
+  pointer-events: none;
+}
+
+.safari-root .dm-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 50px;
+  height: 50px;
+  margin-top: -25px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.35s var(--ease), background 0.3s, color 0.3s;
+}
+
+.safari-root .dm-arrow:hover {
+  background: var(--ink);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.safari-root .dm-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.safari-root .dm-arrow.prev {
+  left: 20px;
+}
+
+.safari-root .dm-arrow.next {
+  right: 20px;
+}
+
+.safari-root .dm-count {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  z-index: 2;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.safari-root .dm-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 99px;
+  background: rgba(47, 34, 25, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transform: translateX(-50%);
+}
+
+.safari-root .dm-dots button {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.6);
+  transition: width 0.4s var(--ease), background 0.3s;
+}
+
+.safari-root .dm-dots button[aria-current="true"] {
+  width: 26px;
+  background: var(--accent-2);
+}
+
+.safari-root .dm-top {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+}
+
+.safari-root .dm-tools {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.safari-root .dm-tools span {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(47, 34, 25, 0.12);
+}
+
+.safari-root .dm-tools svg {
+  width: 17px;
+  height: 17px;
+}
+
+.safari-root .dm-close {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ease), background 0.3s;
+}
+
+.safari-root .dm-close:hover {
+  background: var(--accent);
+  transform: rotate(90deg);
+}
+
+.safari-root .dm-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.safari-root .dm-body {
+  padding: 34px 40px 40px;
+}
+
+.safari-root .dm-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.safari-root .dm-titlerow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.safari-root .dm-titlerow h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.1;
+  color: var(--head);
+}
+
+.safari-root .dm-titlerow h2 small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--text);
+  margin-top: 6px;
+  letter-spacing: 0.2px;
+}
+
+.safari-root .dm-addr {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--head);
+}
+
+.safari-root .dm-addr svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+.safari-root .dm-desc {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.safari-root .dm-amen {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--soft);
+}
+
+.safari-root .dm-amen li {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--head);
+  white-space: nowrap;
+}
+
+.safari-root .dm-amen li + li {
+  border-left: 1px solid var(--line);
+}
+
+.safari-root .dm-amen svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+
+.safari-root .dm-book {
+  margin-top: 22px;
+}
+
+.safari-root .dm-hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 30px 0 26px;
+}
+
+.safari-root .dm-h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--head);
+  margin-bottom: 18px;
+}
+
+.safari-root .dm-related {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.safari-root .rel {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease),
+    border-color 0.3s;
+}
+
+.safari-root .rel:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-2);
+  box-shadow: 0 24px 40px -28px rgba(47, 34, 25, 0.45);
+}
+
+.safari-root .rel .frame {
+  aspect-ratio: 16 / 8.4;
+}
+
+.safari-root .rel .frame img {
+  transition: transform 0.8s var(--ease);
+}
+
+.safari-root .rel:hover .frame img {
+  transform: scale(1.06);
+}
+
+.safari-root .rel .badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.safari-root .rel-body {
+  display: block;
+  padding: 14px 16px 16px;
+}
+
+.safari-root .rel-body b {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--head);
+}
+
+.safari-root .rel-body span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.safari-root .rel-body span svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.3s var(--ease);
+}
+
+.safari-root .rel:hover .rel-body span svg {
+  transform: translateX(4px);
+}
+
+/* marquee */
+.safari-root .marquee {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.safari-root .mq-in {
+  display: inline-flex;
+  gap: 40px;
+  animation: safariMq 38s linear infinite;
+  padding-right: 40px;
+}
+
+.safari-root .marquee:hover .mq-in {
+  animation-play-state: paused;
+}
+
+.safari-root .mq-in span {
+  display: inline-flex;
+  align-items: center;
+  gap: 40px;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 40px);
+  color: var(--head);
+}
+
+.safari-root .mq-in span i {
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: var(--accent);
+  display: inline-block;
+}
+
+.safari-root .mq-in span:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent);
+}
+
+@keyframes safariMq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===================================================================
+   PROCESS
+   =================================================================== */
+.safari-root .process {
+  background: var(--soft);
+}
+
+.safari-root .process .kicker {
+  margin-bottom: 52px;
+}
+
+.safari-root .steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.safari-root .steps-line {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 10px;
+  height: 1px;
+  background-image: linear-gradient(90deg, var(--accent-2) 50%, transparent 50%);
+  background-size: 8px 1px;
+  transform-origin: left;
+}
+
+.safari-root .step {
+  position: relative;
+  text-align: center;
+}
+
+.safari-root .step-no {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 99px;
+  background: var(--accent-2);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.safari-root .step .si {
+  width: 46px;
+  height: 46px;
+  margin: 22px auto 12px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  border-radius: 50%;
+  transition: background 0.4s, transform 0.5s var(--ease);
+}
+
+.safari-root .step:hover .si {
+  background: #fff;
+  transform: translateY(-4px) rotate(-6deg);
+}
+
+.safari-root .step .si svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.2;
+}
+
+.safari-root .step h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 16.5px;
+  color: var(--head);
+}
+
+.safari-root .step p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 6px;
+  max-width: 200px;
+  margin-inline: auto;
+}
+
+/* ===================================================================
+   GUEST FEEDBACK — scrolling testimonial columns
+   =================================================================== */
+.safari-root .reviews {
+  position: relative;
+  overflow: hidden;
+}
+
+.safari-root .reviews .kicker {
+  margin-bottom: 14px;
+}
+
+.safari-root .rv-sub {
+  max-width: 540px;
+  margin: 0 auto 40px;
+  text-align: center;
+  font-size: 14.5px;
+}
+
+.safari-root .rv-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1120px;
+  margin: 0 auto;
+  height: 680px;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+
+.safari-root .rv-col {
+  overflow: hidden;
+}
+
+.safari-root .rv-move {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: 22px;
+  animation: safariRvUp var(--dur, 38s) linear infinite;
+}
+
+.safari-root .rv-col:nth-child(2) .rv-move {
+  --dur: 46s;
+}
+
+.safari-root .rv-col:nth-child(3) .rv-move {
+  --dur: 41s;
+}
+
+.safari-root .rv-cols:hover .rv-move,
+.safari-root .rv-cols:focus-within .rv-move {
+  animation-play-state: paused;
+}
+
+@keyframes safariRvUp {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.safari-root .rv-card {
+  position: relative;
+  padding: 28px 26px 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 1px 0 #fff inset, 0 24px 44px -34px rgba(47, 34, 25, 0.4);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease),
+    border-color 0.4s;
+}
+
+.safari-root .rv-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    420px circle at var(--mx, 80%) var(--my, 0%),
+    rgba(199, 154, 115, 0.16),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.safari-root .rv-card:hover {
+  transform: translateY(-5px);
+  border-color: #ead9c9;
+  box-shadow: 0 34px 60px -34px rgba(47, 34, 25, 0.5);
+}
+
+.safari-root .rv-card:hover::before {
+  opacity: 1;
+}
+
+.safari-root .rv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.safari-root .rv-stars {
+  display: flex;
+  gap: 3px;
+  color: var(--accent);
+}
+
+.safari-root .rv-stars svg {
+  width: 15px;
+  height: 15px;
+}
+
+.safari-root .rv-stars svg.off {
+  color: var(--line);
+}
+
+.safari-root .rv-q {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f5ede6;
+  color: var(--accent);
+  transition: transform 0.5s var(--ease);
+}
+
+.safari-root .rv-card:hover .rv-q {
+  transform: rotate(-12deg) scale(1.06);
+}
+
+.safari-root .rv-q svg {
+  width: 18px;
+  height: 18px;
+}
+
+.safari-root .rv-card h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--head);
+  margin: 18px 0 10px;
+}
+
+.safari-root .rv-card p {
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.safari-root .rv-who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.safari-root .rv-av {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+}
+
+.safari-root .rv-av span,
+.safari-root .rv-av img {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+.safari-root .rv-av span {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.safari-root .rv-who b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 17px;
+  color: var(--head);
+}
+
+.safari-root a.rv-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.safari-root a.rv-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.safari-root .rv-name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.safari-root .rv-name small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.safari-root .rv-g {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.safari-root .rv-card.dark .rv-name small {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.safari-root .rv-more {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.safari-root .rv-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+
+.safari-root .rv-card.dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 30px 60px -30px rgba(30, 22, 16, 0.6);
+}
+
+.safari-root .rv-card.dark::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 80%) var(--my, 0%),
+    rgba(199, 154, 115, 0.22),
+    transparent 55%
+  );
+}
+
+.safari-root .rv-card.dark h3,
+.safari-root .rv-card.dark .rv-who b {
+  color: #fff;
+}
+
+.safari-root .rv-card.dark p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.safari-root .rv-card.dark .rv-stars {
+  color: var(--accent-2);
+}
+
+.safari-root .rv-card.dark .rv-stars svg.off {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.safari-root .rv-card.dark .rv-q {
+  background: rgba(199, 154, 115, 0.16);
+  color: var(--accent-2);
+}
+
+.safari-root .rv-card.dark .rv-av span,
+.safari-root .rv-card.dark .rv-av img {
+  border-color: var(--ink);
+}
+
+.safari-root .rv-card.dark .rv-line {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), transparent);
+}
+
+/* ===================================================================
+   FAQ
+   =================================================================== */
+.safari-root .faq {
+  background: var(--soft);
+}
+
+.safari-root .faq-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 64px;
+  align-items: start;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.safari-root .faq-intro {
+  position: sticky;
+  top: 120px;
+}
+
+.safari-root .faq-intro h2 {
+  margin: 10px 0 16px;
+}
+
+.safari-root .faq-intro p {
+  font-size: 14px;
+  max-width: 340px;
+  margin-bottom: 26px;
+}
+
+.safari-root .faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.safari-root .qa {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: border-color 0.3s, box-shadow 0.4s var(--ease);
+}
+
+.safari-root .qa[open] {
+  border-color: var(--accent-2);
+  box-shadow: 0 20px 40px -28px rgba(47, 34, 25, 0.35);
+}
+
+.safari-root .qa summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--head);
+}
+
+.safari-root .qa summary::-webkit-details-marker {
+  display: none;
+}
+
+.safari-root .qa summary i {
+  flex: none;
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--soft);
+  transition: background 0.3s, transform 0.45s var(--ease);
+}
+
+.safari-root .qa summary i::before,
+.safari-root .qa summary i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 1.5px;
+  margin: -0.75px 0 0 -6px;
+  background: var(--head);
+  transition: transform 0.45s var(--ease), background 0.3s;
+}
+
+.safari-root .qa summary i::after {
+  transform: rotate(90deg);
+}
+
+.safari-root .qa[open] summary i {
+  background: var(--accent);
+  transform: rotate(180deg);
+}
+
+.safari-root .qa[open] summary i::before,
+.safari-root .qa[open] summary i::after {
+  background: #fff;
+}
+
+.safari-root .qa[open] summary i::after {
+  transform: rotate(0);
+}
+
+.safari-root .qa-a {
+  padding: 0 22px 22px;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.safari-root .qa[open] .qa-a {
+  animation: safariQaIn 0.5s var(--ease);
+}
+
+@keyframes safariQaIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* ===================================================================
+   FOOTER (with extra bottom clearance for global floating dock)
+   =================================================================== */
+.safari-root .footer {
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.65);
+  border-radius: 40px 40px 0 0;
+  margin-top: 40px;
+  overflow: hidden;
+  position: relative;
+  padding-bottom: 64px;
+}
+
+.safari-root .f-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 80px 0 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.safari-root .f-cta h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(34px, 4.6vw, 62px);
+  line-height: 1.08;
+  color: #fff;
+  max-width: 14ch;
+}
+
+.safari-root .f-cta h2 em {
+  font-style: normal;
+  color: var(--accent-2);
+}
+
+.safari-root .f-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1.1fr 1.4fr;
+  gap: 44px;
+  padding: 56px 0;
+}
+
+.safari-root .footer .logo img {
+  height: 46px;
+}
+
+.safari-root .f-about p {
+  font-size: 13.5px;
+  margin-top: 16px;
+  max-width: 290px;
+}
+
+.safari-root .f-grid h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.safari-root .f-grid ul li + li {
+  margin-top: 9px;
+}
+
+.safari-root .f-grid ul a {
+  font-size: 13.5px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.safari-root .f-grid ul a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent-2);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease);
+}
+
+.safari-root .f-grid ul a:hover {
+  color: #fff;
+}
+
+.safari-root .f-grid ul a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.safari-root .nl p {
+  font-size: 13.5px;
+  margin-bottom: 14px;
+}
+
+.safari-root .nl-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.3s;
+}
+
+.safari-root .nl-row:focus-within {
+  border-color: var(--accent-2);
+}
+
+.safari-root .nl-row input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  padding: 0 14px;
+  color: #fff;
+  font-size: 13.5px;
+}
+
+.safari-root .nl-row input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.safari-root .nl-row button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ease), background 0.3s;
+}
+
+.safari-root .nl-row button:hover {
+  background: #fff;
+  color: var(--ink);
+  transform: rotate(-45deg);
+}
+
+.safari-root .nl-row button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.safari-root .nl-msg {
+  min-height: 20px;
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+
+.safari-root .nl-msg.err {
+  color: #f0a58a;
+}
+
+.safari-root .nl-msg.ok {
+  color: var(--accent-2);
+}
+
+.safari-root .soc {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.safari-root .soc a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  place-items: center;
+  transition: all 0.35s var(--ease);
+}
+
+.safari-root .soc a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.safari-root .soc svg {
+  width: 14px;
+  height: 14px;
+}
+
+.safari-root .f-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px 0 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12.5px;
+}
+
+.safari-root .f-bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.safari-root .f-bottom a:hover {
+  color: #fff;
+}
+
+.safari-root .f-giant {
+  font-family: var(--serif);
+  font-size: clamp(48px, 12.5vw, 190px);
+  line-height: 0.8;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.12);
+  user-select: none;
+  margin-bottom: -0.12em;
+  white-space: nowrap;
+}
+
+.safari-root .totop {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 35;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: all 0.4s var(--ease);
+  box-shadow: 0 14px 30px -12px rgba(47, 34, 25, 0.6);
+}
+
+.safari-root .totop.show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.safari-root .totop:hover {
+  background: var(--accent);
+}
+
+.safari-root .totop svg {
+  width: 16px;
+  height: 16px;
+}
+
+.safari-root .toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  z-index: 400;
+  transform: translate(-50%, 160%);
+  padding: 12px 22px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13.5px;
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.4);
+  transition: transform 0.5s var(--ease);
+  max-width: calc(100vw - 32px);
+}
+
+.safari-root .toast.show {
+  transform: translate(-50%, 0);
+}
+
+/* ===================================================================
+   JUNGLE AMBIENCE
+   =================================================================== */
+.safari-root::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .18 0 0 0 0 .13 0 0 0 0 .1 0 0 0 .55 0%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E");
+  opacity: 0.09;
+}
+
+.safari-root .tex-leaves {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22 viewBox=%220 0 220 220%22%3E%3Cg fill=%22none%22 stroke=%22%236f7d63%22 stroke-opacity=%22.14%22 stroke-width=%221%22 stroke-linecap=%22round%22%3E%3Cg transform=%22translate(18 40) rotate(-20) scale(1)%22%3E%3Cpath d=%22M0 0C10-14 34-16 46-4C34 8 12 10 0 0Z%22/%3E%3Cpath d=%22M0 0Q22-5 46-4%22/%3E%3Cpath d=%22M14-3l-4-6M24-4l-3-8M34-4l-2-7M14-1l-3 5M24-1l-2 6M34-2l-1 5%22/%3E%3C/g%3E%3Cg transform=%22translate(130 150) rotate(35) scale(0.9)%22%3E%3Cpath d=%22M0 0C10-14 34-16 46-4C34 8 12 10 0 0Z%22/%3E%3Cpath d=%22M0 0Q22-5 46-4%22/%3E%3Cpath d=%22M14-3l-4-6M24-4l-3-8M34-4l-2-7M14-1l-3 5M24-1l-2 6M34-2l-1 5%22/%3E%3C/g%3E%3Cg transform=%22translate(150 40) rotate(160) scale(0.7)%22%3E%3Cpath d=%22M0 0C10-14 34-16 46-4C34 8 12 10 0 0Z%22/%3E%3Cpath d=%22M0 0Q22-5 46-4%22/%3E%3Cpath d=%22M14-3l-4-6M24-4l-3-8M34-4l-2-7M14-1l-3 5M24-1l-2 6M34-2l-1 5%22/%3E%3C/g%3E%3Cg transform=%22translate(40 190) rotate(-50)%22%3E%3Cpath d=%22M0 0Q30.0 -6 60 0%22/%3E%3Cpath d=%22M7.5 -1.3q3.7 -9.2 9.2 -10.2M7.5 -1.3q3.7 7.4 9.2 9.2%22/%3E%3Cpath d=%22M15.0 -2.2q3.4 -8.5 8.5 -9.4M15.0 -2.2q3.4 6.8 8.5 8.5%22/%3E%3Cpath d=%22M22.5 -2.8q3.1 -7.8 7.8 -8.5M22.5 -2.8q3.1 6.2 7.8 7.8%22/%3E%3Cpath d=%22M30.0 -3.0q2.8 -7.0 7.0 -7.7M30.0 -3.0q2.8 5.6 7.0 7.0%22/%3E%3Cpath d=%22M37.5 -2.8q2.5 -6.2 6.2 -6.9M37.5 -2.8q2.5 5.0 6.2 6.2%22/%3E%3Cpath d=%22M45.0 -2.2q2.2 -5.5 5.5 -6.1M45.0 -2.2q2.2 4.4 5.5 5.5%22/%3E%3Cpath d=%22M52.5 -1.3q1.9 -4.8 4.8 -5.2M52.5 -1.3q1.9 3.8 4.8 4.8%22/%3E%3C/g%3E%3Cg transform=%22translate(150 95) rotate(-120)%22%3E%3Cpath d=%22M0 0Q25.0 -6 50 0%22/%3E%3Cpath d=%22M7.1 -1.5q3.7 -9.1 9.1 -10.1M7.1 -1.5q3.7 7.3 9.1 9.1%22/%3E%3Cpath d=%22M14.3 -2.4q3.3 -8.3 8.3 -9.1M14.3 -2.4q3.3 6.6 8.3 8.3%22/%3E%3Cpath d=%22M21.4 -2.9q3.0 -7.4 7.4 -8.2M21.4 -2.9q3.0 5.9 7.4 7.4%22/%3E%3Cpath d=%22M28.6 -2.9q2.6 -6.6 6.6 -7.2M28.6 -2.9q2.6 5.3 6.6 6.6%22/%3E%3Cpath d=%22M35.7 -2.4q2.3 -5.7 5.7 -6.3M35.7 -2.4q2.3 4.6 5.7 5.7%22/%3E%3Cpath d=%22M42.9 -1.5q1.9 -4.9 4.9 -5.3M42.9 -1.5q1.9 3.9 4.9 4.9%22/%3E%3C/g%3E%3Ccircle cx=%22100%22 cy=%2270%22 r=%221.6%22/%3E%3Ccircle cx=%22108%22 cy=%2278%22 r=%221%22/%3E%3Ccircle cx=%2270%22 cy=%22125%22 r=%221.3%22/%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%221.4%22/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 240px;
+}
+
+.safari-root .tex-topo {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1400 900%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cg fill=%22none%22 stroke=%22%23A8714F%22 stroke-opacity=%22.11%22 stroke-width=%221.1%22%3E%3Cpath d=%22M311.1 230.0 L312.3 233.4 L312.3 236.8 L311.3 240.2 L309.2 243.3 L306.3 246.0 L302.9 248.3 L299.2 250.3 L295.5 252.1 L291.9 253.6 L288.4 255.1 L285.1 256.5 L281.7 257.9 L278.4 259.2 L274.9 260.3 L271.3 261.2 L267.5 261.7 L263.8 261.9 L260.0 261.7 L256.3 261.3 L252.7 260.7 L249.1 260.2 L245.4 259.6 L241.6 259.2 L237.7 258.7 L233.5 258.1 L229.1 257.2 L224.9 256.0 L221.0 254.3 L217.6 252.0 L215.1 249.2 L213.5 246.1 L213.0 242.7 L213.3 239.3 L214.3 236.0 L215.7 232.9 L217.2 230.0 L218.5 227.3 L219.5 224.7 L220.2 222.1 L220.6 219.4 L221.0 216.5 L221.5 213.5 L222.4 210.5 L223.9 207.6 L226.0 204.8 L228.8 202.5 L232.1 200.5 L235.8 199.0 L239.7 197.8 L243.8 197.0 L247.8 196.4 L251.9 195.9 L255.9 195.5 L260.0 195.3 L264.1 195.2 L268.2 195.5 L272.2 196.2 L276.0 197.4 L279.5 199.1 L282.5 201.2 L285.0 203.6 L287.1 206.1 L288.9 208.6 L290.6 211.0 L292.4 213.2 L294.5 215.2 L297.1 217.2 L300.0 219.2 L303.1 221.4 L306.2 224.0 L309.0 226.8 L311.1 230.0Z%22/%3E%3Cpath d=%22M470.0 230.0 L470.3 243.6 L466.2 256.9 L458.5 269.4 L448.0 280.7 L435.9 290.7 L423.1 299.8 L410.4 308.0 L398.0 315.8 L386.0 323.3 L374.1 330.7 L361.9 337.8 L349.0 344.2 L335.3 349.6 L320.8 353.6 L305.7 356.2 L290.3 357.3 L275.0 357.3 L260.0 356.5 L245.2 355.4 L230.4 354.4 L215.3 353.7 L199.5 353.2 L182.9 352.5 L165.6 351.1 L148.2 348.3 L131.4 343.5 L116.2 336.6 L103.5 327.3 L94.1 316.0 L88.4 303.4 L86.2 290.0 L86.9 276.7 L89.5 263.8 L92.8 251.8 L95.7 240.6 L97.5 230.0 L97.8 219.5 L96.8 208.7 L95.3 197.3 L94.0 185.3 L94.2 172.7 L96.5 160.1 L101.6 147.9 L109.7 136.6 L120.5 126.6 L133.4 118.2 L147.8 111.3 L163.1 105.7 L178.8 101.1 L194.7 97.2 L210.7 93.8 L226.9 91.0 L243.4 89.1 L260.0 88.4 L276.6 89.4 L292.8 92.3 L308.0 97.3 L321.8 104.2 L333.9 112.6 L344.3 121.9 L353.3 131.3 L361.5 140.4 L369.9 148.6 L379.2 155.9 L390.0 162.6 L402.5 169.1 L416.3 176.0 L430.8 184.0 L444.6 193.4 L456.5 204.3 L465.3 216.7 L470.0 230.0Z%22/%3E%3Cpath d=%22M1106.8 520.0 L1105.3 522.9 L1103.8 525.7 L1102.4 528.4 L1101.0 531.1 L1099.7 533.7 L1098.2 536.4 L1096.5 538.9 L1094.5 541.4 L1092.0 543.7 L1089.1 545.7 L1085.9 547.4 L1082.4 548.7 L1078.8 549.9 L1075.2 550.9 L1071.5 551.9 L1067.8 552.9 L1064.0 554.0 L1060.0 555.1 L1055.8 556.0 L1051.3 556.6 L1046.7 556.6 L1042.3 556.1 L1038.1 554.8 L1034.4 552.8 L1031.5 550.2 L1029.2 547.1 L1027.7 543.9 L1026.8 540.6 L1026.1 537.6 L1025.6 534.7 L1024.8 532.2 L1023.7 529.8 L1022.2 527.5 L1020.3 525.2 L1018.4 522.7 L1016.5 520.0 L1015.1 517.1 L1014.2 514.0 L1014.1 510.9 L1014.7 507.8 L1016.1 504.8 L1018.0 502.0 L1020.3 499.4 L1022.9 496.9 L1025.7 494.6 L1028.7 492.4 L1031.9 490.2 L1035.3 488.3 L1039.0 486.6 L1043.0 485.3 L1047.2 484.6 L1051.5 484.4 L1055.9 484.9 L1060.0 485.9 L1063.9 487.4 L1067.4 489.0 L1070.6 490.7 L1073.7 492.2 L1076.7 493.5 L1079.9 494.5 L1083.4 495.3 L1087.2 496.0 L1091.3 496.8 L1095.4 498.0 L1099.4 499.6 L1102.9 501.6 L1105.7 504.2 L1107.6 507.2 L1108.6 510.4 L1108.6 513.6 L1108.0 516.9 L1106.8 520.0Z%22/%3E%3Cpath d=%22M1277.2 520.0 L1273.3 533.8 L1269.9 547.4 L1266.6 561.0 L1262.7 574.6 L1257.5 588.2 L1250.3 601.4 L1240.9 613.8 L1229.4 625.3 L1216.0 635.6 L1201.4 644.8 L1186.0 653.3 L1170.3 661.5 L1154.3 669.8 L1137.8 678.4 L1120.5 687.3 L1101.9 696.2 L1081.7 704.1 L1060.0 710.3 L1037.1 713.6 L1014.0 713.3 L991.6 709.1 L971.2 700.8 L953.5 689.1 L939.2 675.0 L928.1 659.5 L919.7 643.9 L912.9 629.0 L906.4 615.4 L899.3 603.3 L890.8 592.4 L880.6 582.0 L869.1 571.5 L857.1 560.3 L845.9 548.0 L836.5 534.5 L830.1 520.0 L827.1 504.9 L827.7 489.7 L831.4 474.6 L837.7 460.1 L845.9 446.0 L855.3 432.4 L865.5 419.1 L876.7 406.0 L888.9 393.3 L902.7 381.2 L918.5 370.3 L936.2 361.2 L955.9 354.7 L976.9 351.0 L998.6 350.3 L1020.1 352.3 L1040.7 356.3 L1060.0 361.5 L1078.1 366.7 L1095.4 371.3 L1112.6 374.6 L1130.5 376.6 L1149.6 377.7 L1170.1 378.7 L1191.8 380.6 L1213.8 384.2 L1234.9 390.4 L1253.8 399.5 L1269.3 411.5 L1280.5 425.7 L1287.2 441.5 L1289.7 458.1 L1288.8 474.6 L1285.7 490.5 L1281.5 505.6 L1277.2 520.0Z%22/%3E%3Cpath d=%22M851.9 80.0 L850.6 88.5 L847.8 96.7 L843.9 104.6 L839.1 112.1 L834.0 119.4 L828.9 126.6 L824.1 134.0 L819.4 141.8 L814.6 150.1 L809.1 158.7 L802.5 167.3 L794.4 175.4 L784.5 182.4 L772.9 187.7 L760.1 190.8 L746.6 191.6 L733.0 190.1 L720.0 186.7 L708.0 182.0 L697.0 176.7 L686.9 171.4 L677.4 166.7 L667.9 162.8 L658.0 159.5 L647.6 156.6 L636.5 153.7 L625.2 150.2 L614.1 145.8 L603.8 140.3 L595.0 133.5 L588.0 125.6 L583.0 116.9 L579.9 107.8 L578.4 98.5 L578.0 89.2 L578.4 80.0 L579.4 70.9 L580.8 61.8 L582.9 52.8 L586.0 43.9 L590.5 35.3 L596.6 27.2 L604.6 20.1 L614.1 14.2 L624.9 9.6 L636.4 6.2 L648.1 3.9 L659.3 2.1 L669.9 0.4 L679.8 -1.8 L689.3 -4.8 L698.9 -8.8 L708.9 -13.6 L720.0 -18.8 L732.2 -23.6 L745.5 -27.3 L759.6 -29.4 L773.7 -29.2 L787.1 -26.6 L799.3 -21.8 L809.8 -15.0 L818.3 -6.8 L825.0 2.2 L830.2 11.5 L834.4 20.7 L838.0 29.5 L841.5 38.0 L844.7 46.4 L847.8 54.6 L850.2 63.0 L851.7 71.5 L851.9 80.0Z%22/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+}
+
+.safari-root .has-deco {
+  position: relative;
+  overflow: clip;
+}
+
+.safari-root .has-deco > :not(.deco) {
+  position: relative;
+  z-index: 1;
+}
+
+.safari-root .deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.safari-root .deco svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.safari-root .frond {
+  width: clamp(200px, 24vw, 360px);
+  color: var(--sage);
+  opacity: 0.17;
+}
+
+.safari-root .frond svg {
+  transform-origin: 12% 92%;
+  animation: safariFrondSway var(--fd, 9s) ease-in-out infinite;
+}
+
+@keyframes safariFrondSway {
+  0%,
+  100% {
+    rotate: -2.5deg;
+  }
+  50% {
+    rotate: 3deg;
+  }
+}
+
+.safari-root .trail {
+  width: min(760px, 70vw);
+  color: var(--accent);
+  opacity: 0.2;
+}
+
+.safari-root .horizon {
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 170px;
+  color: var(--ink);
+  opacity: 0.1;
+}
+
+.safari-root .horizon svg {
+  height: 100%;
+}
+
+.safari-root .faq.has-deco {
+  padding-bottom: 230px;
+}
+
+/* ===================================================================
+   FAIRMONT VELVET SHUTTER ENTRANCE
+   =================================================================== */
+.safari-root .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  animation: safariIntroFail 0s 4s forwards;
+}
+
+@keyframes safariIntroFail {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+.safari-root .intro-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: radial-gradient(ellipse at 50% 50%, #2a1f17 0%, #120c08 82%);
+  transition: transform 1.15s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.safari-root .intro-half.t {
+  top: 0;
+  border-bottom: 1px solid rgba(199, 154, 115, 0.22);
+}
+
+.safari-root .intro-half.b {
+  bottom: 0;
+  border-top: 1px solid rgba(199, 154, 115, 0.22);
+}
+
+.safari-root .intro-seam {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 1px;
+  z-index: 2;
+  background: linear-gradient(90deg, transparent, #c79a73, transparent);
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s;
+}
+
+.safari-root .intro-iris {
+  position: absolute;
+  width: 44vmax;
+  height: 44vmax;
+  border-radius: 50%;
+  z-index: 2;
+  border: 1px solid rgba(199, 154, 115, 0.55);
+  box-shadow: 0 0 80px rgba(199, 154, 115, 0.25);
+  transform: scale(0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease-out;
+}
+
+.safari-root .intro-flare {
+  position: absolute;
+  width: 65vmax;
+  height: 2px;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 235, 205, 0.95),
+    rgba(199, 154, 115, 0.4) 40%,
+    transparent 75%
+  );
+  transform: scaleX(0.2);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s;
+}
+
+.safari-root .intro-c {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: #e9dcc6;
+  transition: opacity 0.45s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.safari-root .intro-c img {
+  height: 54px;
+  width: auto;
+}
+
+.safari-root .intro-c span {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+.safari-root .intro-c i {
+  width: 150px;
+  height: 1px;
+  background: rgba(233, 220, 198, 0.25);
+  overflow: hidden;
+  position: relative;
+}
+
+.safari-root .intro-c i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c79a73;
+  transform-origin: left;
+  animation: safariIntroBar 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes safariIntroBar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.safari-root .intro.open .intro-seam {
+  transform: scaleX(1);
+  opacity: 0.75;
+}
+
+.safari-root .intro.open .intro-iris {
+  transform: scale(2.8);
+  opacity: 0;
+  border-width: 2px;
+  animation: safariIrisBurst 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.safari-root .intro.open .intro-flare {
+  transform: scaleX(1.6);
+  opacity: 0;
+  animation: safariFlareFlash 0.85s ease-out;
+}
+
+@keyframes safariIrisBurst {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+@keyframes safariFlareFlash {
+  0% {
+    opacity: 1;
+    transform: scaleX(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.7);
+  }
+}
+
+.safari-root .intro.open .intro-half.t {
+  transform: translateY(-102%);
+}
+
+.safari-root .intro.open .intro-half.b {
+  transform: translateY(102%);
+}
+
+.safari-root .intro.open .intro-c {
+  opacity: 0;
+  transform: scale(1.18);
+}
+
+/* ===================================================================
+   ICONS OF THE WILD
+   =================================================================== */
+.safari-root .ic-sub {
+  max-width: 520px;
+  margin: -30px auto 40px;
+  text-align: center;
+  font-size: 14.5px;
+}
+
+.safari-root .icons .kicker {
+  margin-bottom: 44px;
+}
+
+.safari-root .ic-row {
+  display: flex;
+  gap: 12px;
+  height: 560px;
+}
+
+.safari-root .ic-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+  outline-offset: 4px;
+  transition: flex 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.safari-root .ic-panel.on {
+  flex: 4.2 1 0;
+  cursor: default;
+}
+
+.safari-root .ic-panel .frame {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.safari-root .ic-panel .frame img {
+  transform: scale(1.15);
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s;
+}
+
+.safari-root .ic-panel:not(.on) .frame img {
+  filter: saturate(0.55) brightness(0.75);
+}
+
+.safari-root .ic-panel.on .frame img {
+  transform: scale(1.02);
+}
+
+.safari-root .ic-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 15, 10, 0.08) 22%,
+    rgba(20, 15, 10, 0.62) 60%,
+    rgba(20, 15, 10, 0.92) 100%
+  );
+}
+
+.safari-root .ic-num {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-family: var(--serif);
+  font-size: 15px;
+  color: #fff;
+  opacity: 0.85;
+}
+
+.safari-root .ic-vert {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  font-size: 24px;
+  color: #fff;
+  white-space: nowrap;
+  transition: opacity 0.4s;
+}
+
+.safari-root .ic-panel.on .ic-vert {
+  opacity: 0;
+}
+
+.safari-root .ic-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 34px;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.safari-root .ic-panel.on .ic-body {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0.35s;
+}
+
+.safari-root .ic-latin {
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.6px;
+  color: var(--accent-2);
+}
+
+.safari-root .ic-body h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1;
+  margin: 6px 0 12px;
+}
+
+.safari-root .ic-body p {
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.safari-root .ic-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+
+.safari-root .ic-meta span {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 13px;
+}
+
+.safari-root .ic-meta b {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.safari-root .ic-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 6px 0 18px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s;
+}
+
+.safari-root .ic-cta span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ease);
+}
+
+.safari-root .ic-cta span svg {
+  width: 12px;
+  height: 12px;
+}
+
+.safari-root .ic-cta:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.safari-root .ic-cta:hover span {
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+  .safari-root .ic-row {
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+  }
+  .safari-root .ic-panel {
+    flex: none;
+    height: 86px;
+    transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .safari-root .ic-panel.on {
+    flex: none;
+    height: 460px;
+  }
+  .safari-root .ic-vert {
+    writing-mode: horizontal-tb;
+    transform: none;
+    left: 20px;
+    bottom: auto;
+    top: 50%;
+    margin-top: -16px;
+    font-size: 22px;
+  }
+  .safari-root .ic-num {
+    left: auto;
+    right: 20px;
+    top: 50%;
+    margin-top: -11px;
+  }
+  .safari-root .ic-panel.on .ic-num {
+    top: 20px;
+    margin-top: 0;
+  }
+  .safari-root .ic-body {
+    padding: 22px;
+  }
+}
+
+/* ===================================================================
+   A DAY IN THE WILD
+   =================================================================== */
+.safari-root .day {
+  position: relative;
+  height: 460vh;
+  background: #2d3655;
+}
+
+.safari-root .day-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  color: #fff;
+}
+
+.safari-root .day-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--t, #2d3655), var(--b, #f0a979));
+}
+
+.safari-root .day-stars {
+  position: absolute;
+  inset: 0 0 30% 0;
+  opacity: 0;
+}
+
+.safari-root .day-stars i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  animation: safariTwinkle var(--d) ease-in-out infinite;
+  animation-delay: var(--dl);
+}
+
+@keyframes safariTwinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.safari-root .day-sun {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  margin: -55px 0 0 -55px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fffbe8 0%,
+    #ffe3a1 45%,
+    #ffc06a 70%,
+    rgba(255, 180, 90, 0) 72%
+  );
+  box-shadow: 0 0 120px 40px rgba(255, 200, 120, 0.45);
+  will-change: left, top;
+}
+
+.safari-root .day-moon {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  margin: -35px 0 0 -35px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffdf3, #e9e3cf 60%, #cfc6ad);
+  box-shadow: 0 0 60px 16px rgba(240, 235, 210, 0.25);
+  opacity: 0;
+}
+
+.safari-root .day-land {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  color: var(--land, #241a16);
+}
+
+.safari-root .day-land svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.safari-root .day-ui {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 440px) 1fr auto;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  gap: 20px;
+  padding-top: 120px;
+  padding-bottom: 40px;
+}
+
+.safari-root .day-head {
+  grid-column: 1 / -1;
+  align-self: start;
+}
+
+.safari-root .day-head .eyebrow {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.safari-root .day-head .h2 {
+  color: inherit;
+  margin-top: 8px;
+  max-width: 14ch;
+}
+
+.safari-root .day-stage.light {
+  color: var(--head);
+}
+
+.safari-root .day-cards {
+  position: relative;
+  grid-column: 1;
+  align-self: start;
+  min-height: 240px;
+}
+
+.safari-root .day-card {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  padding: 26px 28px;
+  border-radius: 22px;
+  background: rgba(20, 15, 25, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.safari-root .day-stage.light .day-card {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.safari-root .day-card.on {
+  opacity: 1;
+  transform: none;
+}
+
+.safari-root .day-time {
+  font-family: var(--serif);
+  font-size: 42px;
+  line-height: 1;
+  color: var(--accent-2);
+}
+
+.safari-root .day-stage.light .day-time {
+  color: var(--accent);
+}
+
+.safari-root .day-card h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 26px;
+  margin: 10px 0 8px;
+}
+
+.safari-root .day-card p {
+  font-size: 15px;
+  line-height: 1.75;
+  opacity: 0.9;
+}
+
+.safari-root .day-nav {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: center;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 1px solid currentColor;
+  padding: 10px 18px 10px 0;
+  border-radius: 0 18px 18px 0;
+  background: rgba(20, 15, 25, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.safari-root .day-stage.light .day-nav {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.safari-root .day-nav button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 0 8px 18px;
+  color: inherit;
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+
+.safari-root .day-nav button::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.4s var(--ease);
+}
+
+.safari-root .day-nav button[aria-current="true"] {
+  opacity: 1;
+}
+
+.safari-root .day-nav button[aria-current="true"]::before {
+  transform: scale(1.7);
+  background: var(--accent-2);
+}
+
+.safari-root .day-nav span {
+  font-size: 10.5px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.safari-root .day-nav b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 18px;
+}
+
+@media (max-width: 900px) {
+  .safari-root .day {
+    height: 420vh;
+  }
+  .safari-root .day-ui {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    padding-top: 100px;
+  }
+  .safari-root .day-nav {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: row;
+    border-left: 0;
+    border-bottom: 1px solid currentColor;
+    gap: 0;
+    justify-content: space-between;
+    padding: 10px 14px 0;
+    border-radius: 14px 14px 0 0;
+  }
+  .safari-root .day-nav button {
+    padding: 0 0 10px;
+    align-items: center;
+  }
+  .safari-root .day-nav button::before {
+    left: 50%;
+    top: auto;
+    bottom: -4px;
+    margin: 0 0 0 -3.5px;
+  }
+  .safari-root .day-nav span {
+    display: none;
+  }
+  .safari-root .day-nav b {
+    font-size: 14px;
+  }
+  .safari-root .day-cards {
+    grid-row: 3;
+    align-self: start;
+  }
+  .safari-root .day-card {
+    padding: 20px;
+  }
+  .safari-root .day-time {
+    font-size: 32px;
+  }
+  .safari-root .day-sun {
+    width: 80px;
+    height: 80px;
+    margin: -40px 0 0 -40px;
+  }
+  .safari-root .day-land {
+    height: 34%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safari-root .day {
+    height: auto;
+  }
+  .safari-root .day-stage {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+  }
+  .safari-root .day-cards {
+    display: grid;
+    gap: 12px;
+    min-height: 0;
+  }
+  .safari-root .day-card {
+    position: relative;
+    opacity: 1;
+    transform: none;
+  }
+  .safari-root .day-nav {
+    display: none;
+  }
+}
+
+/* ===================================================================
+   GREAT MIGRATION
+   =================================================================== */
+.safari-root .mig {
+  padding-bottom: 150px;
+}
+
+.safari-root .mig .kicker {
+  margin-bottom: 14px;
+}
+
+.safari-root .mg-sub {
+  max-width: 620px;
+  margin: 0 auto 44px;
+  text-align: center;
+  font-size: 14.5px;
+}
+
+.safari-root .mg-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 40px;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.safari-root .mg-mapbox {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 14px;
+  box-shadow: 0 30px 60px -40px rgba(47, 34, 25, 0.45);
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+.safari-root .mg-canvas-wrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.safari-root .mg-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.safari-root .mg-radar {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: safariMgRadarSpin 4.8s linear infinite;
+}
+
+@keyframes safariMgRadarSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.safari-root .mg-map {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+  background: #f4ecdf;
+}
+
+.safari-root .mg-lbl {
+  font-family: var(--sans);
+  font-size: 11px;
+  fill: #6e6862;
+}
+
+.safari-root .mg-lbl.ctry {
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  fill: #8b7a64;
+}
+
+.safari-root .mg-lbl.water {
+  fill: #5f8792;
+  font-style: italic;
+}
+
+.safari-root .mg-route-draw {
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.safari-root .mg-stops circle {
+  fill: #fff;
+  stroke: #a8714f;
+  stroke-width: 2;
+}
+
+.safari-root .mg-swarm circle {
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.safari-root .mg-herd {
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.safari-root .mg-herd .pulse {
+  fill: #a8714f;
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: safariPulse 2.2s ease-out infinite;
+}
+
+.safari-root .mg-herd .pulse.d2 {
+  animation-delay: 1.1s;
+}
+
+@keyframes safariPulse {
+  from {
+    transform: scale(0.65);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.safari-root .mg-panel {
+  position: relative;
+  padding: 8px 0;
+}
+
+.safari-root .mg-topmeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.safari-root .mg-month {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(44px, 5vw, 64px);
+  line-height: 1;
+  color: var(--head);
+}
+
+.safari-root .mg-season {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(168, 113, 79, 0.3);
+  background: #faf6f0;
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.safari-root .mg-where {
+  display: inline-flex;
+  margin: 14px 0 6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: #f5ede6;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.safari-root .mg-panel h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--head);
+  margin: 6px 0 8px;
+}
+
+.safari-root .mg-panel p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  max-width: 420px;
+}
+
+.safari-root .mg-panel.swap > * {
+  animation: safariMgReveal 0.55s var(--ease) both;
+}
+
+.safari-root .mg-panel.swap > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.safari-root .mg-panel.swap > :nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.safari-root .mg-panel.swap > :nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+@keyframes safariMgReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.safari-root .ic-cta.dark {
+  background: var(--ink);
+  color: #fff;
+}
+
+.safari-root .ic-cta.dark span {
+  background: var(--accent);
+}
+
+.safari-root .ic-cta.dark:hover {
+  background: var(--accent);
+}
+
+.safari-root .mg-note {
+  display: block;
+  margin-top: 14px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.safari-root .mg-months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 6px;
+  max-width: 1080px;
+  margin: 36px auto 0;
+}
+
+.safari-root .mg-months button {
+  position: relative;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 13px;
+  color: var(--head);
+  overflow: hidden;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+
+.safari-root .mg-months button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.safari-root .mg-months button[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.safari-root .mg-months i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--accent-2);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.safari-root .mg-months button[aria-selected="true"] i {
+  animation: safariMgBar var(--mgDur, 3.2s) linear forwards;
+}
+
+.safari-root .mig.paused .mg-months i {
+  animation: none;
+}
+
+@keyframes safariMgBar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.safari-root .mg-dust {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.safari-root .mg-dust i {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(199, 154, 115, 0.72), rgba(168, 113, 79, 0));
+  animation: safariDustFloat var(--dur, 9s) ease-in-out infinite;
+  animation-delay: var(--dl, 0s);
+}
+
+@keyframes safariDustFloat {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate(var(--dx, 30px), -130px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .safari-root .mg-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .safari-root .mg-months {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .safari-root .mg-months {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .safari-root .mg-months::-webkit-scrollbar {
+    display: none;
+  }
+  .safari-root .mg-months button {
+    flex: 0 0 58px;
+  }
+}
+
+/* ===================================================================
+   NIGHT SAFARI
+   =================================================================== */
+.safari-root .night {
+  position: relative;
+  height: clamp(620px, 92vh, 820px);
+  background: #060a06;
+  color: #fff;
+  overflow: hidden;
+  --x: 62%;
+  --y: 55%;
+  --r: 190px;
+  touch-action: pan-y;
+}
+
+.safari-root .ns-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.safari-root .ns-dark,
+.safari-root .ns-lit {
+  position: absolute;
+  inset: 0;
+}
+
+.safari-root .ns-dark svg,
+.safari-root .ns-lit > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.safari-root .ns-lit {
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    #000 35%,
+    rgba(0, 0, 0, 0.6) 60%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    #000 35%,
+    rgba(0, 0, 0, 0.6) 60%,
+    transparent 100%
+  );
+}
+
+.safari-root .ns-torch {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle calc(var(--r) * 1.05) at var(--x) var(--y),
+    rgba(255, 230, 170, 0.1),
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+
+.safari-root .ns-reticle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--r) * 1.15);
+  height: calc(var(--r) * 1.15);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.62;
+}
+
+.safari-root .ns-reticle i,
+.safari-root .ns-reticle b {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: block;
+  border: 1px dashed rgba(255, 222, 145, 0.38);
+  animation: safariSpin 18s linear infinite;
+}
+
+.safari-root .ns-reticle b {
+  inset: 14%;
+  border-style: solid;
+  border-color: rgba(199, 154, 115, 0.22) transparent;
+  animation-direction: reverse;
+  animation-duration: 10s;
+}
+
+.safari-root .night.ping .ns-reticle i {
+  animation: safariGyroShock 0.7s ease-out;
+}
+
+.safari-root .ns-animal {
+  position: absolute;
+  width: clamp(64px, var(--w), 150px);
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+
+.safari-root .ns-animal img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5));
+}
+
+.safari-root .ns-animal figcaption {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translate(-50%, 6px);
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.4s var(--bounce);
+}
+
+.safari-root .ns-animal.found figcaption {
+  opacity: 1;
+  transform: translate(-50%, -4px);
+}
+
+.safari-root .ns-eyes span {
+  position: absolute;
+  display: flex;
+  gap: var(--g, 7px);
+  animation: safariEyeBlink var(--d, 5s) infinite;
+  animation-delay: var(--dl, 0s);
+}
+
+.safari-root .ns-eyes span::before,
+.safari-root .ns-eyes span::after {
+  content: "";
+  width: var(--s, 5px);
+  height: var(--s, 5px);
+  border-radius: 50%;
+  background: #ffe27a;
+  box-shadow: 0 0 8px 2px rgba(255, 214, 90, 0.65);
+}
+
+@keyframes safariEyeBlink {
+  0%,
+  46%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(0.1);
+  }
+}
+
+.safari-root .ns-flies i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e9ff9a;
+  box-shadow: 0 0 10px 3px rgba(220, 255, 130, 0.55);
+  animation: safariFly var(--d) ease-in-out infinite alternate,
+    safariGlow 2.4s ease-in-out infinite;
+  animation-delay: var(--dl), var(--dl);
+}
+
+@keyframes safariFly {
+  to {
+    transform: translate(var(--tx), var(--ty));
+  }
+}
+
+@keyframes safariGlow {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.safari-root .ns-panel {
+  position: absolute;
+  left: max(32px, calc((100vw - 1200px) / 2 + 32px));
+  top: 90px;
+  z-index: 3;
+  width: min(380px, calc(100% - 64px));
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(10, 14, 10, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.safari-root .ns-panel .eyebrow {
+  color: var(--accent-2);
+}
+
+.safari-root .ns-panel .h2 {
+  color: #fff;
+  margin: 8px 0 12px;
+}
+
+.safari-root .ns-panel p {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.safari-root .ns-found {
+  margin: 18px 0 20px;
+}
+
+.safari-root .ns-count {
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.safari-root .ns-count b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 22px;
+  color: #fff;
+  letter-spacing: 0;
+}
+
+.safari-root .ns-found ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  list-style: none;
+}
+
+.safari-root .ns-found li {
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  transition: all 0.4s;
+}
+
+.safari-root .ns-found li.on {
+  border-style: solid;
+  border-color: var(--accent-2);
+  background: rgba(199, 154, 115, 0.18);
+  color: #fff;
+}
+
+.safari-root .ns-found.done .ns-count {
+  color: var(--accent-2);
+}
+
+@media (max-width: 900px) {
+  .safari-root .night {
+    height: auto;
+    padding-top: 0;
+    --r: 130px;
+  }
+  .safari-root .ns-panel {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin: 0;
+    border-radius: 0;
+    background: #0a0f0a;
+    border: 0;
+    padding: 70px 22px 26px;
+  }
+  .safari-root .ns-scene {
+    position: relative;
+    height: 520px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safari-root .ns-lit {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE
+   =================================================================== */
+@media (max-width: 1100px) {
+  .safari-root .t2,
+  .safari-root .t5 {
+    display: none;
+  }
+  .safari-root .mega-body {
+    grid-template-columns: 240px 1fr;
+  }
+  .safari-root .mega-main {
+    grid-template-columns: 1fr;
+  }
+  .safari-root .mega-feature {
+    display: none;
+  }
+  .safari-root .mega-main.search .prop-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .safari-root .mega-trust span:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .safari-root .props-btn,
+  .safari-root .mega {
+    display: none;
+  }
+  .safari-root .burger {
+    display: flex;
+  }
+  .safari-root .feat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .safari-root .compass-wrap {
+    grid-column: 1 / -1;
+    order: -1;
+    max-width: 390px;
+    margin: 0 auto 10px;
+    width: 100%;
+  }
+  .safari-root .feat-beams {
+    display: none;
+  }
+  .safari-root .row {
+    position: relative;
+    top: auto;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 0 24px;
+  }
+  .safari-root .row + .row {
+    margin-top: 24px;
+  }
+  .safari-root .stack-end {
+    height: 0;
+  }
+  .safari-root .row .frame {
+    aspect-ratio: 16 / 9;
+  }
+  .safari-root .row p {
+    margin: 10px 0 16px;
+  }
+  .safari-root .row-num {
+    position: static;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .safari-root .steps {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 44px;
+  }
+  .safari-root .steps-line {
+    display: none;
+  }
+  .safari-root .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .safari-root .faq-intro {
+    position: static;
+  }
+  .safari-root .rv-cols {
+    grid-template-columns: 1fr 1fr;
+    height: 620px;
+  }
+  .safari-root .f-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .safari-root .tiles .tile {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+  .safari-root .tiles .tile svg {
+    width: 22px;
+    height: 22px;
+  }
+  .safari-root .t1 {
+    left: 4%;
+    top: 16%;
+  }
+  .safari-root .t4 {
+    right: 4%;
+    top: 15%;
+  }
+  .safari-root .t3,
+  .safari-root .t6 {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .safari-root .home-pill {
+    display: none;
+  }
+  .safari-root .frond {
+    width: 180px;
+    opacity: 0.13;
+  }
+  .safari-root .trail {
+    display: none;
+  }
+  .safari-root .horizon {
+    height: 110px;
+  }
+  .safari-root .faq.has-deco {
+    padding-bottom: 160px;
+  }
+  .safari-root .wrap {
+    padding: 0 18px;
+  }
+  .safari-root .nav {
+    padding: 0 10px;
+    top: 10px;
+  }
+  .safari-root .nav-bar {
+    height: 58px;
+    padding: 0 8px 0 16px;
+  }
+  .safari-root .logo img {
+    height: 34px;
+  }
+  .safari-root .nav-act > .btn {
+    display: none;
+  }
+  .safari-root .drawer {
+    inset: 78px 10px auto 10px;
+    max-height: calc(100dvh - 88px);
+  }
+  .safari-root .hero {
+    padding-top: 116px;
+  }
+  .safari-root .hero-sub {
+    font-size: 14.5px;
+  }
+  .safari-root .scroll-cue {
+    margin: 12px auto 0;
+  }
+  .safari-root .feat-grid {
+    grid-template-columns: 1fr;
+  }
+  .safari-root .feat-col {
+    gap: 18px;
+  }
+  .safari-root .compass-stage {
+    max-width: 290px;
+  }
+  .safari-root .compass-badge {
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+  }
+  .safari-root .arc-row {
+    height: 250px;
+    gap: 8px;
+  }
+  .safari-root .arc-panel {
+    border-radius: 22px;
+  }
+  .safari-root .arc-panel:nth-child(odd) {
+    margin-top: -12px;
+  }
+  .safari-root .arc-panel:nth-child(even) {
+    margin-top: 12px;
+  }
+  .safari-root .rv-cols {
+    grid-template-columns: 1fr;
+    height: 560px;
+  }
+  .safari-root .f-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .safari-root .f-cta {
+    padding: 60px 0 40px;
+  }
+  .safari-root .sec {
+    padding: 80px 0;
+  }
+  .safari-root .acc {
+    padding: 80px 0 70px;
+  }
+  .safari-root .acc-track {
+    gap: 18px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .safari-root .room {
+    flex-basis: 76vw;
+  }
+  .safari-root .acc-rail {
+    margin: 24px 18px 0;
+  }
+  .safari-root .qa summary {
+    font-size: 16.5px;
+    padding: 18px;
+  }
+  .safari-root .qa-a {
+    padding: 0 18px 18px;
+  }
+  .safari-root .totop {
+    right: 14px;
+    bottom: 84px;
+  }
+}
+
+@media (max-width: 760px) {
+  .safari-root .dm {
+    padding: 0;
+    align-items: end;
+  }
+  .safari-root .dm-panel {
+    max-height: 94dvh;
+    border-radius: 24px 24px 0 0;
+  }
+  .safari-root .dm-media {
+    aspect-ratio: 4 / 3;
+  }
+  .safari-root .dm-arrow {
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+  }
+  .safari-root .dm-arrow.prev {
+    left: 12px;
+  }
+  .safari-root .dm-arrow.next {
+    right: 12px;
+  }
+  .safari-root .dm-top {
+    top: 12px;
+    right: 12px;
+  }
+  .safari-root .dm-tools span {
+    width: 32px;
+    height: 32px;
+  }
+  .safari-root .dm-close {
+    width: 42px;
+    height: 42px;
+  }
+  .safari-root .dm-count {
+    left: 12px;
+    bottom: 12px;
+  }
+  .safari-root .dm-dots {
+    bottom: 14px;
+  }
+  .safari-root .dm-body {
+    padding: 24px 18px 30px;
+  }
+  .safari-root .dm-amen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .safari-root .dm-amen li {
+    justify-content: flex-start;
+    padding: 13px 14px;
+    white-space: normal;
+  }
+  .safari-root .dm-amen li + li {
+    border-left: 0;
+  }
+  .safari-root .dm-amen li:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+  .safari-root .dm-amen li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .safari-root .dm-related {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .safari-root .rel {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+  }
+  .safari-root .rel .frame {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+  .safari-root .rel .badge {
+    left: 8px;
+    bottom: 8px;
+    font-size: 9.5px;
+    padding: 3px 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .safari-root .drawer-foot {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .safari-root .hero {
+    padding-top: 106px;
+  }
+  .safari-root .hero h1 {
+    font-size: clamp(34px, 9.8vw, 44px);
+  }
+  .safari-root .tiles .tile {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .safari-root .tiles .tile svg {
+    width: 19px;
+    height: 19px;
+  }
+  .safari-root .tile.cal {
+    font-size: 18px;
+    padding-top: 9px;
+  }
+  .safari-root .t1 {
+    left: 10px;
+    top: 82px;
+  }
+  .safari-root .t4 {
+    right: 10px;
+    top: 82px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safari-root .rv-cols {
+    height: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .safari-root .rv-move {
+    animation: none !important;
+  }
+  .safari-root .rv-move [aria-hidden="true"] {
+    display: none;
+  }
+  .safari-root *,
+  .safari-root *::before,
+  .safari-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .safari-root [data-reveal],
+  .safari-root [data-stagger] > * {
+    opacity: 1 !important;
+  }
+}
