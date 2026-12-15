@@ -243,14 +243,35 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
     };
   }, []);
 
-  // Lock Lenis while modal or menu overlay is open
+  // Track whether a global Header modal (Menu / Find My Stay) is open
+  const [headerModalOpen, setHeaderModalOpen] = useState(false);
+  const menuOpenRef = useRef(false);
+
   useEffect(() => {
-    const locked = megaOpen || drawerOpen || !!selectedStay;
+    menuOpenRef.current = megaOpen || drawerOpen;
+  }, [megaOpen, drawerOpen]);
+
+  useEffect(() => {
+    const syncHeaderModal = () => {
+      setHeaderModalOpen(document.documentElement.dataset.headerModal === "open");
+    };
+    syncHeaderModal();
+    const obs = new MutationObserver(syncHeaderModal);
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-header-modal"],
+    });
+    return () => obs.disconnect();
+  }, []);
+
+  // Lock Lenis while modal, safari drawer, or global header overlay is open
+  useEffect(() => {
+    const locked = megaOpen || drawerOpen || !!selectedStay || headerModalOpen;
     if (lenisRef.current) {
       if (locked) lenisRef.current.stop();
       else lenisRef.current.start();
     }
-  }, [megaOpen, drawerOpen, selectedStay]);
+  }, [megaOpen, drawerOpen, selectedStay, headerModalOpen]);
 
   // Escape & resize cleanup for menus
   useEffect(() => {
@@ -297,7 +318,7 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
     const onScroll = () => {
       const y = window.scrollY;
       setNavScrolled(y > 30);
-      if (y > 400 && y > lastY + 6 && !megaOpen && !drawerOpen) {
+      if (y > 400 && y > lastY + 6 && !menuOpenRef.current) {
         setNavHidden(true);
       } else if (y < lastY - 6 || y < 400) {
         setNavHidden(false);
@@ -316,7 +337,7 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
         lenisRef.current = null;
       }
     };
-  }, [megaOpen, drawerOpen]);
+  }, []);
 
   // Hero embers canvas + mouse parallax tiles
   useEffect(() => {

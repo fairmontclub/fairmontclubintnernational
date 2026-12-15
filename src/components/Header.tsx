@@ -73,11 +73,14 @@ export function Header() {
   useEffect(() => {
     if (menuOpen || finderOpen) {
       document.body.style.overflow = "hidden";
+      document.documentElement.dataset.headerModal = "open";
     } else {
       document.body.style.overflow = "";
+      delete document.documentElement.dataset.headerModal;
     }
     return () => {
       document.body.style.overflow = "";
+      delete document.documentElement.dataset.headerModal;
     };
   }, [menuOpen, finderOpen]);
 
@@ -202,7 +205,8 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-[600] bg-[#0d100f]/96 backdrop-blur-xl text-white overflow-y-auto animate-overlay-in flex flex-col justify-between focus:outline-none"
+          data-lenis-prevent
+          className="fixed inset-0 z-[600] bg-[#0d100f]/96 backdrop-blur-xl text-white overflow-y-auto overscroll-contain animate-overlay-in flex flex-col justify-between focus:outline-none"
         >
           {/* Overlay Top Bar */}
           <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 pt-7 pb-6 flex items-center justify-between gap-4">
@@ -491,7 +495,8 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Search for your sanctuary"
-          className="fixed inset-0 z-[600] bg-white text-[#0f0f0f] overflow-y-auto animate-overlay-in focus:outline-none"
+          data-lenis-prevent
+          className="fixed inset-0 z-[600] bg-white text-[#0f0f0f] overflow-y-auto overscroll-contain animate-overlay-in focus:outline-none"
         >
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-8">
             <div className="flex items-center justify-between pb-6 border-b border-[#e5e2dc]">
