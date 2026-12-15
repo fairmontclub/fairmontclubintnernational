@@ -160,9 +160,9 @@ export function Header() {
         </header>
       ) : null}
 
-      {/* Signature Floating Bottom-Center Pill Dock */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40">
-        <div className="flex items-center gap-1.5 rounded-full bg-[#161818]/78 backdrop-blur-md border border-white/15 p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.38)] transition-all duration-500">
+      {/* Signature Floating Pill Dock (full-width bottom bar on mobile, floating pill on sm+) */}
+      <div className="fixed bottom-0 inset-x-0 sm:bottom-6 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40">
+        <div className="flex items-center justify-between sm:justify-center gap-1.5 sm:rounded-full bg-[#161818]/94 sm:bg-[#161818]/78 backdrop-blur-md border-t sm:border border-white/15 px-2.5 pt-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] sm:p-1.5 shadow-[0_-8px_30px_rgba(0,0,0,0.28)] sm:shadow-[0_14px_40px_rgba(0,0,0,0.38)] transition-all duration-500">
           <button
             type="button"
             onClick={() => {
@@ -170,22 +170,22 @@ export function Header() {
               setFinderOpen(false);
             }}
             aria-label="Open navigation menu"
-            className="inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white bg-white/[0.04] border border-white/25 hover:bg-white/15 transition-colors cursor-pointer whitespace-nowrap"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2.5 rounded-full px-2.5 sm:px-5 py-2.5 text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.22em] text-white bg-white/[0.04] border border-white/25 hover:bg-white/15 transition-colors cursor-pointer whitespace-nowrap"
           >
-            <Menu className="w-3.5 h-3.5" />
+            <Menu className="w-3.5 h-3.5 shrink-0" />
             <span>Menu</span>
           </button>
 
           <Link
             href="/safari"
             aria-label="Explore Wildlife Safari"
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] border transition-colors whitespace-nowrap ${
+            className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full px-2.5 sm:px-4 py-2.5 text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.22em] border transition-colors whitespace-nowrap ${
               isSafari
                 ? "bg-[#A8714F] text-white border-[#C79A73]/60"
                 : "text-[#f2d6be] bg-[#A8714F]/22 border-[#C79A73]/35 hover:bg-[#A8714F] hover:text-white"
             }`}
           >
-            <Compass className="w-3.5 h-3.5" />
+            <Compass className="w-3.5 h-3.5 shrink-0" />
             <span>Safari</span>
           </Link>
 
@@ -197,9 +197,9 @@ export function Header() {
                 setMenuOpen(false);
               }}
               aria-label="Find my stay or voyage"
-              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white bg-white/[0.12] border border-white/15 hover:bg-white hover:text-black transition-colors cursor-pointer whitespace-nowrap"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full px-2.5 sm:px-5 py-2.5 text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.22em] text-white bg-white/[0.12] border border-white/15 hover:bg-white hover:text-black transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Search className="w-3.5 h-3.5" />
+              <Search className="w-3.5 h-3.5 shrink-0" />
               <span>Find My Stay</span>
             </button>
           )}

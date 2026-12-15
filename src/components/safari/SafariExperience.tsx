@@ -295,11 +295,12 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
     };
   }, [megaOpen, drawerOpen, selectedStay, closeAllMenus]);
 
-  // Lenis + Nav scroll state
+  // Lenis (desktop fine-pointer only for native mobile 60/120fps scroll) + Nav scroll state
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isCoarse = window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 900;
     let rafId = 0;
-    if (!reduce) {
+    if (!reduce && !isCoarse) {
       const lenis = new Lenis({
         lerp: 0.18,
         wheelMultiplier: 1.5,
@@ -369,7 +370,7 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
     let raf = 0;
     let mx = -999;
     let my = -999;
-    const N = window.innerWidth <= 600 ? 16 : 28;
+    const N = window.innerWidth <= 600 ? 10 : 28;
     const pts = Array.from({ length: N }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
@@ -891,7 +892,7 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
     let pVis = false;
     let pRaf = 0;
     const flock = Array.from(
-      { length: window.innerWidth <= 600 ? 75 : 140 },
+      { length: window.innerWidth <= 600 ? 40 : 140 },
       (_, i) => ({
         off: (Math.random() - 0.5) * 0.14,
         ox: (Math.random() - 0.5) * 18,
@@ -1138,10 +1139,13 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
       }
 
       const D = 1.05;
+      const isMobile = window.innerWidth <= 900;
       animate(
         root.querySelectorAll("#heroTitle .w"),
-        { opacity: [0, 1], y: [40, 0], filter: ["blur(12px)", "blur(0px)"] },
-        { duration: 1, delay: stagger(0.09, { startDelay: 0.25 + D }), ease: EASE }
+        isMobile
+          ? { opacity: [0, 1], y: [24, 0] }
+          : { opacity: [0, 1], y: [40, 0], filter: ["blur(12px)", "blur(0px)"] },
+        { duration: isMobile ? 0.7 : 1, delay: stagger(0.07, { startDelay: 0.2 + D }), ease: EASE }
       );
       animate(
         root.querySelectorAll("[data-hero]"),
@@ -1203,11 +1207,13 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
           (p) => {
             arcP = prog01(p);
             renderArc();
-            arcImgs.forEach((img, k) => {
-              if (img) {
-                img.style.transform = `scale(1.12) translateY(${((arcP - 0.5) * (k % 2 ? 8 : -8)).toFixed(2)}%)`;
-              }
-            });
+            if (window.innerWidth > 768) {
+              arcImgs.forEach((img, k) => {
+                if (img) {
+                  img.style.transform = `scale(1.12) translateY(${((arcP - 0.5) * (k % 2 ? 8 : -8)).toFixed(2)}%)`;
+                }
+              });
+            }
           },
           { target: arcWrap, offset: ["start end", "end start"] }
         );
