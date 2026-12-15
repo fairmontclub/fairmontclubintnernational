@@ -16,7 +16,7 @@ export function EditorialJournal() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-[#e5e2dc]">
           <div>
             <p className="eyebrow text-[#8e795e] mb-3">
-              The Aurelia Journal &amp; Privileges
+              The Fairmont Club Journal &amp; Privileges
             </p>
             <h2
               id="journal-heading"

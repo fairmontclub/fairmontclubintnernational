@@ -6,7 +6,7 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "Private Residences & Villa Rentals",
   description:
-    "Discover multi-bedroom private villas, ski chalets, and turnkey residential ownership with Aurelia estate care.",
+    "Discover multi-bedroom private villas, ski chalets, and turnkey residential stays with Fairmont Club estate care.",
 };
 
 export default function ResidencesPage() {
@@ -18,7 +18,7 @@ export default function ResidencesPage() {
           Architectural Estates in Solitude
         </h1>
         <p className="text-base text-[#4a4a4a] max-w-2xl leading-relaxed">
-          Available for seasonal villa rentals or turnkey private ownership—every residence grants seamless access to Aurelia chefs, thermal sanctuaries, and twenty-four-hour estate stewardship.
+          Available for seasonal villa rentals or turnkey private stays—every residence grants seamless access to Fairmont Club chefs, thermal sanctuaries, and twenty-four-hour estate stewardship.
         </p>
       </div>
 

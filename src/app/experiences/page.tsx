@@ -20,7 +20,7 @@ export default function ExperiencesPage() {
           Rare Access, Shaped by Local Mastery
         </h1>
         <p className="text-base text-[#555555] max-w-2xl leading-relaxed">
-          Every Aurelia sanctuary opens doors normally closed to travelers—from private dawn viewings with temple curators to open-fire coastal harvests and mineral hydrotherapy.
+          Every Fairmont Club International sanctuary opens doors normally closed to travelers—from private dawn viewings with temple curators to open-fire coastal harvests and mineral hydrotherapy.
         </p>
       </div>
 

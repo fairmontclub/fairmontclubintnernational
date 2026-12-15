@@ -7,7 +7,7 @@ import { SEASONAL_OFFERS } from "@/data/editorial";
 export const metadata: Metadata = {
   title: "Seasonal Offers & Privileges",
   description:
-    "Explore complimentary night invitations, alpine thermal packages, and private seaplane transfers.",
+    "Explore illustrative seasonal stay privileges, alpine retreat concepts, and island arrangements subject to client confirmation.",
 };
 
 export default function OffersPage() {

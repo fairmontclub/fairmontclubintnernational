@@ -97,16 +97,16 @@ const COLLECTIONS: TabCollection[] = [
     secondaryLink: { label: "View 2027 Calendar", href: "/stays" },
     slides: [
       {
-        title: "Aurelia Private Jet Salon",
+        title: "Fairmont Club Private Jet Salon",
         image: "/images/voyage-jet.jpg",
         href: "/voyages#private-jet",
-        cta: "View Private Jet",
+        cta: "View Private Air",
       },
       {
-        title: "Aurelia Yachts Aft Marina",
+        title: "Fairmont Club Cruise Marina",
         image: "/images/voyage-yacht.jpg",
         href: "/voyages#yachts",
-        cta: "View Yachts",
+        cta: "View Cruises",
       },
       {
         title: "Serengeti Dawn Flight",

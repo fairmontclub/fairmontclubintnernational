@@ -113,7 +113,7 @@ export function BookingSearchBar() {
                     </span>
                   </div>
                   <span className="text-[10px] uppercase tracking-[0.16em] text-[#9a8468] shrink-0">
-                    ${prop.startingRateUsd.toLocaleString()}+
+                    On Request
                   </span>
                 </button>
               ))}

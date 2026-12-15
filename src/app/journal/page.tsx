@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { JOURNAL_ARTICLES } from "@/data/editorial";
 
 export const metadata: Metadata = {
-  title: "The Aurelia Journal",
+  title: "The Fairmont Club Journal",
   description:
     "Editorial dispatches on architectural craft, regional gastronomy, thermal wellness, and conservation.",
 };
@@ -15,7 +15,7 @@ export default function JournalPage() {
   return (
     <div className="pt-28 lg:pt-36 bg-[#f4f2ef]">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-16 border-b border-[#d8d4cd]">
-        <p className="eyebrow text-[#9a8468] mb-4">The Aurelia Journal</p>
+        <p className="eyebrow text-[#9a8468] mb-4">The Fairmont Club Journal</p>
         <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#1a1a1a] max-w-3xl leading-[1.1] mb-5">
           Dispatches on Architecture, Craft &amp; Place
         </h1>

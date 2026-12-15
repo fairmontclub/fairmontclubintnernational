@@ -22,7 +22,7 @@ const BENTO_TILES = [
   {
     id: "voyages",
     eyebrow: "Private Voyages",
-    title: "Aurelia Jet & Yachts",
+    title: "Cruises & Private Air",
     href: "/voyages",
     image: "/images/voyage-yacht.jpg",
     span: "lg:col-span-4 min-h-[280px] lg:min-h-[288px]",
@@ -56,7 +56,7 @@ export function BentoShowcase() {
           id="bento-heading"
           className="display-serif-upper text-[2.2rem] sm:text-[3rem] lg:text-[3.5rem] text-[#0f0f0f] max-w-2xl mb-14"
         >
-          Modern <em className="italic font-light">Hospitality</em> With Aurelia
+          Modern <em className="italic font-light">Hospitality</em> With Fairmont Club
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-6">

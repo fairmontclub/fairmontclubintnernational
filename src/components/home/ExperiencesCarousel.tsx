@@ -60,7 +60,7 @@ export function ExperiencesCarousel() {
           })}
         </div>
 
-        {/* Bottom Caption & Controls Bar (exact Four Seasons Yachts split rhythm) */}
+        {/* Bottom Caption & Controls Bar */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pt-8">
           <div className="md:col-span-5 flex items-center gap-6">
             <div className="flex items-center gap-2.5">

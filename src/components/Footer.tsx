@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { FOOTER_COLUMNS, LANGUAGES, SITE_BRAND } from "@/data/siteConfig";
+import { validateNewsletterInput } from "@/lib/validation";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -13,8 +14,8 @@ export function Footer() {
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = email.trim();
-    if (!trimmed || !trimmed.includes("@") || !trimmed.includes(".")) {
+    const res = validateNewsletterInput({ email });
+    if (!res.ok) {
       setStatus("error");
       return;
     }
@@ -25,9 +26,9 @@ export function Footer() {
   return (
     <footer className="bg-[#000000] text-white pt-20 pb-28">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Centered Delicate Crest & Wordmark (matching Four Seasons Yachts Footer) */}
+        {/* Centered Delicate Crest & Wordmark */}
         <div className="flex justify-center pb-16">
-          <Link href="/" aria-label="Aurelia Home">
+          <Link href="/" aria-label="Fairmont Club International Home">
             <BrandMark light showSubtitle />
           </Link>
         </div>

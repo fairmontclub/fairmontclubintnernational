@@ -11,8 +11,28 @@ export function NewOpeningsSection() {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
+      setPlaying(false);
+      videoRef.current?.pause();
+    }
+    const handleChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        setPlaying(false);
+        videoRef.current?.pause();
+      }
+    };
+    mq.addEventListener("change", handleChange);
+    return () => mq.removeEventListener("change", handleChange);
+  }, []);
+
+  useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
+    if (!playing) {
+      el.pause();
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting && playing) {
@@ -51,10 +71,10 @@ export function NewOpeningsSection() {
         </p>
         <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
           <Link href="/destinations/amalfi-ravello" className="link-underline text-[#0f0f0f]">
-            Explore Aurelia Ravello
+            Explore Ravello Sanctuary
           </Link>
           <Link href="/destinations/kyoto-higashiyama" className="link-underline text-[#0f0f0f]">
-            Explore Aurelia Kyoto
+            Explore Kyoto Sanctuary
           </Link>
         </div>
       </div>

@@ -9,7 +9,7 @@ import { StaysInquiryForm } from "@/components/stays/StaysInquiryForm";
 export const metadata: Metadata = {
   title: "Check Availability & Bespoke Reservations",
   description:
-    "Explore suite rates and submit a bespoke stay request with our Aurelia Travel Curators.",
+    "Explore suite rates and submit a bespoke stay request with our Fairmont Club International Travel Curators.",
 };
 
 export default async function StaysPage({
@@ -101,10 +101,10 @@ export default async function StaysPage({
                 <div className="pt-4 border-t border-[#e5e2dc] flex items-center justify-between gap-4">
                   <div>
                     <span className="block text-[10px] uppercase tracking-[0.18em] text-[#6b6b6b]">
-                      Indicative Rate
+                      Rates &amp; Availability
                     </span>
-                    <span className="font-serif text-xl text-[#1a1a1a]">
-                      ${prop.startingRateUsd.toLocaleString()} / night
+                    <span className="font-serif text-lg text-[#1a1a1a]">
+                      {prop.rateDisplay}
                     </span>
                   </div>
                   <Link

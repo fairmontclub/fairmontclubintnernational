@@ -15,6 +15,7 @@ import { PROPERTIES, Property, Region } from "@/data/properties";
 
 const REGIONS: ("All" | Region)[] = [
   "All",
+  "India",
   "Europe",
   "Asia-Pacific",
   "Middle East & Africa",
@@ -71,7 +72,7 @@ export function DestinationExplorer() {
           Explore Upcoming Stays &amp; Sanctuaries
         </h2>
 
-        {/* Minimalist Underline Filter Bar (matching Four Seasons Yachts Finder strip) */}
+        {/* Minimalist Underline Filter Bar */}
         <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-12 gap-6 items-end mb-10">
           <div className="sm:col-span-4">
             <label
@@ -242,12 +243,8 @@ export function DestinationExplorer() {
                       </p>
                       <div className="border border-[#0f0f0f]/75 bg-white px-4 py-3 flex items-center justify-between gap-2 text-xs mb-5">
                         <span className="text-[#0f0f0f]">{property.seasonWindow}</span>
-                        <span className="text-[#0f0f0f]">
-                          from{" "}
-                          <strong className="font-semibold">
-                            ${property.startingRateUsd.toLocaleString()}
-                          </strong>
-                          /night
+                        <span className="text-[11px] font-medium text-[#0f0f0f] text-right">
+                          {property.rateDisplay}
                         </span>
                       </div>
 

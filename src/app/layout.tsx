@@ -14,13 +14,16 @@ import { Footer } from "@/components/Footer";
 import { SITE_BRAND } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  ),
   title: {
-    default: `${SITE_BRAND.name} | Luxury Hotels, Resorts & Bespoke Voyages`,
-    template: `%s | ${SITE_BRAND.name}`,
+    default: `${SITE_BRAND.fullName} | Luxury Holidays, Resorts & Private Voyages`,
+    template: `%s | ${SITE_BRAND.fullName}`,
   },
   description: SITE_BRAND.tagline,
   openGraph: {
-    title: `${SITE_BRAND.name} | Luxury Hotels, Resorts & Bespoke Voyages`,
+    title: `${SITE_BRAND.fullName} | Luxury Holidays, Resorts & Private Voyages`,
     description: SITE_BRAND.tagline,
     type: "website",
   },

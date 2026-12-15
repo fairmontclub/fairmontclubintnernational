@@ -16,10 +16,10 @@ export default function VoyagesPage() {
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-16 border-b border-[#242424]">
         <p className="eyebrow text-[#9a8468] mb-4">Bespoke Air &amp; Sea</p>
         <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light max-w-3xl leading-[1.1] mb-5">
-          Aurelia Private Voyages
+          Fairmont Club Voyages
         </h1>
         <p className="text-base text-[#b5b5b5] max-w-2xl leading-relaxed">
-          Seamless multi-destination travel aboard our custom long-range aircraft and ninety-five-suite ocean vessels—extending Aurelia hospitality to sky and sea.
+          Seamless multi-destination travel aboard custom long-range aircraft and ninety-five-suite ocean vessels—extending Fairmont Club International hospitality to sky and sea.
         </p>
       </div>
 

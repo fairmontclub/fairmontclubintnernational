@@ -17,6 +17,19 @@ export function HeroSection() {
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const current = HERO_SLIDES[activeIndex];
 
+  // Respect user reduced-motion preferences by pausing automatic transitions and playback
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
+      setIsPlaying(false);
+    }
+    const handleChange = (e: MediaQueryListEvent) => {
+      setIsPlaying(!e.matches);
+    };
+    mq.addEventListener("change", handleChange);
+    return () => mq.removeEventListener("change", handleChange);
+  }, []);
+
   // Control video playback cleanly when switching slides or toggling pause/play
   useEffect(() => {
     videoRefs.current.forEach((video, idx) => {
@@ -114,7 +127,7 @@ export function HeroSection() {
         );
       })}
 
-      {/* Centered Editorial Lockup — Faithfully mirroring Four Seasons Yachts Hero */}
+      {/* Centered Editorial Lockup */}
       <div className="relative z-20 h-full max-w-[1200px] mx-auto px-6 sm:px-10 flex flex-col items-center justify-center text-center text-white pt-10">
         <p className="eyebrow text-white/80 mb-4 tracking-[0.28em]">
           {current.eyebrow}

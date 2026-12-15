@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -17,6 +17,7 @@ import { BrandMark } from "./BrandMark";
 import { CURRENCIES, PRIMARY_NAV, NavItem, SITE_BRAND } from "@/data/siteConfig";
 import { PROPERTIES, Region } from "@/data/properties";
 import { JOURNAL_ARTICLES } from "@/data/editorial";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 export function Header() {
   const pathname = usePathname();
@@ -29,6 +30,11 @@ export function Header() {
   const [expandedNavId, setExpandedNavId] = useState<string | null>("hotels");
   const [selectedCurrency, setSelectedCurrency] = useState<string>("USD");
   const [currencyOpen, setCurrencyOpen] = useState(false);
+
+  const menuDialogRef = useRef<HTMLDivElement>(null);
+  const finderDialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(menuDialogRef, menuOpen);
+  useFocusTrap(finderDialogRef, finderOpen);
 
   // Discovery / Search state
   const [query, setQuery] = useState("");
@@ -111,7 +117,7 @@ export function Header() {
         <header className="pointer-events-none absolute top-0 left-0 right-0 z-30 flex justify-center pt-6 sm:pt-8">
           <Link
             href="/"
-            aria-label="Aurelia Home"
+            aria-label="Fairmont Club International Home"
             className="pointer-events-auto inline-flex flex-col items-center"
           >
             <BrandMark light showSubtitle />
@@ -124,9 +130,9 @@ export function Header() {
               href="/"
               className="text-[10px] uppercase tracking-[0.22em] text-[#6b6b6b] hover:text-[#0f0f0f] transition-colors hidden sm:inline-block"
             >
-              Aurelia Home
+              Club Home
             </Link>
-            <Link href="/" aria-label="Aurelia Home" className="mx-auto sm:mx-0">
+            <Link href="/" aria-label="Fairmont Club International Home" className="mx-auto sm:mx-0">
               <BrandMark />
             </Link>
             <button
@@ -140,7 +146,7 @@ export function Header() {
         </header>
       )}
 
-      {/* Signature Floating Bottom-Center Pill Dock (Four Seasons Yachts style) */}
+      {/* Signature Floating Bottom-Center Pill Dock */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40">
         <div className="flex items-center gap-1.5 rounded-full bg-[#161818]/78 backdrop-blur-md border border-white/15 p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.38)] transition-all duration-500">
           <button
@@ -176,10 +182,12 @@ export function Header() {
       {/* Full-Screen Atmospheric Navigation Overlay */}
       {menuOpen && (
         <div
+          ref={menuDialogRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-50 bg-[#0d100f]/96 backdrop-blur-xl text-white overflow-y-auto animate-overlay-in flex flex-col justify-between"
+          className="fixed inset-0 z-50 bg-[#0d100f]/96 backdrop-blur-xl text-white overflow-y-auto animate-overlay-in flex flex-col justify-between focus:outline-none"
         >
           {/* Overlay Top Bar */}
           <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 pt-7 pb-6 flex items-center justify-between gap-4">
@@ -349,7 +357,7 @@ export function Header() {
                 )}
               </div>
 
-              {/* Two Featured Visual Cards (matching Four Seasons Yachts overlay) */}
+              {/* Two Featured Visual Cards */}
               <div className="col-span-7 grid grid-cols-2 gap-5">
                 <Link
                   href="/destinations/amalfi-ravello"
@@ -359,7 +367,7 @@ export function Header() {
                   <div className="relative aspect-square w-full overflow-hidden bg-white/5 mb-3">
                     <Image
                       src="/images/dest-amalfi.jpg"
-                      alt="Aurelia Ravello Cliffside"
+                      alt="Fairmont Club Ravello Cliffside"
                       fill
                       sizes="260px"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -369,7 +377,7 @@ export function Header() {
                     Featured Sanctuary
                   </p>
                   <p className="font-serif text-lg text-white group-hover:text-[#dff3fb] transition-colors">
-                    Aurelia Ravello Cliffside
+                    Fairmont Club Ravello Cliffside
                   </p>
                 </Link>
 
@@ -381,7 +389,7 @@ export function Header() {
                   <div className="relative aspect-square w-full overflow-hidden bg-white/5 mb-3">
                     <Image
                       src="/images/voyage-yacht.jpg"
-                      alt="Aurelia Yachts & Private Jet"
+                      alt="Fairmont Club Cruises & Private Air"
                       fill
                       sizes="260px"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -391,7 +399,7 @@ export function Header() {
                     2027 Horizons
                   </p>
                   <p className="font-serif text-lg text-white group-hover:text-[#dff3fb] transition-colors">
-                    Aurelia Jet &amp; Yachts
+                    Cruises &amp; Private Air
                   </p>
                 </Link>
               </div>
@@ -460,13 +468,15 @@ export function Header() {
         </div>
       )}
 
-      {/* Full-Screen Stay & Voyage Discovery Overlay (Four Seasons Yachts Voyage Finder inspired) */}
+      {/* Full-Screen Stay & Voyage Discovery Overlay */}
       {finderOpen && (
         <div
+          ref={finderDialogRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label="Search for your sanctuary"
-          className="fixed inset-0 z-50 bg-white text-[#0f0f0f] overflow-y-auto animate-overlay-in"
+          className="fixed inset-0 z-50 bg-white text-[#0f0f0f] overflow-y-auto animate-overlay-in focus:outline-none"
         >
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-8">
             <div className="flex items-center justify-between pb-6 border-b border-[#e5e2dc]">
@@ -495,7 +505,7 @@ export function Header() {
               </h2>
             </div>
 
-            {/* Underline Filter Bar matching Four Seasons Yachts Finder */}
+            {/* Underline Filter Bar */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 pb-10 border-b border-[#e5e2dc]">
               <div>
                 <label className="block text-[10px] uppercase tracking-[0.2em] text-[#666666] mb-1.5">
@@ -507,6 +517,7 @@ export function Header() {
                   className="w-full border-b border-[#0f0f0f] bg-transparent py-2.5 text-xs uppercase tracking-[0.14em] focus:outline-none"
                 >
                   <option value="All">All Regions</option>
+                  <option value="India">India (Domestic)</option>
                   <option value="Europe">Europe</option>
                   <option value="Asia-Pacific">Asia-Pacific</option>
                   <option value="Middle East & Africa">Middle East &amp; Africa</option>
@@ -616,8 +627,8 @@ export function Header() {
                     </p>
                     <div className="flex items-center justify-between border border-[#d8d4cd] bg-white px-3.5 py-2.5 text-xs mb-4">
                       <span>{prop.seasonWindow}</span>
-                      <span className="font-medium">
-                        from ${prop.startingRateUsd.toLocaleString()}/night
+                      <span className="font-medium text-right">
+                        {prop.rateDisplay}
                       </span>
                     </div>
                     <div className="grid grid-cols-2 gap-2.5">

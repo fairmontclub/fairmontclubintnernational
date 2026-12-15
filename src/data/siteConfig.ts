@@ -23,115 +23,124 @@ export interface NavItem {
   };
 }
 
+export interface PlannedRouteSpec {
+  path: string;
+  label: string;
+  phase: 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  category: "core" | "destinations" | "services" | "explore" | "transactional" | "member" | "legal";
+}
+
 export const SITE_BRAND = {
-  // Temporary client demonstration brand; replace with finalized client brand assets in Phase 2.
-  name: "AURELIA",
-  legalName: "Aurelia Hotels, Resorts & Voyages",
-  tagline: "Sanctuaries of quiet architecture, timeless hospitality, and bespoke journeys.",
-  conciergeEmail: "concierge@client-hospitality-placeholder.com",
-  conciergePhone: "+1 (800) 555-0194",
-  headquartersPlaceholder: "Client Corporate Address — Pending Final Details",
+  name: "FAIRMONT CLUB",
+  subtitle: "INTERNATIONAL",
+  fullName: "Fairmont Club International",
+  legalName: "Fairmont Club International",
+  tagline:
+    "Curated global holidays, private club privileges, resort arrangements, and bespoke voyages.",
+  // Client-supplied corporate contact details remain pending confirmation.
+  conciergeEmail: "concierge@fairmontclub-placeholder.com",
+  conciergePhone: "Client Helpline — Pending Confirmation",
+  headquartersPlaceholder: "Client Corporate Address — Pending Confirmation",
   copyrightYear: 2026,
 };
 
 export const CURRENCIES = [
   { code: "USD", symbol: "$", label: "USD — US Dollar" },
+  { code: "INR", symbol: "₹", label: "INR — Indian Rupee" },
   { code: "EUR", symbol: "€", label: "EUR — Euro" },
   { code: "GBP", symbol: "£", label: "GBP — British Pound" },
-  { code: "CHF", symbol: "CHF", label: "CHF — Swiss Franc" },
-  { code: "JPY", symbol: "¥", label: "JPY — Japanese Yen" },
+  { code: "AED", symbol: "AED", label: "AED — UAE Dirham" },
 ] as const;
 
 export const LANGUAGES = [
   { code: "EN", label: "English" },
   { code: "FR", label: "Français" },
   { code: "IT", label: "Italiano" },
-  { code: "JP", label: "日本語" },
+  { code: "HI", label: "हिन्दी" },
 ] as const;
 
 export const PRIMARY_NAV: NavItem[] = [
   {
-    id: "hotels",
-    label: "Hotels & Resorts",
+    id: "destinations",
+    label: "Destinations",
     href: "/destinations",
     columns: [
       {
-        heading: "By Region",
+        heading: "By Scope & Region",
         links: [
-          { label: "Europe & Mediterranean", href: "/destinations?region=Europe", description: "Coastal cliffs, grand capitals & alpine peaks" },
-          { label: "Asia-Pacific", href: "/destinations?region=Asia-Pacific", description: "Kyoto sanctuaries & Indian Ocean atolls" },
-          { label: "Middle East & Africa", href: "/destinations?region=Middle+East+%26+Africa", description: "Savanna camps & historic riads" },
-          { label: "The Americas", href: "/destinations?region=Americas", description: "Desert canyons, islands & metropolitan icons" },
+          { label: "Domestic Destinations (India)", href: "/destinations/domestic", description: "Heritage palaces, coastal Goa & Himalayan retreats" },
+          { label: "International Destinations", href: "/destinations/international", description: "Europe, Maldives, Kyoto, Africa & Americas" },
+          { label: "Europe & Mediterranean", href: "/destinations?region=Europe" },
+          { label: "Asia-Pacific", href: "/destinations?region=Asia-Pacific" },
         ],
       },
       {
-        heading: "Flagship Properties",
+        heading: "Featured Sanctuaries",
         links: [
-          { label: "Aurelia Ravello Cliffside", href: "/destinations/amalfi-ravello" },
-          { label: "Aurelia Kyoto Higashiyama", href: "/destinations/kyoto-higashiyama" },
-          { label: "Aurelia Paris Place Vendôme", href: "/destinations/paris-vendome" },
-          { label: "Aurelia Noonu Atoll", href: "/destinations/maldives-noonu" },
-          { label: "Aurelia St. Moritz Suvretta", href: "/destinations/st-moritz-suvretta" },
-          { label: "View All Sanctuaries", href: "/destinations" },
+          { label: "Udaipur Lake Pichola, India", href: "/destinations/udaipur-lake-pichola" },
+          { label: "South Goa Coast, India", href: "/destinations/goa-south-coast" },
+          { label: "Ravello Cliffside, Italy", href: "/destinations/amalfi-ravello" },
+          { label: "Kyoto Higashiyama, Japan", href: "/destinations/kyoto-higashiyama" },
+          { label: "Noonu Atoll, Maldives", href: "/destinations/maldives-noonu" },
+          { label: "View All Destinations", href: "/destinations" },
         ],
       },
     ],
     featured: {
-      eyebrow: "New Opening",
-      title: "Aurelia Ravello Cliffside",
-      description: "Terraced limestone suites suspended above the Tyrrhenian Sea, opening for the Mediterranean season.",
+      eyebrow: "Featured Sanctuary",
+      title: "Fairmont Club Ravello Cliffside",
+      description: "Terraced limestone suites suspended above the Tyrrhenian Sea.",
       image: "/images/dest-amalfi.jpg",
       href: "/destinations/amalfi-ravello",
     },
   },
   {
     id: "residences",
-    label: "Private Residences",
+    label: "Resorts & Properties",
     href: "/residences",
     columns: [
       {
-        heading: "Residential Portfolio",
+        heading: "Property Arrangements",
         links: [
-          { label: "Villa & Chalet Rentals", href: "/residences#rentals", description: "Fully serviced private homes for extended stays" },
-          { label: "Residential Ownership", href: "/residences#ownership", description: "Turnkey architectural estates with hotel privileges" },
-          { label: "Island Sanctuary Estates", href: "/destinations/maldives-noonu", description: "Secluded beachfront compounds" },
+          { label: "Villas & Resort Stays", href: "/residences#rentals", description: "Serviced resort suites & private villas" },
+          { label: "Club Estate Privileges", href: "/residences#ownership", description: "Long-term architectural retreats" },
+          { label: "Island Sanctuary Estates", href: "/destinations/maldives-noonu", description: "Overwater & beachfront villas" },
         ],
       },
       {
-        heading: "Owner Privileges",
+        heading: "Member Services",
         links: [
-          { label: "Dedicated Estate Management", href: "/residences#management" },
-          { label: "Private Chef & Sommelier", href: "/experiences" },
-          { label: "Request a Private Dossier", href: "/stays" },
+          { label: "Curated Experiences", href: "/experiences" },
+          { label: "Check Suite Availability", href: "/stays" },
         ],
       },
     ],
     featured: {
       eyebrow: "Private Retreats",
       title: "Architecture in Solitude",
-      description: "Multi-bedroom cliffside villas and alpine chalets curated for unhurried family gatherings.",
+      description: "Multi-bedroom coastal villas and alpine chalets arranged for family holidays.",
       image: "/images/residence-villa.jpg",
       href: "/residences",
     },
   },
   {
     id: "voyages",
-    label: "Jet & Yachts",
+    label: "Cruises & Voyages",
     href: "/voyages",
     columns: [
       {
-        heading: "Signature Voyages",
+        heading: "Air & Sea Journeys",
         links: [
-          { label: "Aurelia Private Jet", href: "/voyages#private-jet", description: "Custom-configured global air itineraries" },
-          { label: "Aurelia Yachts", href: "/voyages#yachts", description: "Intimate Mediterranean & Caribbean sailings" },
-          { label: "2027 Departure Calendar", href: "/voyages#itineraries", description: "Reserve bespoke multi-stop journeys" },
+          { label: "Private Air Journeys", href: "/voyages#private-jet", description: "Bespoke multi-destination air itineraries" },
+          { label: "Cruise & Yacht Holidays", href: "/voyages#yachts", description: "Mediterranean & Caribbean sailings" },
+          { label: "Request Voyage Dossier", href: "/stays" },
         ],
       },
     ],
     featured: {
-      eyebrow: "2027 Around-The-World",
-      title: "Timeless Horizons by Air",
-      description: "Twenty-one days across seven cultural capitals aboard our custom long-range aircraft.",
+      eyebrow: "Signature Sailings",
+      title: "Horizons by Air & Sea",
+      description: "Multi-destination voyages curated with dedicated concierge coordination.",
       image: "/images/voyage-jet.jpg",
       href: "/voyages",
     },
@@ -144,17 +153,17 @@ export const PRIMARY_NAV: NavItem[] = [
       {
         heading: "Curated Pillars",
         links: [
-          { label: "Culinary & Cellar Arts", href: "/experiences#culinary" },
-          { label: "Thermal & Holistic Wellness", href: "/experiences#wellness" },
-          { label: "Cultural Immersion", href: "/experiences#culture" },
-          { label: "Seasonal Offers & Retreats", href: "/offers" },
+          { label: "Culinary & Dining", href: "/experiences#culinary" },
+          { label: "Wellness Sanctuaries", href: "/experiences#wellness" },
+          { label: "Safari & Expeditions", href: "/experiences#expedition" },
+          { label: "Seasonal Offers & Privileges", href: "/offers" },
         ],
       },
     ],
     featured: {
       eyebrow: "Holistic Rituals",
       title: "The Mineral Sanctuaries",
-      description: "Architectural thermal baths and restorative longevity programmes tailored to the individual.",
+      description: "Architectural thermal baths and restorative retreats tailored to the season.",
       image: "/images/exp-wellness.jpg",
       href: "/experiences",
     },
@@ -173,29 +182,28 @@ export const PRIMARY_NAV: NavItem[] = [
 
 export const FOOTER_COLUMNS = [
   {
-    title: "About",
+    title: "Fairmont Club",
     links: [
-      { label: "Our Philosophy", href: "/journal" },
+      { label: "Editorial Journal", href: "/journal" },
       { label: "New Openings", href: "/destinations" },
-      { label: "Sustainability & Craft", href: "/journal/architecture-of-stillness" },
-      { label: "Press Room (Placeholder)", href: "/journal" },
-      { label: "Careers (Placeholder)", href: "/stays" },
+      { label: "Architecture & Craft", href: "/journal/architecture-of-stillness" },
+      { label: "Check Availability", href: "/stays" },
     ],
   },
   {
     title: "Destinations & Stays",
     links: [
-      { label: "Hotels & Resorts", href: "/destinations" },
-      { label: "Private Residences", href: "/residences" },
-      { label: "Seasonal Offers", href: "/offers" },
-      { label: "Check Availability", href: "/stays" },
+      { label: "All Destinations", href: "/destinations" },
+      { label: "Domestic Portfolio", href: "/destinations/domestic" },
+      { label: "International Portfolio", href: "/destinations/international" },
+      { label: "Resorts & Properties", href: "/residences" },
     ],
   },
   {
     title: "Voyages & Lifestyle",
     links: [
-      { label: "Private Jet Journeys", href: "/voyages#private-jet" },
-      { label: "Superyacht Voyages", href: "/voyages#yachts" },
+      { label: "Private Air Journeys", href: "/voyages#private-jet" },
+      { label: "Cruise Holidays", href: "/voyages#yachts" },
       { label: "Culinary & Dining", href: "/experiences#culinary" },
       { label: "Wellness Sanctuaries", href: "/experiences#wellness" },
     ],
@@ -204,9 +212,33 @@ export const FOOTER_COLUMNS = [
     title: "Client Services",
     links: [
       { label: "Bespoke Travel Desk", href: "/stays" },
-      { label: "Modify Reservation", href: "/stays" },
-      { label: "Travel Advisor Portal", href: "/stays" },
-      { label: "Gift Experiences", href: "/offers" },
+      { label: "Holiday Inquiry", href: "/stays" },
+      { label: "Explore Portfolio", href: "/destinations" },
+      { label: "Seasonal Privileges", href: "/offers" },
     ],
   },
+];
+
+// Roadmap target registry for Phases 3-8 (used by architecture specs and future nav rollouts).
+export const PLANNED_ROUTES: PlannedRouteSpec[] = [
+  { path: "/services/hotels", label: "Hotels & Property Arrangements", phase: 3, category: "services" },
+  { path: "/about", label: "About Us", phase: 4, category: "core" },
+  { path: "/contact", label: "Contact Us", phase: 4, category: "core" },
+  { path: "/services", label: "Services", phase: 4, category: "services" },
+  { path: "/services/airlines", label: "Airline Arrangements", phase: 4, category: "services" },
+  { path: "/services/cruises", label: "Cruise Holidays", phase: 4, category: "services" },
+  { path: "/services/packages", label: "Family, Honeymoon & Safari Packages", phase: 4, category: "services" },
+  { path: "/membership", label: "Holiday & VIP Membership", phase: 4, category: "core" },
+  { path: "/reviews", label: "Member Reviews & Video Feedback", phase: 4, category: "explore" },
+  { path: "/entertainment", label: "Entertainment", phase: 4, category: "explore" },
+  { path: "/gallery", label: "Gallery", phase: 4, category: "explore" },
+  { path: "/press", label: "Media & Press", phase: 4, category: "explore" },
+  { path: "/faq", label: "FAQs", phase: 4, category: "legal" },
+  { path: "/legal/privacy-policy", label: "Privacy Policy", phase: 4, category: "legal" },
+  { path: "/legal/terms-and-conditions", label: "Terms & Conditions", phase: 4, category: "legal" },
+  { path: "/legal/refund-policy", label: "Refund Policy", phase: 4, category: "legal" },
+  { path: "/vouchers", label: "Voucher Lookup & Redemption", phase: 6, category: "transactional" },
+  { path: "/pay-now", label: "Pay Now", phase: 6, category: "transactional" },
+  { path: "/member/login", label: "Member Login", phase: 7, category: "member" },
+  { path: "/member/portal", label: "Member Portal", phase: 7, category: "member" },
 ];
