@@ -3456,21 +3456,27 @@
 .safari-root .toast {
   position: fixed;
   left: 50%;
-  bottom: 84px;
+  bottom: 88px;
   z-index: 400;
-  transform: translate(-50%, 160%);
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   padding: 12px 22px;
   border-radius: 99px;
   background: var(--ink);
   color: #fff;
   font-size: 13.5px;
   box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.4);
-  transition: transform 0.5s var(--ease);
+  transition: transform 0.5s var(--ease), opacity 0.35s var(--ease), visibility 0s 0.5s;
   max-width: calc(100vw - 32px);
 }
 
 .safari-root .toast.show {
   transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.5s var(--ease), opacity 0.35s var(--ease);
 }
 
 /* ===================================================================
