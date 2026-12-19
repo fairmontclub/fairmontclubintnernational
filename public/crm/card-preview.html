@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/crm/favicon.png">
+  <script src="/api/crm/config"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>3D Virtual Membership Card Studio — Fairmont Club International</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Dynamic QR Code & Ultra-HD Canvas Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #080c14;
+      --bg-surface: #111927;
+      --gold: #8e795e;
+      --gold-light: #F5E7B2;
+      --gold-dark: #A1750C;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --card-radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1a2942 0%, #080c14 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 14px 80px;
+      overflow-x: hidden;
+    }
+
+    .header-bar {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .badge-pill {
+      background: rgba(142, 121, 94, 0.14);
+      border: 1px solid rgba(142, 121, 94, 0.4);
+      color: var(--gold-light);
+      padding: 5px 16px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .main-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 5vw, 2.3rem);
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: clamp(0.82rem, 2.5vw, 0.95rem);
+      max-width: 580px;
+    }
+
+    /* ── CONTROLS CARD ── */
+    .controls-card {
+      max-width: 900px;
+      margin: 0 auto 28px;
+      background: rgba(17, 25, 39, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+    }
+
+    .control-group input, .control-group select {
+      width: 100%;
+      background: rgba(8, 12, 20, 0.9);
+      border: 1.5px solid rgba(142, 121, 94, 0.3);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      outline: none;
+      font-family: 'Outfit', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .control-group input:focus, .control-group select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(142, 121, 94, 0.3);
+    }
+
+    /* Horizontal scrollable Theme Tabs for Mobile */
+    .theme-tabs-scroll {
+      overflow-x: auto;
+      padding-bottom: 6px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .theme-tabs-scroll::-webkit-scrollbar { display: none; }
+
+    .theme-tabs {
+      display: flex;
+      gap: 8px;
+      width: max-content;
+      margin: 0 auto;
+    }
+
+    .theme-tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E2E8F0;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s;
+    }
+
+    .theme-tab-btn.active {
+      background: linear-gradient(135deg, #8e795e 0%, #AA7C11 100%);
+      border-color: #F5E7B2;
+      color: #0A111C;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(142, 121, 94, 0.4);
+    }
+
+    /* ── STAGE & 3D WRAPPER ── */
+    .stage-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-action {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(142, 121, 94, 0.35);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+    }
+
+    .btn-action:hover {
+      background: rgba(142, 121, 94, 0.18);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .btn-action.btn-download {
+      background: linear-gradient(135deg, #8e795e 0%, #AA7C11 100%);
+      color: #090E17;
+      border: none;
+      box-shadow: 0 4px 16px rgba(142, 121, 94, 0.35);
+    }
+
+    .btn-action.btn-download:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 22px rgba(142, 121, 94, 0.5);
+    }
+
+    .card-scene {
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 1.586 / 1;
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      cursor: pointer;
+      position: relative;
+      container-type: inline-size;
+      container-name: vcard;
+    }
+
+    .card-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.2, 0.85, 0.35, 1.05);
+      border-radius: var(--card-radius);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-3d.flipped {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--card-radius);
+      -webkit-backface-visibility: hidden !important;
+      backface-visibility: hidden !important;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4.2cqw 4.8cqw;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      user-select: none;
+      box-sizing: border-box;
+    }
+
+    .card-face.front {
+      transform: rotateY(0deg) translateZ(1px);
+      -webkit-transform: rotateY(0deg) translateZ(1px);
+      z-index: 2;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    .card-face.back {
+      transform: rotateY(180deg) translateZ(1px);
+      -webkit-transform: rotateY(180deg) translateZ(1px);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card-3d.flipped .card-face.front {
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .card-3d.flipped .card-face.back {
+      z-index: 2;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Ambient Sheen */
+    .card-face::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 40%, transparent 60%);
+      pointer-events: none;
+      border-radius: var(--card-radius);
+    }
+
+    /* ── CARD THEMES (9 VARIANTS) ── */
+    
+    /* 1. GOLD */
+    .theme-gold {
+      background: linear-gradient(135deg, rgba(4, 38, 30, 0.88) 0%, rgba(8, 58, 48, 0.76) 50%, rgba(2, 22, 18, 0.95) 100%),
+                  url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1400&q=85') center/cover no-repeat;
+      border-color: rgba(52, 211, 153, 0.75);
+      box-shadow: 0 16px 45px rgba(4, 38, 30, 0.4), inset 0 0 40px rgba(52, 211, 153, 0.15);
+    }
+    .theme-gold .tier-name { color: #d4bc9c; font-family: 'Cinzel', serif; letter-spacing: 1.5px; }
+
+    /* 2. PLATINUM */
+    .theme-platinum {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(6, 10, 22, 0.88) 100%),
+                  url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1400&q=85') center/cover no-repeat !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+      box-shadow: 0 16px 45px rgba(2, 6, 16, 0.6), inset 0 0 40px rgba(255, 255, 255, 0.05);
+    }
+    .theme-platinum .tier-name { color: #FFFFFF !important; font-family: 'Cinzel', serif; letter-spacing: 2.2px; font-weight: 800; }
+
+    /* 3. SILVER */
+    .theme-silver {
+      background: linear-gradient(135deg, rgba(7, 26, 60, 0.88) 0%, rgba(12, 42, 88, 0.78) 50%, rgba(4, 15, 38, 0.95) 100%),
+                  url('https://images.unsplash.com/photo-1599661046289-e31897846e41?w=1400&q=85') center/cover no-repeat;
+      border-color: rgba(142, 121, 94, 0.75);
+      box-shadow: 0 16px 45px rgba(5, 20, 50, 0.4), inset 0 0 40px rgba(142, 121, 94, 0.15);
+    }
+    .theme-silver .tier-name { color: #FDE68A; font-family: 'Cinzel', serif; letter-spacing: 1.8px; }
+
+    /* 4. PREMIUM ELITE */
+    .theme-premium-elite {
+      background: linear-gradient(180deg, rgba(23, 37, 84, 0.82) 0%, rgba(15, 23, 42, 0.96) 100%),
+                  url('https://images.unsplash.com/photo-1514890547357-a9ee288728e0?w=1400&q=85') center/cover no-repeat;
+      border-color: rgba(142, 121, 94, 0.55);
+    }
+    .theme-premium-elite .tier-name { color: #FCD34D; font-family: 'Cinzel', serif; font-weight: 800; }
+
+    /* 5. FAMILY */
+    .theme-family {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.2);
+    }
+    .theme-family .tier-name { color: #1E3A5F; font-family: 'Cinzel', serif; font-weight: 800; }
+    .theme-family .card-top-tag, .theme-family .brand-title, .theme-family .member-name, .theme-family .valid-date { color: #0F172A !important; }
+    .theme-family .brand-sub, .theme-family .member-id, .theme-family .valid-label { color: #475569 !important; }
+    .theme-family .perk-pill { background: rgba(15, 23, 42, 0.08) !important; border-color: rgba(15, 23, 42, 0.15) !important; color: #1E293B !important; }
+    .theme-family .script-tagline { color: #2E5A88 !important; }
+
+    /* 6. STUDENT */
+    .theme-student {
+      background: linear-gradient(180deg, rgba(74, 29, 90, 0.82) 0%, rgba(31, 11, 46, 0.96) 100%),
+                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&q=85') center/cover no-repeat;
+      border-color: rgba(244, 114, 182, 0.45);
+    }
+    .theme-student .tier-name { color: #FBCFE8; font-family: 'Cinzel', serif; font-weight: 800; }
+
+    /* 7. ADVENTURE */
+    .theme-adventure {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(10, 16, 26, 0.96) 100%),
+                  url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&q=85') center/cover no-repeat;
+      border-color: rgba(148, 163, 184, 0.45);
+    }
+    .theme-adventure .tier-name { color: #BAE6FD; font-family: 'Cinzel', serif; font-weight: 800; }
+
+    /* 8. HONEYMOON */
+    .theme-honeymoon {
+      background: linear-gradient(180deg, rgba(69, 26, 3, 0.82) 0%, rgba(30, 10, 2, 0.96) 100%),
+                  url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1400&q=85') center/cover no-repeat;
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+    .theme-honeymoon .tier-name { color: #FDE68A; font-family: 'Cinzel', serif; font-weight: 700; }
+
+    /* 9. GLOBAL TRAVELLER */
+    .theme-global {
+      background: linear-gradient(180deg, rgba(3, 15, 38, 0.88) 0%, rgba(2, 6, 23, 0.98) 100%),
+                  url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&q=85') center/cover no-repeat;
+      border-color: rgba(96, 165, 250, 0.5);
+    }
+    .theme-global .tier-name { color: #FCD34D; font-family: 'Cinzel', serif; font-weight: 800; }
+
+    /* ── CARD INTERNALS (RESPONSIVE TYPOGRAPHY) ── */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 2cqw;
+    }
+
+    .brand-logo-icon {
+      width: 6.8cqw;
+      height: 6.8cqw;
+      min-width: 24px;
+      min-height: 24px;
+      background: #fff;
+      border-radius: 50%;
+      padding: 2px;
+      object-fit: contain;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      border: 1.5px solid rgba(142, 121, 94, 0.8);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5cqw;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: 1.2px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    .brand-sub {
+      font-size: 1.15cqw;
+      color: #FDE68A;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .card-top-tag {
+      font-size: 1.35cqw;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: right;
+      line-height: 1.25;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    }
+
+    /* Card Middle (Left: Chip + Details, Right: QR Box) */
+    .card-middle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1cqw 0;
+      position: relative;
+      z-index: 2;
+      gap: 16px;
+    }
+
+    .member-details-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 1.8cqw;
+      margin-bottom: 0.8cqw;
+    }
+
+    /* Hide chip-row on tiers that do not have physical chip */
+    .theme-platinum .chip-row,
+    .theme-global .chip-row,
+    .theme-global-elite .chip-row,
+    .theme-silver .chip-row,
+    .theme-bharat .chip-row,
+    .theme-family .chip-row,
+    .theme-student .chip-row,
+    .theme-adventure .chip-row,
+    .theme-honeymoon .chip-row,
+    .no-chip .chip-row {
+      display: none !important;
+    }
+
+    .gold-chip {
+      width: 8cqw;
+      height: 5.8cqw;
+      min-width: 32px;
+      min-height: 22px;
+      background: linear-gradient(135deg, #fce08b 0%, #d4a737 40%, #aa771c 70%, #fdf0a6 100%);
+      border-radius: 5px;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      overflow: hidden;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .gold-chip::before {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border: 1px solid rgba(100, 70, 10, 0.6);
+      border-radius: 3px;
+    }
+
+    .gold-chip::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(100, 70, 10, 0.5);
+    }
+
+    .contactless-icon {
+      width: 3.6cqw;
+      height: 3.6cqw;
+      min-width: 14px;
+      min-height: 14px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .tier-name {
+      font-family: 'Cinzel', serif;
+      font-size: 3.4cqw;
+      font-weight: 800;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+      margin-bottom: 0.4cqw;
+      line-height: 1.15;
+    }
+
+    .member-name {
+      font-family: 'Outfit', 'Montserrat', sans-serif;
+      font-size: 3.8cqw;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-transform: capitalize;
+      letter-spacing: 0.6px;
+      margin-bottom: 0.4cqw;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.85);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 58cqw;
+    }
+
+    .member-id {
+      font-family: 'Outfit', 'Courier New', monospace, sans-serif;
+      font-size: 2.2cqw;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.75) !important;
+      letter-spacing: 2px;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      display: block;
+      border: none !important;
+      box-shadow: none !important;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+      line-height: 1.2;
+      margin-top: 0.3cqw;
+      margin-bottom: 1.8cqw;
+    }
+
+    .front-qr-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6cqw;
+      flex-shrink: 0;
+    }
+
+    .card-qr-box {
+      width: 12.5cqw;
+      height: 12.5cqw;
+      min-width: 48px;
+      min-height: 48px;
+      background: #ffffff;
+      padding: 3px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .card-qr-box img, .card-qr-box canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .front-qr-label {
+      display: none !important;
+    }
+
+    /* Perks Pills */
+    .perks-row {
+      display: flex;
+      gap: 1.2cqw;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+      margin: 0.5cqw 0 0.5cqw 0;
+      padding: 0;
+      justify-content: flex-start;
+      align-items: center;
+      max-width: 86%;
+    }
+
+    .perk-pill {
+      background: rgba(15, 23, 42, 0.78) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+      padding: 0.85cqw 1.8cqw;
+      border-radius: 8px !important;
+      font-size: 1.55cqw;
+      font-weight: 700;
+      color: #FFFFFF !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8cqw;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+
+    /* Footer */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 2;
+    }
+
+    .valid-label {
+      font-size: 1.25cqw;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #FDE68A;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.2cqw;
+    }
+
+    .valid-date {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.5cqw;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    .script-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2.8cqw;
+      color: #FDE68A;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+      line-height: 1;
+    }
+
+    /* ── CARD BACK DESIGN ── */
+    .back-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      padding-bottom: 1.6cqw;
+      position: relative;
+      z-index: 2;
+    }
+
+    .theme-family .back-header {
+      border-bottom-color: rgba(15, 23, 42, 0.15);
+    }
+
+    .back-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 3cqw;
+      flex: 1;
+      padding: 1.2cqw 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .benefits-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9cqw;
+      flex: 1;
+    }
+
+    .benefits-title {
+      font-size: 1.55cqw;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.2cqw;
+    }
+
+    .theme-family .benefits-title { color: #0f0f0f; }
+
+    .benefits-list li {
+      font-size: 1.5cqw;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 1.2cqw;
+      line-height: 1.2;
+    }
+
+    .theme-family .benefits-list li { color: #1E293B; }
+
+    .back-qr-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6cqw;
+    }
+
+    .back-qr-box {
+      width: 13.5cqw;
+      height: 13.5cqw;
+      min-width: 52px;
+      min-height: 52px;
+      background: #fff;
+      padding: 4px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .back-qr-box img, .back-qr-box canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .back-qr-sub {
+      font-size: 1.05cqw;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .theme-family .back-qr-sub { color: #475569; }
+
+    .back-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 1.5cqw;
+      font-size: 1.35cqw;
+      color: rgba(255, 255, 255, 0.88);
+      position: relative;
+      z-index: 2;
+    }
+
+    .theme-family .back-footer {
+      border-top-color: rgba(15, 23, 42, 0.15);
+      color: #334155;
+    }
+
+    /* HD Export Rules */
+    .export-card-active {
+      width: 856px !important;
+      height: 540px !important;
+      padding: 36px 42px !important;
+      border-radius: 20px !important;
+      box-sizing: border-box !important;
+      transform: none !important;
+      -webkit-transform: none !important;
+      position: relative !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+    }
+    .export-card-active * {
+      text-shadow: none !important;
+    }
+    .export-card-active.theme-platinum .chip-row,
+    .export-card-active.theme-global .chip-row,
+    .export-card-active.theme-global-elite .chip-row,
+    .export-card-active.theme-silver .chip-row,
+    .export-card-active.theme-bharat .chip-row,
+    .export-card-active.theme-family .chip-row,
+    .export-card-active.theme-student .chip-row,
+    .export-card-active.theme-adventure .chip-row,
+    .export-card-active.theme-honeymoon .chip-row,
+    .export-card-active.no-chip .chip-row {
+      display: none !important;
+    }
+    .export-card-active .card-middle {
+      margin: 6px 0 !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+    }
+    .export-card-active .member-details-wrap {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 0 !important;
+    }
+    .export-card-active .tier-name {
+      font-family: 'Cinzel', serif !important;
+      line-height: 1.15 !important;
+      margin-bottom: 4px !important;
+      font-size: 30px !important;
+      letter-spacing: 2.8px !important;
+      font-weight: 800 !important;
+      color: #FFFFFF !important;
+    }
+    .export-card-active .member-name {
+      font-family: 'Outfit', 'Montserrat', sans-serif !important;
+      line-height: 1.15 !important;
+      margin-bottom: 4px !important;
+      font-size: 34px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.5px !important;
+      text-transform: capitalize !important;
+      display: block !important;
+      white-space: nowrap !important;
+      overflow: visible !important;
+      padding-bottom: 0 !important;
+      color: #FFFFFF !important;
+    }
+    .export-card-active .member-id {
+      display: block !important;
+      line-height: 1.2 !important;
+      font-size: 19px !important;
+      letter-spacing: 2px !important;
+      font-weight: 600 !important;
+      color: rgba(255, 255, 255, 0.75) !important;
+      padding: 0 !important;
+      margin-top: 3px !important;
+      margin-bottom: 20px !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .export-card-active .front-qr-wrapper {
+      margin-top: -10px !important;
+    }
+    .export-card-active .card-qr-box {
+      width: 105px !important;
+      height: 105px !important;
+      min-width: 105px !important;
+      min-height: 105px !important;
+      background: #ffffff !important;
+      padding: 6px !important;
+      border-radius: 12px !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+      border: 2px solid rgba(255, 255, 255, 0.95) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+    }
+    .export-card-active .front-qr-label {
+      display: none !important;
+    }
+    .export-card-active .perks-row {
+      display: flex !important;
+      gap: 12px !important;
+      flex-wrap: wrap !important;
+      margin: 0 0 10px 0 !important;
+      padding: 0 !important;
+      max-width: 88% !important;
+    }
+    .export-card-active .perk-pill {
+      font-size: 14.5px !important;
+      font-weight: 700 !important;
+      padding: 10px 18px !important;
+      border-radius: 8px !important;
+      background: rgba(15, 23, 42, 0.78) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+      white-space: nowrap !important;
+      color: #FFFFFF !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      line-height: 1.15 !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+      box-sizing: border-box !important;
+    }
+    .export-card-active .card-footer {
+      margin-top: auto !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: flex-end !important;
+      padding-top: 6px !important;
+    }
+    .export-card-active .valid-label {
+      font-size: 12px !important;
+      letter-spacing: 1.5px !important;
+      color: #FDE68A !important;
+      font-weight: 700 !important;
+      margin-bottom: 2px !important;
+    }
+    .export-card-active .valid-date {
+      font-size: 24px !important;
+      font-weight: 800 !important;
+      color: #FFFFFF !important;
+      letter-spacing: 1px !important;
+      text-transform: uppercase !important;
+    }
+    .export-card-active .script-tagline {
+      font-family: 'Cormorant Garamond', serif !important;
+      font-style: italic !important;
+      font-size: 26px !important;
+      color: #FDE68A !important;
+      font-weight: 700 !important;
+      line-height: 1 !important;
+    }
+
+    /* ── TOAST NOTIFICATION ── */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0F172A;
+      border: 1.5px solid var(--gold);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 9999;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ── ALL 9 CARDS GRID PRESENTATION ── */
+    .grid-section {
+      max-width: 900px;
+      margin: 50px auto 0;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .grid-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 4vw, 1.6rem);
+      color: var(--gold-light);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .all-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .mini-card-wrap {
+      aspect-ratio: 1.586 / 1;
+      cursor: pointer;
+      transition: transform 0.25s;
+    }
+
+    .mini-card-wrap:hover {
+      transform: translateY(-4px);
+    }
+
+    /* High-res offscreen rendering container */
+    #renderExportBox, #cardExportBox {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      width: 856px;
+      height: 540px;
+      border-radius: 26px;
+      overflow: hidden;
+      container-type: inline-size;
+      container-name: vcard;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOAST -->
+  <div class="toast-msg" id="toastMsg">✓ Downloading Ultra-HD Card...</div>
+
+  <!-- HEADER -->
+  <div class="header-bar">
+    <div class="badge-pill">✨ 3D ATM-Style Membership Cards</div>
+    <h1 class="main-title">Fairmont Club International Membership Card Studio</h1>
+    <p class="subtitle">Mobile-optimized interactive 3D virtual cards with dynamic QR generation & 4K Ultra-HD instant image download.</p>
+  </div>
+
+  <!-- LIVE CUSTOMIZER & CONTROLS -->
+  <div class="controls-card">
+    <div class="controls-grid">
+      <div class="control-group">
+        <label>Member Name</label>
+        <input type="text" id="inpMemberName" value="Bhavesh Jain" oninput="updateCardData()">
+      </div>
+      <div class="control-group">
+        <label>Member ID</label>
+        <input type="text" id="inpMemberId" value="FCI261029" oninput="updateCardData()">
+      </div>
+      <div class="control-group">
+        <label>Valid Till Date</label>
+        <input type="text" id="inpValidTill" value="25 Jul 2036" oninput="updateCardData()">
+      </div>
+      <div class="control-group">
+        <label>Select Card Tier</label>
+        <select id="selCardTheme" onchange="selectTheme(this.value)">
+          <option value="bharat">🇮🇳 Bharat Brahman</option>
+          <option value="asian">🏝️ Asian Elite</option>
+          <option value="global" selected>🌍 Global Elite</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Quick Theme Tabs (Scrollable on Mobile) -->
+    <div class="theme-tabs-scroll">
+      <div class="theme-tabs">
+        <button class="theme-tab-btn" onclick="selectTheme('bharat')">🇮🇳 Bharat Brahman</button>
+        <button class="theme-tab-btn" onclick="selectTheme('asian')">🏝️ Asian Elite</button>
+        <button class="theme-tab-btn active" onclick="selectTheme('global')">🌍 Global Elite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D SHOWCASE STAGE -->
+  <div class="stage-container">
+    
+    <!-- Action Controls -->
+    <div class="action-row">
+      <button class="btn-action" onclick="toggleFlip()">🔄 Flip Front / Back</button>
+      <button class="btn-action btn-download" onclick="downloadHDCard('front')">📥 Download Front (HD)</button>
+      <button class="btn-action btn-download" onclick="downloadHDCard('back')">📥 Download Back (HD)</button>
+    </div>
+
+    <!-- MAIN 3D CARD -->
+    <div class="card-scene" onclick="toggleFlip()">
+      <div class="card-3d" id="mainCard3D">
+        
+        <!-- ════ FRONT FACE ════ -->
+        <div class="card-face front theme-platinum" id="cardFront">
+          
+          <div class="card-header">
+            <div class="brand-wrap">
+              <img src="/crm/favicon.png" alt="Logo" class="brand-logo-icon">
+              <div class="brand-text">
+                <span class="brand-title">FAIRMONT CLUB INTERNATIONAL</span>
+                <span class="brand-sub">DISCOVER • BELONG • EXPERIENCE</span>
+              </div>
+            </div>
+            <div class="card-top-tag">TRAVEL<br>MEMBERSHIP<br>CARD</div>
+          </div>
+
+          <div class="card-middle">
+            <div class="member-details-wrap">
+              <div class="chip-row" style="display:none;">
+                <div class="gold-chip"></div>
+                <svg class="contactless-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round"><path d="M7 6a10 10 0 0 1 0 12M11 8a6 6 0 0 1 0 8M15 10a2 2 0 0 1 0 4"/></svg>
+              </div>
+              <div class="tier-name" id="dispTierName">PLATINUM MEMBER</div>
+              <div class="member-name" id="dispMemberName">Bhavesh Jain</div>
+              <div class="member-id" id="dispMemberId">FCI261029</div>
+            </div>
+            <div class="front-qr-wrapper">
+              <div class="card-qr-box" id="frontQrCode"></div>
+              <div class="front-qr-label">SCAN TO VERIFY</div>
+            </div>
+          </div>
+
+          <div class="perks-row" id="dispPerksRow">
+            <span class="perk-pill">💎 Premium Discounts</span>
+            <span class="perk-pill">🛋️ Free Upgrades</span>
+            <span class="perk-pill">👑 VIP Support</span>
+            <span class="perk-pill">⏱️ Early Access</span>
+            <span class="perk-pill">✨ Exclusive Experiences</span>
+          </div>
+
+          <div class="card-footer">
+            <div class="validity-block">
+              <span class="valid-label">VALID TILL</span>
+              <span class="valid-date" id="dispValidTill">25 Jul 2036</span>
+            </div>
+            <div class="script-tagline" id="dispScriptTagline">Travel Beyond Boundaries</div>
+          </div>
+
+        </div>
+
+        <!-- ════ BACK FACE ════ -->
+        <div class="card-face back theme-gold" id="cardBack">
+          
+          <div class="back-header">
+            <div class="brand-wrap">
+              <img src="/crm/favicon.png" alt="Logo" class="brand-logo-icon">
+              <div class="brand-text">
+                <span class="brand-title">FAIRMONT CLUB INTERNATIONAL</span>
+                <span class="brand-sub">DISCOVER • BELONG • EXPERIENCE</span>
+              </div>
+            </div>
+            <div class="card-top-tag" id="dispBackTagline">MEMORIES<br>BEYOND<br>BOUNDARIES</div>
+          </div>
+
+          <div class="back-content">
+            <ul class="benefits-list" id="dispBenefitsList">
+              <li class="benefits-title">MEMBER BENEFITS</li>
+              <li><span class="icon">🏨</span> Upto 25% Discount on Hotels</li>
+              <li><span class="icon">✈️</span> Exclusive Tour Packages</li>
+              <li><span class="icon">👑</span> Priority Customer Support</li>
+              <li><span class="icon">🌍</span> Early Access to New Destinations</li>
+              <li><span class="icon">🎁</span> Special Seasonal Offers</li>
+            </ul>
+
+            <div class="back-qr-container">
+              <div class="back-qr-box" id="backQrCode"></div>
+              <div class="back-qr-sub">SCAN TO VERIFY<br>MEMBERSHIP</div>
+            </div>
+          </div>
+
+          <div class="back-footer">
+            <div class="contact-item">🌐 www.fairmontclub.com</div>
+            <div class="contact-item">📞 +91 98765 43210</div>
+            <div class="contact-item">✉️ support@fairmontclub.com</div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ALL 9 DESIGNS GRID VIEW ════ -->
+  <div class="grid-section">
+    <h2 class="grid-title">All 9 Membership Card Variants</h2>
+    <div class="all-cards-grid" id="allCardsGrid">
+      <!-- Generated via JS -->
+    </div>
+  </div>
+
+  <!-- OFFSCREEN HIGH-RES RENDER BOX FOR ULTRA-HD EXPORT -->
+  <div id="renderExportBox"></div>
+
+  <script>
+    // ── DATA CONFIG FOR 3 OFFICIAL TIERS ──
+    const CARD_TIERS = {
+      'global': {
+        name: 'GLOBAL ELITE',
+        themeClass: 'theme-platinum',
+        tagline: 'Travel Beyond Boundaries',
+        backTagline: 'WORLDWIDE<br>UNLIMITED<br>LUXURY',
+        hasChip: false,
+        perks: [
+          { icon: '🌐', text: 'Global Stays' },
+          { icon: '🏷️', text: 'Upto 40% Travel Desk' },
+          { icon: '👑', text: 'VIP Concierge' },
+          { icon: '🏰', text: 'Luxury Villas' }
+        ],
+        benefits: [
+          { icon: '🏷️', text: 'Upto 40% Discount On Travel Desk' },
+          { icon: '🌐', text: 'Stays in 100+ International Countries' },
+          { icon: '🏰', text: 'Guaranteed 5-Star Luxury Resort Access' },
+          { icon: '🛂', text: 'Complimentary Visa & Forex Assistance' },
+          { icon: '👑', text: '24/7 Dedicated Global Travel Concierge' }
+        ]
+      },
+      'asian': {
+        name: 'ASIAN ELITE',
+        themeClass: 'theme-gold',
+        tagline: 'Exotic Asian Escapes',
+        backTagline: 'TROPICAL<br>ISLANDS &<br>SERENITY',
+        hasChip: true,
+        perks: [
+          { icon: '🏝️', text: 'Asian Destinations' },
+          { icon: '🏷️', text: 'Upto 40% Travel Desk' },
+          { icon: '🏨', text: 'Ocean Beach Resorts' },
+          { icon: '💆', text: 'Couple Spa & Dining' }
+        ],
+        benefits: [
+          { icon: '🏷️', text: 'Upto 40% Discount On Travel Desk' },
+          { icon: '🏝️', text: 'Thailand, Bali, Dubai, Singapore & Malaysia' },
+          { icon: '🏨', text: 'Premium 4-Star & 5-Star Oceanfront Resorts' },
+          { icon: '💆', text: 'Complimentary Resort Spa & Welcome Drinks' },
+          { icon: '👑', text: 'Priority Asian Holiday Helpdesk' }
+        ]
+      },
+      'bharat': {
+        name: 'BHARAT BRAHMAN',
+        themeClass: 'theme-silver',
+        tagline: 'Incredible India Heritage',
+        backTagline: 'ROYAL<br>HERITAGE &<br>SANCTUARY',
+        hasChip: false,
+        perks: [
+          { icon: '🇮🇳', text: 'Pan-India 50+ Cities' },
+          { icon: '🏷️', text: 'Upto 40% Travel Desk' },
+          { icon: '👑', text: 'VIP Member Access' },
+          { icon: '🏔️', text: 'Hills, Beaches & Palaces' }
+        ],
+        benefits: [
+          { icon: '🏷️', text: 'Upto 40% Discount On Travel Desk' },
+          { icon: '🇮🇳', text: 'Goa, Kashmir, Kerala, Rajasthan & Himachal' },
+          { icon: '🏔️', text: 'Premium Heritage Palaces & Mountain Resorts' },
+          { icon: '✨', text: 'Exclusive Member-Only Room Upgrades' },
+          { icon: '🚗', text: '24/7 Domestic Helpline & Sightseeing Support' }
+        ]
+      }
+    };
+
+    // Compatibility Aliases
+    CARD_TIERS['platinum'] = CARD_TIERS['global'];
+    CARD_TIERS['gold'] = CARD_TIERS['asian'];
+    CARD_TIERS['silver'] = CARD_TIERS['bharat'];
+    CARD_TIERS['asian-elite'] = CARD_TIERS['asian'];
+    CARD_TIERS['global-elite'] = CARD_TIERS['global'];
+    CARD_TIERS['bharat-brahman'] = CARD_TIERS['bharat'];
+    CARD_TIERS['bharat-bharman'] = CARD_TIERS['bharat'];
+
+    let currentThemeKey = 'global';
+
+    function toggleFlip() {
+      document.getElementById('mainCard3D').classList.toggle('flipped');
+    }
+
+    function selectTheme(key) {
+      currentThemeKey = key;
+      document.getElementById('selCardTheme').value = key;
+
+      // Update button active state
+      document.querySelectorAll('.theme-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('onclick')?.includes(`'${key}'`));
+      });
+
+      renderMainCard();
+    }
+
+    function updateCardData() {
+      renderMainCard();
+      renderAllGridCards();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function generateQR(elementId, text, size) {
+      const container = document.getElementById(elementId);
+      if (!container) return;
+      container.innerHTML = '';
+      new QRCode(container, {
+        text: text,
+        width: size,
+        height: size,
+        colorDark: "#080c14",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function formatTitleCase(str) {
+      if (!str) return 'Member Name';
+      return str.toLowerCase().replace(/(?:^|\s|-)\S/g, function(c) { return c.toUpperCase(); });
+    }
+
+    function renderMainCard() {
+      const tier = CARD_TIERS[currentThemeKey];
+      const memberName = document.getElementById('inpMemberName').value || 'Bhavesh Jain';
+      const memberId   = document.getElementById('inpMemberId').value || 'FCI261029';
+      const validTill  = document.getElementById('inpValidTill').value || '25 Jul 2036';
+
+      const frontFace = document.getElementById('cardFront');
+      const backFace  = document.getElementById('cardBack');
+
+      // Clear old theme classes
+      Object.values(CARD_TIERS).forEach(t => {
+        frontFace.classList.remove(t.themeClass);
+        backFace.classList.remove(t.themeClass);
+      });
+
+      // Apply current theme
+      frontFace.classList.add(tier.themeClass);
+      backFace.classList.add(tier.themeClass);
+
+      // Toggle chip row based on tier.hasChip
+      const chipRow = frontFace.querySelector('.chip-row');
+      if (chipRow) {
+        chipRow.style.display = tier.hasChip !== false ? 'flex' : 'none';
+      }
+
+      // Texts
+      document.getElementById('dispTierName').textContent = tier.name;
+      document.getElementById('dispMemberName').textContent = formatTitleCase(memberName);
+      document.getElementById('dispMemberId').textContent = memberId.toUpperCase();
+      document.getElementById('dispValidTill').textContent = validTill.toUpperCase();
+      document.getElementById('dispScriptTagline').textContent = tier.tagline;
+      document.getElementById('dispBackTagline').innerHTML = tier.backTagline;
+
+      // Perks
+      const perksWrap = document.getElementById('dispPerksRow');
+      perksWrap.innerHTML = tier.perks.map(p => `<span class="perk-pill">${p.icon} ${p.text}</span>`).join('');
+
+      // Benefits list
+      const benefitsWrap = document.getElementById('dispBenefitsList');
+      benefitsWrap.innerHTML = `
+        <li class="benefits-title">MEMBER BENEFITS</li>
+        ${tier.benefits.map(b => `<li><span class="icon">${b.icon}</span> ${b.text}</li>`).join('')}
+      `;
+
+      // Generate dynamic QR Codes (Redirects directly to official website)
+      generateQR('frontQrCode', `${typeof window.getFairmontVerifyBaseUrl === 'function' ? window.getFairmontVerifyBaseUrl() : window.location.origin}/verify?verified_member=${encodeURIComponent(memberId)}`, 60);
+      generateQR('backQrCode', `${typeof window.getFairmontVerifyBaseUrl === 'function' ? window.getFairmontVerifyBaseUrl() : window.location.origin}/verify?verified_member=${encodeURIComponent(memberId)}`, 74);
+    }
+
+    function renderAllGridCards() {
+      const grid = document.getElementById('allCardsGrid');
+      const memberName = document.getElementById('inpMemberName').value || 'Aarav Mehta';
+      const memberId   = document.getElementById('inpMemberId').value || 'OH-2026-45821';
+      const validTill  = document.getElementById('inpValidTill').value || '27 SEP 2027';
+
+      grid.innerHTML = Object.entries(CARD_TIERS).map(([key, t]) => `
+        <div class="mini-card-wrap" onclick="selectTheme('${key}'); window.scrollTo({top: 140, behavior: 'smooth'});">
+          <div class="card-face front ${t.themeClass}" style="position:relative; width:100%; height:100%;">
+            <div class="card-header">
+              <div class="brand-wrap">
+                <img src="/crm/favicon.png" alt="Logo" class="brand-logo-icon">
+                <div class="brand-text">
+                  <span class="brand-title">FAIRMONT CLUB INTERNATIONAL</span>
+                  <span class="brand-sub">DISCOVER • BELONG • EXPERIENCE</span>
+                </div>
+              </div>
+              <div class="card-top-tag">TRAVEL<br>CARD</div>
+            </div>
+
+            <div class="card-middle">
+              <div class="member-details-wrap">
+                <div class="tier-name">${t.name}</div>
+                <div class="member-name">${memberName}</div>
+                <div class="member-id">${memberId}</div>
+              </div>
+              <div class="chip-qr-wrap">
+                ${t.hasChip ? '<div class="gold-chip" style="display:block;"></div>' : ''}
+              </div>
+            </div>
+
+            <div class="perks-row">
+              ${t.perks.slice(0, 3).map(p => `<span class="perk-pill">${p.icon} ${p.text}</span>`).join('')}
+            </div>
+
+            <div class="card-footer">
+              <div class="validity-block">
+                <span class="valid-label">Valid Till</span>
+                <span class="valid-date">${validTill}</span>
+              </div>
+              <div class="script-tagline">${t.tagline}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ── ULTRA-HD 4X RESOLUTION DOWNLOAD ENGINE ──
+    async function downloadHDCard(side) {
+      showToast(`Generating Ultra-HD ${side.toUpperCase()} Card...`);
+      const originalFace = document.getElementById(side === 'front' ? 'cardFront' : 'cardBack');
+      if (!originalFace) return;
+
+      let exportBox = document.getElementById('cardExportBox');
+      if (!exportBox) {
+        exportBox = document.createElement('div');
+        exportBox.id = 'cardExportBox';
+        document.body.appendChild(exportBox);
+      }
+
+      exportBox.style.cssText = 'position:fixed;left:-9999px;top:0;width:856px;height:540px;overflow:hidden;pointer-events:none;opacity:1;visibility:visible;background:transparent;margin:0;padding:0;';
+      exportBox.innerHTML = '';
+
+      const clone = originalFace.cloneNode(true);
+      clone.classList.remove('front', 'back');
+      clone.classList.add('export-card-active');
+
+      // Strictly remove chip-row if source card has no chip visible
+      const origChipRow = originalFace.querySelector('.chip-row');
+      if (origChipRow && (origChipRow.style.display === 'none' || window.getComputedStyle(origChipRow).display === 'none')) {
+        clone.querySelector('.chip-row')?.remove();
+      }
+
+      exportBox.appendChild(clone);
+
+      const memberId = document.getElementById('inpMemberId')?.value || 'card';
+      const verifyUrl = (typeof window.getFairmontVerifyBaseUrl === 'function' ? window.getFairmontVerifyBaseUrl() : window.location.origin) + '/verify?verified_member=' + encodeURIComponent(memberId);
+      
+      const cloneQr = clone.querySelector(side === 'back' ? '.back-qr-box' : '.card-qr-box');
+      if (cloneQr && typeof QRCode !== 'undefined') {
+        cloneQr.innerHTML = '';
+        try {
+          new QRCode(cloneQr, {
+            text: verifyUrl,
+            width: side === 'back' ? 140 : 100,
+            height: side === 'back' ? 140 : 100,
+            colorDark: '#0f0f0f',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        } catch(e) { console.warn('QR clone export:', e); }
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch(e) {}
+      }
+      await new Promise(r => setTimeout(r, 280));
+
+      const memberName = (document.getElementById('inpMemberName')?.value || 'member').replace(/\s+/g, '_');
+
+      try {
+        const canvas = await html2canvas(clone, {
+          scale: 3.5,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: null,
+          logging: false,
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: 856,
+          windowHeight: 540
+        });
+
+        const link = document.createElement('a');
+        link.download = `Fairmont_${currentThemeKey.toUpperCase()}_Card_${side.toUpperCase()}_${memberId}.png`;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+        showToast(`✓ Downloaded ${side.toUpperCase()} Card in 4K Quality!`);
+      } catch (err) {
+        console.error('Download failed:', err);
+        showToast('❌ Failed to download. Please try again.');
+      } finally {
+        exportBox.innerHTML = '';
+        exportBox.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:856px;height:540px;';
+      }
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMainCard();
+      renderAllGridCards();
+    });
+  </script>
+</body>
+</html>

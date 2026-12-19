@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Verification — Fairmont Club International</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/crm/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="/api/crm/config"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0a0a0a;
+      color: #f8f7f5;
+      font-family: 'Inter', sans-serif;
+      padding: 24px;
+    }
+    .verify-card {
+      width: 100%;
+      max-width: 460px;
+      background: #141414;
+      border: 1px solid #8e795e;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .verify-logo { height: 34px; width: auto; margin-bottom: 20px; }
+    .verify-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8e795e;
+      margin-bottom: 8px;
+    }
+    .verify-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .verify-id-box {
+      margin: 18px 0;
+      padding: 14px;
+      background: #0a0a0a;
+      border: 1px solid rgba(142,121,94,0.45);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #d4bc9c;
+    }
+    .verify-note {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #b8b3aa;
+      margin-bottom: 24px;
+    }
+    .verify-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid #8e795e;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: #8e795e; color: #ffffff; }
+    .btn-primary:hover { background: #a48d6f; }
+    .btn-ghost { color: #f8f7f5; background: transparent; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body>
+  <div class="verify-card">
+    <img src="/crm/logo-light.png" alt="Fairmont Club International" class="verify-logo">
+    <div class="verify-eyebrow">Official Credentials Registry</div>
+    <h1 class="verify-title" id="verifyHeading">Membership Verification</h1>
+    <div class="verify-id-box" id="verifyMemberId">Verifying...</div>
+    <p class="verify-note" id="verifyMessage">Sign in to the Member Portal or contact the Fairmont Club International concierge desk to view full tier privileges.</p>
+    <div class="verify-actions">
+      <a href="/member/login" class="btn btn-primary">Member Portal</a>
+      <a href="/" class="btn btn-ghost">Return to Website</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = (params.get('verified_member') || '').trim();
+      var box = document.getElementById('verifyMemberId');
+      var msg = document.getElementById('verifyMessage');
+      if (id) {
+        box.textContent = 'MEMBER ID: ' + id.toUpperCase();
+        msg.textContent = 'Digital credential presented for Fairmont Club International Membership verification.';
+      } else {
+        box.textContent = 'FAIRMONT CLUB INTERNATIONAL';
+      }
+    })();
+  </script>
+</body>
+</html>

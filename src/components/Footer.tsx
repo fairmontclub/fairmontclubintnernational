@@ -47,16 +47,30 @@ export function Footer() {
                 {column.title}
               </h4>
               <ul className="space-y-3">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/85 hover:text-white/60 transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
+                {column.links.map((link) => {
+                  const isCrmRoute =
+                    link.href.startsWith("/member/") ||
+                    link.href.startsWith("/admin");
+                  return (
+                    <li key={link.label}>
+                      {isCrmRoute ? (
+                        <a
+                          href={link.href}
+                          className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/85 hover:text-white/60 transition-colors"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/85 hover:text-white/60 transition-colors"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

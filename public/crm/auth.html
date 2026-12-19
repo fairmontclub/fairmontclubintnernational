@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/crm/favicon.png">
+  <script src="/api/crm/config"></script>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login / Register — Fairmont Club International</title>
+<meta name="description" content="Secure login and registration portal for Fairmont Club International members.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://fairmontclub.com/member/login">
+<meta property="og:title" content="Login / Register — Fairmont Club International">
+<meta property="og:description" content="Secure login and registration portal for Fairmont Club International members.">
+<meta property="og:url" content="https://fairmontclub.com/member/login">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/crm/favicon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Login / Register — Fairmont Club International">
+<meta name="twitter:description" content="Secure login and registration portal for Fairmont Club International members.">
+<meta name="twitter:image" content="/crm/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="/crm/js/mock-firebase.js"></script>
+<script src="/crm/js/otp-service.js?v=1791191958"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f0f0f;overflow-x:hidden;}
+
+/* ── BACKGROUND ── */
+.auth-bg{position:fixed;inset:0;z-index:0;background:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1800&q=80') center/cover no-repeat;}
+.auth-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,33,74,0.97) 0%,rgba(15,23,42,0.90) 50%,rgba(10,33,74,0.98) 100%);}
+
+/* ── PAGE LOADER ── */
+#pageLoader{position:fixed;inset:0;z-index:9999;background:#0f0f0f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity 0.6s ease;}
+#pageLoader.hide{opacity:0;pointer-events:none;}
+.loader-brand{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-style:italic;color:#8e795e;letter-spacing:1px;}
+.loader-tagline{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:rgba(142,121,94,0.5);margin-top:-14px;}
+.loader-track{width:160px;height:2px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:8px;}
+.loader-fill{height:100%;background:linear-gradient(90deg,#8e795e,#F0D78C);animation:loadFill 1.4s ease forwards;}
+@keyframes loadFill{from{width:0}to{width:100%}}
+
+/* ── WRAP ── */
+.auth-wrap{position:relative;z-index:10;width:100%;max-width:480px;padding:24px 20px;margin:0 auto;}
+
+/* ── LOGO ── */
+.auth-logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:28px;text-decoration:none;}
+.auth-logo img{width:52px;height:52px;border-radius:50%;object-fit:contain;background:#fff;padding:4px;box-shadow:0 4px 20px rgba(0,0,0,0.35);}
+.auth-logo-text{display:flex;flex-direction:column;line-height:1.15;}
+.auth-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;color:#fff;}
+.auth-logo-tag{font-size:0.56rem;color:#8e795e;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;}
+
+/* ── CARD ── */
+.auth-card{background:#fff;border-radius:20px;box-shadow:0 28px 72px rgba(0,0,0,0.45);overflow:hidden;}
+
+/* ── TABS ── */
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#F1F5F9;border-bottom:1px solid #E2E8F0;}
+.auth-tabs.three-col{grid-template-columns:1fr 1fr 1fr;}
+.auth-tab{padding:16px;text-align:center;font-size:0.78rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#94A3B8;cursor:pointer;border:none;background:transparent;font-family:'Inter',sans-serif;transition:all 0.28s;border-bottom:3px solid transparent;}
+.auth-tab.active{color:#0f0f0f;border-bottom-color:#8e795e;background:#fff;}
+
+/* ── BODY ── */
+.auth-body{padding:32px 36px 28px;}
+.auth-pane{display:none;animation:fadeIn 0.3s ease;}
+.auth-pane.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.auth-title{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:600;color:#1E293B;margin-bottom:5px;}
+.auth-sub{font-size:0.84rem;color:#94A3B8;margin-bottom:22px;line-height:1.65;}
+
+/* ── FORM ── */
+.fg{margin-bottom:14px;}
+.fg label{display:block;font-size:0.7rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#475569;margin-bottom:6px;}
+.fg input{width:100%;padding:12px 16px;border:1.5px solid #E2E8F0;border-radius:10px;font-size:0.92rem;color:#1E293B;outline:none;transition:all 0.22s;font-family:'Inter',sans-serif;background:#F8FAFC;}
+.fg input:focus{border-color:#8e795e;background:#fff;box-shadow:0 0 0 3px rgba(142,121,94,0.1);}
+.fg input.err{border-color:#e05252;background:#fff8f8;}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* ── FORGOT ── */
+.auth-forgot{text-align:right;margin:-6px 0 16px;font-size:0.76rem;font-weight:700;color:#8e795e;cursor:pointer;transition:color 0.2s;}
+.auth-forgot:hover{color:#B8922E;}
+
+/* ── BUTTONS ── */
+.auth-btn{width:100%;padding:14px;background:linear-gradient(135deg,#8e795e 0%,#F0D78C 100%);color:#0f0f0f;border:none;border-radius:10px;font-size:0.82rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.28s;box-shadow:0 4px 18px rgba(142,121,94,0.3);display:flex;align-items:center;justify-content:center;gap:10px;}
+.auth-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(142,121,94,0.4);filter:brightness(1.04);}
+.auth-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+
+.auth-divider{display:flex;align-items:center;gap:14px;margin:18px 0;color:#94A3B8;font-size:0.72rem;font-weight:700;letter-spacing:1px;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:#E2E8F0;}
+
+.auth-google-btn{width:100%;padding:12px;background:#fff;color:#1E293B;border:1.5px solid #E2E8F0;border-radius:10px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.22s;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+.auth-google-btn:hover{border-color:#8e795e;background:#FFFBF0;transform:translateY(-1px);}
+
+/* ── MESSAGES ── */
+.auth-msg{padding:11px 14px;border-radius:9px;font-size:0.82rem;font-weight:600;margin-bottom:16px;display:none;line-height:1.5;}
+.auth-msg.show{display:block;}
+.auth-msg.error{background:#FEF2F2;color:#DC2626;border:1px solid #FECACA;}
+.auth-msg.success{background:#F0FDF4;color:#16A34A;border:1px solid #BBF7D0;}
+
+/* ── SPINNER ── */
+.spinner{width:17px;height:17px;border:2px solid rgba(10,33,74,0.25);border-top-color:#0f0f0f;border-radius:50%;animation:spin 0.7s linear infinite;display:none;flex-shrink:0;}
+.spinner.show{display:block;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── NOTE ── */
+.auth-note{text-align:center;margin-top:20px;font-size:0.73rem;color:rgba(255,255,255,0.5);line-height:1.9;}
+.auth-note a{color:#8e795e;font-weight:700;cursor:pointer;transition:color 0.2s;}
+.auth-note a:hover{color:#F0D78C;}
+
+/* ── USER INFO BOX (shown after login if somehow lands here) ── */
+.auth-user-box{text-align:center;padding:28px 20px;}
+.auth-user-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#8e795e,#8e795e);color:#fff;font-size:1.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+
+/* ── OTP FORGOT PASSWORD ── */
+.otp-step{display:none;}
+.otp-step.active{display:block;animation:fadeIn 0.3s ease;}
+.otp-inputs{display:flex;gap:8px;justify-content:center;margin:20px 0;}
+.otp-inputs input{width:48px;height:56px;text-align:center;font-size:1.5rem;font-weight:700;border:1.5px solid #d4e9dc;border-radius:10px;outline:none;font-family:'Inter',sans-serif;background:#f7faf8;transition:all 0.22s;color:#1A2E22;}
+.otp-inputs input:focus{border-color:#8e795e;background:#fff;box-shadow:0 0 0 3px rgba(61,170,106,0.1);}
+.otp-timer{text-align:center;font-size:0.78rem;color:#8e795e;margin-top:8px;}
+.otp-timer strong{color:#8e795e;}
+.otp-resend{text-align:center;margin-top:10px;}
+.otp-resend a{color:#c9920a;font-size:0.78rem;font-weight:700;cursor:pointer;}
+.otp-resend a:hover{color:#a87808;}
+.otp-back{text-align:center;margin-top:16px;font-size:0.78rem;}
+.otp-back a{color:#8e795e;font-weight:700;cursor:pointer;}
+.otp-back a:hover{color:#8e795e;}
+
+@media(max-width:520px){
+  .auth-body{padding:24px 20px 22px;}
+  .form-row2{grid-template-columns:1fr;}
+  .auth-logo-name{font-size:1.15rem;}
+  .otp-inputs input{width:40px;height:48px;font-size:1.2rem;}
+}
+</style>
+  <link rel="icon" type="image/png" sizes="32x32" href="/crm/favicon.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/crm/favicon.png">
+  <link rel="shortcut icon" href="/crm/favicon.png">
+  <!-- PWA Capabilities -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/crm/favicon.png">
+  
+  </head>
+<body>
+
+  <!-- Loader -->
+<div id="pageLoader">
+  <div class="loader-brand">Fairmont Club International</div>
+  <div class="loader-tagline">Member Services & Private Concierge</div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+<div class="auth-bg"></div>
+
+<div class="auth-wrap">
+  <!-- Logo -->
+  <a class="auth-logo" href="/member/login">
+    <img src="/crm/favicon.png" alt="Fairmont Club" width="1024" height="1024">
+    <div class="auth-logo-text">
+      <span class="auth-logo-name">Fairmont Club International</span>
+      <span class="auth-logo-tag">Member Services & Private Concierge</span>
+    </div>
+  </a>
+
+  <div class="auth-card">
+    <div class="auth-tabs" id="authTabs" style="display: none;">
+      <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Login</button>
+    </div>
+
+    <div class="auth-body">
+
+      <!-- ═══ LOGIN ═══ -->
+      <div class="auth-pane active" id="paneLogin">
+        <div class="auth-title">Holiday Member Portal</div>
+        <p class="auth-sub">Sign in to your Fairmont Club traveler account to view holiday nights, bookings &amp; vouchers.</p>
+        <div class="auth-msg" id="loginMsg"></div>
+
+        <div class="fg">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="your@email.com" autocomplete="email">
+        </div>
+        <div class="fg">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <div class="auth-forgot" onclick="showForgotPassword()">Forgot Password?</div>
+
+        <button class="auth-btn" id="loginBtn" onclick="handleLogin()">
+          <span id="loginBtnTxt">Sign In →</span>
+          <div class="spinner" id="loginSpin"></div>
+        </button>
+
+        <div class="auth-divider">OR</div>
+        <button class="auth-google-btn" onclick="handleGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+
+        <div class="auth-note">
+          New to Fairmont Club? <a onclick="switchTab('register')">Create an account →</a>
+        </div>
+
+        <div style="margin-top:16px;padding:11px 14px;border-radius:10px;background:#f8f7f5;border:1px solid #e5e2dc;text-align:center;font-size:0.78rem;color:#555;">
+          Office Staff or Super Admin? <a href="/admin-login" style="color:#8e795e;font-weight:700;text-decoration:none;">Sign in at Office CRM Portal →</a>
+        </div>
+      </div>
+
+      <!-- ═══ REGISTER ═══ -->
+      <div class="auth-pane" id="paneRegister">
+        <div class="auth-title">Create Account ✨</div>
+        <p class="auth-sub">Join 12,000+ travelers and unlock exclusive Fairmont Club deals.</p>
+        <div class="auth-msg" id="registerMsg"></div>
+
+        <div class="fg">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="Rahul Sharma" autocomplete="name">
+        </div>
+        <div class="fg">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" placeholder="member@example.com" autocomplete="email">
+        </div>
+        <div class="fg">
+          <label for="regPhone">Phone Number</label>
+          <input type="tel" id="regPhone" placeholder="Pending Official Helpline" autocomplete="tel">
+        </div>
+        <div class="fg">
+          <label for="regPass">Password</label>
+          <input type="password" id="regPass" placeholder="At least 6 characters" autocomplete="new-password">
+        </div>
+
+        <button class="auth-btn" id="registerBtn" onclick="handleRegister()">
+          <span id="registerBtnTxt">Create Account →</span>
+          <div class="spinner" id="registerSpin"></div>
+        </button>
+
+        <div class="auth-divider">OR</div>
+        <button class="auth-google-btn" onclick="handleGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+
+        <div class="auth-note">
+          Already registered? <a onclick="switchTab('login')">Sign in →</a><br>
+          By registering you agree to our <a href="/terms">Terms</a> &amp; <a href="/privacy">Privacy Policy</a>.
+        </div>
+      </div>
+
+      <!-- ═══ FORGOT PASSWORD ═══ -->
+      <div class="auth-pane" id="paneForgot">
+        <div class="auth-title">Reset Password 🔒</div>
+        <p class="auth-sub">Enter your registered email and we'll send you a password reset link.</p>
+        <div class="auth-msg" id="forgotMsg"></div>
+
+        <!-- Step 1: Enter Email -->
+        <div id="forgotStep1">
+          <div class="fg">
+            <label for="forgotEmail">Email Address</label>
+            <input type="email" id="forgotEmail" placeholder="your@email.com" autocomplete="email">
+          </div>
+          <button class="auth-btn" id="forgotBtn" onclick="handleForgotPassword()">
+            <span id="forgotBtnTxt">Send Reset Link →</span>
+            <div class="spinner" id="forgotSpin"></div>
+          </button>
+        </div>
+
+        <!-- Step 2: Success -->
+        <div id="forgotStep2" style="display:none">
+          <div style="background:#f0faf4;border:1px solid #d8d3c9;border-radius:10px;padding:20px;text-align:center;">
+            <p style="font-size:2rem;margin-bottom:10px;">📧</p>
+            <p style="font-size:0.92rem;color:#8e795e;font-weight:700;margin-bottom:8px;">Reset Link Sent!</p>
+            <p style="font-size:0.82rem;color:#7a756c;line-height:1.7;">Check your email inbox for the password reset link.<br>Also check your spam/junk folder if you don't see it.</p>
+          </div>
+          <button class="auth-btn" style="margin-top:20px;background:#f7faf8;color:#8e795e;box-shadow:none;border:1.5px solid #d4e9dc;" onclick="switchTab('login')">
+            ← Back to Login
+          </button>
+        </div>
+
+        <div class="otp-back" id="forgotBackLink">
+          <a onclick="switchTab('login')">← Back to Login</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   FIREBASE INIT
+══════════════════════════════════════ */
+window.initFairmontFirebase && window.initFairmontFirebase();
+const auth = firebase.apps.length ? firebase.auth() : null;
+const db   = firebase.apps.length ? firebase.firestore() : null;
+
+function getDashboardUrl() {
+  return '/member/portal';
+}
+
+/* ── If already logged in → check verification then go to member dashboard ── */
+if (!auth) {
+  const pageLoader = document.getElementById('pageLoader');
+  if (pageLoader) pageLoader.classList.add('hide');
+} else {
+auth.onAuthStateChanged(async (user) => {
+  const pageLoader = document.getElementById('pageLoader');
+  if (pageLoader) pageLoader.classList.add('hide');
+  if (!user) return;
+  if (user.uid && user.uid.startsWith('staff:')) {
+    window.location.href = '/admin-dashboard';
+    return;
+  }
+
+  try {
+    let userData = null;
+    const emailLower = (user.email || '').trim().toLowerCase();
+    if (emailLower) {
+      const snap = await db.collection('users').doc(emailLower).get();
+      if (snap.exists) userData = snap.data();
+    }
+    if (!userData && user.email) {
+      const snap2 = await db.collection('users').doc(user.email).get();
+      if (snap2.exists) userData = snap2.data();
+    }
+    if (!userData && user.uid) {
+      const snap3 = await db.collection('users').doc(user.uid).get();
+      if (snap3.exists) userData = snap3.data();
+    }
+    if (!userData && user.email) {
+      const qSnap = await db.collection('users').where('email', '==', user.email).limit(1).get();
+      if (!qSnap.empty) userData = qSnap.docs[0].data();
+    }
+
+    if (userData && (userData.account_status === 'pending_approval' || userData.is_activated === false)) {
+      console.warn('Blocked unverified account login in onAuthStateChanged.');
+      await auth.signOut();
+      showMsg('loginMsg', '⏳ Your account is currently under verification. Our onboarding team will activate your profile within 24 hours.', 'error');
+      setBusy('login', false);
+      return;
+    }
+
+    if (userData && (userData.account_status === 'suspended' || userData.account_status === 'inactive')) {
+      await auth.signOut();
+      showMsg('loginMsg', '🚫 Your account has been suspended or deactivated. Please contact Fairmont Club International support.', 'error');
+      setBusy('login', false);
+      return;
+    }
+  } catch (err) {
+    console.warn('Auth guard error in onAuthStateChanged:', err);
+  }
+
+  window.location.href = getDashboardUrl();
+});
+}
+
+/* ══════════════════════════════════════
+   TAB SWITCH
+══════════════════════════════════════ */
+function switchTab(tab) {
+  document.getElementById('tabLogin').classList.toggle('active',    tab === 'login');
+  const tabReg = document.getElementById('tabRegister');
+  if (tabReg) tabReg.classList.toggle('active', tab === 'register');
+  document.getElementById('paneLogin').classList.toggle('active',    tab === 'login');
+  document.getElementById('paneRegister').classList.toggle('active', tab === 'register');
+  document.getElementById('paneForgot').classList.toggle('active',  tab === 'forgot');
+  /* Show/hide tabs row for forgot (keeps UI clean) */
+  document.getElementById('authTabs').style.display = (tab === 'forgot') ? 'none' : '';
+  clearMsgs();
+}
+
+/* ══════════════════════════════════════
+   HELPERS
+══════════════════════════════════════ */
+function showMsg(id, text, type) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = 'auth-msg show ' + type;
+}
+function clearMsgs() {
+  ['loginMsg','registerMsg','forgotMsg'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.className = 'auth-msg'; el.textContent = ''; }
+  });
+}
+function setBusy(pre, busy) {
+  document.getElementById(pre+'Btn').disabled = busy;
+  document.getElementById(pre+'BtnTxt').style.opacity = busy ? '0.5' : '1';
+  document.getElementById(pre+'Spin').classList.toggle('show', busy);
+}
+function errMsg(code) {
+  const m = {
+    'auth/user-not-found':       '❌ Wrong email or password. Please try again.',
+    'auth/wrong-password':       '❌ Wrong email or password. Please try again.',
+    'auth/invalid-credential':   '❌ Wrong email or password. Please try again.',
+    'auth/invalid-login-credentials': '❌ Wrong email or password. Please try again.',
+    'auth/email-already-in-use': '❌ Email already registered. Please login.',
+    'auth/invalid-email':        '❌ Enter a valid email address.',
+    'auth/weak-password':        '❌ Password must be at least 6 characters.',
+    'auth/too-many-requests':    '⏳ Too many attempts. Wait a few minutes.',
+    'auth/network-request-failed':'❌ No internet connection. Check your network.',
+    'auth/popup-closed-by-user': '⚠️ Google sign-in cancelled. Please try again.',
+    'auth/popup-blocked':        '⚠️ Popup blocked. Please try again.',
+    'auth/cancelled-popup-request': '⚠️ Sign-in cancelled. Please try again.',
+    'auth/unauthorized-domain':  '❌ This domain is not authorized for login.',
+    'auth/operation-not-allowed': '❌ Google sign-in is not enabled.',
+  };
+  return m[code] || '❌ Invalid email or password. Please try again.';
+}
+
+/* ══════════════════════════════════════
+   LOGIN
+══════════════════════════════════════ */
+async function handleLogin() {
+  clearMsgs();
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  if (!email || !pass) { showMsg('loginMsg','⚠️ Please fill in all fields.','error'); return; }
+
+  setBusy('login', true);
+  try {
+    const cred = await auth.signInWithEmailAndPassword(email, pass);
+
+    /* ── Verify Account Activation Status (Admin Approval Gate) ── */
+    let userData = null;
+    try {
+      const docSnap = await db.collection('users').doc(email).get();
+      if (docSnap.exists) userData = docSnap.data();
+    } catch(e) {}
+    if (!userData && cred.user.uid) {
+      try {
+        const uidSnap = await db.collection('users').doc(cred.user.uid).get();
+        if (uidSnap.exists) userData = uidSnap.data();
+      } catch(e2) {}
+    }
+    if (!userData && email) {
+      try {
+        const qSnap = await db.collection('users').where('email', '==', email).limit(1).get();
+        if (!qSnap.empty) userData = qSnap.docs[0].data();
+      } catch(e3) {}
+    }
+
+    if (userData && (userData.account_status === 'pending_approval' || userData.is_activated === false)) {
+      await auth.signOut();
+      showMsg('loginMsg', '⏳ Your account is currently under verification. Our onboarding team will activate your profile within 24 hours.', 'error');
+      setBusy('login', false);
+      return;
+    }
+
+    if (userData && (userData.account_status === 'suspended' || userData.account_status === 'inactive')) {
+      await auth.signOut();
+      showMsg('loginMsg', '🚫 Your account has been suspended or deactivated. Please contact Fairmont Club International support.', 'error');
+      setBusy('login', false);
+      return;
+    }
+
+    /* ── Update lastLogin in Firestore (using email as doc ID — match your DB) ── */
+    try {
+      await db.collection('users').doc(email).update({
+        lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    } catch(e) {
+      /* Document might use UID — try that too */
+      try {
+        await db.collection('users').doc(cred.user.uid).update({
+          lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch(e2) {}
+    }
+
+    showMsg('loginMsg','✅ Login successful! Redirecting...','success');
+    setTimeout(() => window.location.href = getDashboardUrl(), 900);
+  } catch(err) {
+    showMsg('loginMsg', errMsg(err.code), 'error');
+    setBusy('login', false);
+  }
+}
+
+/* ══════════════════════════════════════
+   REGISTER — matches your Firestore structure:
+   email, name, payment_status, phone, plans_days, role, start_date
+══════════════════════════════════════ */
+async function handleRegister() {
+  clearMsgs();
+  const name  = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const pass  = document.getElementById('regPass').value;
+
+  if (!name || !email || !pass) {
+    showMsg('registerMsg','⚠️ Name, email and password are required.','error'); return;
+  }
+  if (pass.length < 6) {
+    showMsg('registerMsg','❌ Password must be at least 6 characters.','error'); return;
+  }
+  if (!phone) {
+    showMsg('registerMsg','⚠️ Please enter your phone number.','error'); return;
+  }
+
+  setBusy('register', true);
+  try {
+    /* Create Firebase Auth user */
+    const cred = await auth.createUserWithEmailAndPassword(email, pass);
+    await cred.user.updateProfile({ displayName: name });
+
+    /* Save to Firestore — with pending_approval status */
+    const userData = {
+      email:          email,
+      name:           name,
+      phone:          phone,
+      payment_status: 'pending',
+      account_status: 'pending_approval',
+      is_activated:   false,
+      plans_days:     0,
+      role:           'user',
+      start_date:     '',
+      uid:            cred.user.uid,
+      createdAt:      firebase.firestore.FieldValue.serverTimestamp(),
+      lastLogin:      firebase.firestore.FieldValue.serverTimestamp(),
+    };
+
+    /* Save with email as doc ID (matches your DB pattern) */
+    await db.collection('users').doc(email).set(userData);
+
+    /* Sign out immediately until admin activates */
+    await auth.signOut();
+
+    showMsg('registerMsg','🎉 Account registered! Note: Your account is currently under verification. Our onboarding team will activate your profile within 24 hours.','success');
+    setBusy('register', false);
+  } catch(err) {
+    showMsg('registerMsg', errMsg(err.code), 'error');
+    setBusy('register', false);
+  }
+}
+
+/* ══════════════════════════════════════
+   GOOGLE LOGIN / REGISTER
+══════════════════════════════════════ */
+async function handleGoogle() {
+  clearMsgs();
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.addScope('email');
+  provider.addScope('profile');
+
+  try {
+    const result = await auth.signInWithPopup(provider);
+    const user   = result.user;
+    const isNew  = result.additionalUserInfo.isNewUser;
+    const email  = (user.email || '').trim().toLowerCase();
+
+    // If this Google email is registered as an Office Staff / Admin, log directly into Office CRM
+    if (window.FAIRMONT_CRM_CONFIG && !window.FAIRMONT_CRM_CONFIG.isDemoMode) {
+      try {
+        const idToken = await user.getIdToken();
+        const staffRes = await fetch('/api/crm/admin-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'google', idToken })
+        });
+        if (staffRes.ok) {
+          const staffData = await staffRes.json();
+          if (staffData.status === 'success' && staffData.session && staffData.customToken) {
+            await auth.signInWithCustomToken(staffData.customToken);
+            sessionStorage.setItem('fci_admin_session', JSON.stringify(staffData.session));
+            try { localStorage.setItem('fci_admin_session', JSON.stringify(staffData.session)); } catch (e) {}
+            showMsg('loginMsg', '✅ Office Staff account detected! Opening Admin CRM...', 'success');
+            setTimeout(() => window.location.href = '/admin-dashboard', 500);
+            return;
+          }
+        }
+      } catch (staffErr) {}
+    }
+
+    if (isNew) {
+      /* New Google user — save as pending verification per security rules */
+      await db.collection('users').doc(email).set({
+        email:          email,
+        name:           user.displayName || '',
+        phone:          '',
+        payment_status: 'pending',
+        account_status: 'pending_approval',
+        is_activated:   false,
+        plans_days:     0,
+        role:           'user',
+        start_date:     '',
+        uid:            user.uid,
+        provider:       'google',
+        createdAt:      firebase.firestore.FieldValue.serverTimestamp(),
+        lastLogin:      firebase.firestore.FieldValue.serverTimestamp(),
+      });
+      await auth.signOut();
+      showMsg('loginMsg', '⏳ Account created and pending onboarding approval. For Office/Admin login, please use Office CRM Portal (/admin-login).', 'error');
+      return;
+    } else {
+      /* Existing customer — update lastLogin & verify approval */
+      try {
+        await db.collection('users').doc(email).update({
+          lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch(e) {}
+    }
+    window.location.href = getDashboardUrl();
+  } catch(err) {
+    /* Popup blocked? Try redirect method */
+    if (err.code === 'auth/popup-blocked' || err.code === 'auth/popup-closed-by-user') {
+      try {
+        await auth.signInWithRedirect(provider);
+        return; /* Redirect will handle the rest */
+      } catch(err2) {
+        const msg = errMsg(err2.code);
+        showMsg('loginMsg',    msg, 'error');
+        showMsg('registerMsg', msg, 'error');
+        return;
+      }
+    }
+    const msg = errMsg(err.code);
+    showMsg('loginMsg',    msg, 'error');
+    showMsg('registerMsg', msg, 'error');
+  }
+}
+
+/* ══════════════════════════════════════
+   FORGOT PASSWORD — Firebase Reset Email
+══════════════════════════════════════ */
+function showForgotPassword() {
+  /* Pre-fill email from login field */
+  const loginEmail = document.getElementById('loginEmail').value.trim();
+  switchTab('forgot');
+  if (loginEmail) document.getElementById('forgotEmail').value = loginEmail;
+  /* Reset to step 1 */
+  document.getElementById('forgotStep1').style.display = '';
+  document.getElementById('forgotStep2').style.display = 'none';
+  document.getElementById('forgotBackLink').style.display = '';
+}
+
+async function handleForgotPassword() {
+  clearMsgs();
+  const email = document.getElementById('forgotEmail').value.trim();
+  if (!email || !email.includes('@')) {
+    showMsg('forgotMsg', '⚠️ Please enter a valid email address.', 'error');
+    return;
+  }
+
+  /* Set busy state */
+  const btn = document.getElementById('forgotBtn');
+  const txt = document.getElementById('forgotBtnTxt');
+  const spin = document.getElementById('forgotSpin');
+  btn.disabled = true;
+  txt.style.opacity = '0.5';
+  spin.classList.add('show');
+
+  try {
+    await auth.sendPasswordResetEmail(email);
+    showMsg('forgotMsg', '✅ Password reset email sent successfully!', 'success');
+    document.getElementById('forgotStep1').style.display = 'none';
+    document.getElementById('forgotStep2').style.display = 'block';
+    document.getElementById('forgotBackLink').style.display = 'none';
+  } catch(err) {
+    let errText = '❌ ';
+    switch(err.code) {
+      case 'auth/user-not-found': errText += 'No account found with this email.'; break;
+      case 'auth/invalid-email': errText += 'Please enter a valid email address.'; break;
+      case 'auth/too-many-requests': errText += 'Too many requests. Please try again later.'; break;
+      default: errText += 'Failed to send reset email. Please try again.';
+    }
+    showMsg('forgotMsg', errText, 'error');
+  }
+
+  btn.disabled = false;
+  txt.style.opacity = '1';
+  spin.classList.remove('show');
+}
+
+/* ── Handle redirect result for Google login ── */
+auth.getRedirectResult().then(result => {
+  if (result.user) {
+    const user = result.user;
+    const email = user.email;
+    const isNew = result.additionalUserInfo && result.additionalUserInfo.isNewUser;
+    if (isNew) {
+      db.collection('users').doc(email).set({
+        email, name: user.displayName || '', phone: '', payment_status: 'pending',
+        plans_days: 0, role: 'user', start_date: '', uid: user.uid, provider: 'google',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
+      }).then(() => window.location.href = getDashboardUrl());
+    } else {
+      db.collection('users').doc(email).update({
+        lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(() => {});
+      window.location.href = getDashboardUrl();
+    }
+  }
+}).catch(() => {});
+
+/* ── Check URL parameters for status messages ── */
+try {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('status') === 'pending_verification') {
+    showMsg('loginMsg', '⏳ Your account is currently under verification. Our onboarding team will activate your profile within 24 hours.', 'error');
+  } else if (urlParams.get('status') === 'deactivated') {
+    showMsg('loginMsg', '🚫 Your account has been suspended or deactivated. Please contact support.', 'error');
+  }
+} catch(e) {}
+
+/* ── Enter key shortcut ── */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const loginActive    = document.getElementById('paneLogin').classList.contains('active');
+  const registerActive = document.getElementById('paneRegister').classList.contains('active');
+  const forgotActive   = document.getElementById('paneForgot').classList.contains('active');
+  if (loginActive)    handleLogin();
+  else if (registerActive) handleRegister();
+  else if (forgotActive) handleForgotPassword();
+});
+</script>
+</body>
+</html>

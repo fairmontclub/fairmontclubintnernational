@@ -60,14 +60,20 @@ export function NewOpeningsSection() {
     <section aria-labelledby="design-heading" className="bg-white pt-16 lg:pt-24">
       {/* Centered Editorial Manifesto */}
       <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center pb-14 lg:pb-16">
+        <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] text-[#8e795e] mb-3">
+          Experience the Extraordinary, Explore the World with
+        </p>
         <h2
           id="design-heading"
-          className="display-serif-upper text-[2.2rem] sm:text-[3rem] lg:text-[3.5rem] text-[#0f0f0f] mb-6"
+          className="display-serif-upper text-[2.1rem] sm:text-[2.9rem] lg:text-[3.4rem] text-[#0f0f0f] mb-6"
         >
-          Exceptional Design
+          Fairmont Club International
         </h2>
-        <p className="text-sm sm:text-[15px] text-[#333333] leading-relaxed mb-8">
-          Across our coastal sanctuaries, Kyoto cedar pavilions, and alpine chalets, a singular architectural vision is defined by openness, natural stone, and unhurried stillness. Expansive terraces, floor-to-ceiling framing, and considered local materials invite both quiet connection and complete retreat.
+        <p className="text-sm sm:text-[15px] text-[#333333] leading-relaxed mb-6">
+          Discover a world of exceptional luxury and unforgettable experiences with Fairmont Club International. From elegant hotels and exquisite resorts to magnificent cruise voyages and breathtaking destinations, we bring you the finest in global hospitality and leisure travel. Whether you dream of tranquil escapes, exciting adventures, or extraordinary journeys with your loved ones, immerse yourself in a world of refined comfort, timeless elegance, and endless possibilities.
+        </p>
+        <p className="font-serif italic text-lg sm:text-xl text-[#0f0f0f] tracking-[0.02em] mb-8">
+          A World of Luxury. A Lifetime of Memories.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
           <Link href="/destinations/amalfi-ravello" className="link-underline text-[#0f0f0f]">

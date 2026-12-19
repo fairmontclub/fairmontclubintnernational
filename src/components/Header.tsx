@@ -228,11 +228,25 @@ export function Header() {
               <X className="w-6 h-6 stroke-[1.25]" />
             </button>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <a
+                href="/admin-login"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-full border border-white/30 px-3.5 sm:px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.18em] text-white/90 hover:bg-white/15 transition-colors whitespace-nowrap"
+              >
+                Office CRM
+              </a>
+              <a
+                href="/member/login"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-full border border-[#8e795e]/70 px-4 sm:px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#e4d5bd] hover:bg-[#8e795e] hover:text-white transition-colors whitespace-nowrap"
+              >
+                Member Login
+              </a>
               <Link
                 href="/stays"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-full border border-white/45 px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white hover:bg-white hover:text-black transition-colors whitespace-nowrap"
+                className="hidden sm:inline-flex rounded-full border border-white/45 px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white hover:bg-white hover:text-black transition-colors whitespace-nowrap"
               >
                 Inquire Now
               </Link>
@@ -242,7 +256,7 @@ export function Header() {
                   setMenuOpen(false);
                   setFinderOpen(true);
                 }}
-                className="rounded-full bg-white text-[#0d100f] px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] hover:bg-[#e5e2dc] transition-colors cursor-pointer whitespace-nowrap"
+                className="rounded-full bg-white text-[#0d100f] px-5 sm:px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] hover:bg-[#e5e2dc] transition-colors cursor-pointer whitespace-nowrap"
               >
                 Stay Finder
               </button>

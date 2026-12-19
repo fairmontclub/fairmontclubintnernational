@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/crm/favicon.png">
+  <script src="/api/crm/config"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fairmont Club International — Employee & Admin Operations Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-page: #f8f7f5;
+      --bg-canvas: #FFFFFF;
+      --primary-forest: #0f0f0f;
+      --primary-forest-hover: #000000;
+      --primary-forest-light: #EBF5EF;
+      --accent-green: #8e795e;
+      --accent-mint: #DCFCE7;
+      --text-dark: #121826;
+      --text-muted: #64748B;
+      --text-subtle: #94A3B8;
+      --border-card: #EEF2F6;
+      --border-dark: #E2E8F0;
+      --card-radius: 20px;
+      --btn-radius: 9999px;
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 10px 30px rgba(15, 15, 15, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    /* Main Dashboard Shell - Window Frame */
+    .app-shell {
+      width: 100%;
+      max-width: 1440px;
+      background: var(--bg-canvas);
+      border-radius: 36px;
+      box-shadow: 0 25px 60px -15px rgba(20, 40, 30, 0.12), 0 0 1px rgba(0,0,0,0.08);
+      display: flex;
+      overflow: hidden;
+      min-height: 900px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* ──── SIDEBAR ──── */
+    .sidebar {
+      width: 250px;
+      background: #FFFFFF;
+      border-right: 1.5px solid var(--border-card);
+      padding: 28px 20px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 8px;
+      margin-bottom: 32px;
+    }
+
+    .brand-logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-forest-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #D2E9DB;
+      position: relative;
+    }
+
+    .brand-logo-badge svg {
+      width: 24px;
+      height: 24px;
+      color: var(--primary-forest);
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--primary-forest);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 18px 0 8px 10px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      text-decoration: none;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--primary-forest);
+      background: #F8FAFC;
+    }
+
+    .nav-item:hover svg {
+      transform: scale(1.1);
+    }
+
+    .nav-item.active {
+      color: var(--primary-forest);
+      background: var(--primary-forest-light);
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: -20px;
+      top: 6px;
+      bottom: 6px;
+      width: 5px;
+      border-radius: 0 4px 4px 0;
+      background: var(--primary-forest);
+    }
+
+    .nav-badge {
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--primary-forest);
+      color: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+
+    /* Bottom Sidebar App Card */
+    .sidebar-app-card {
+      background: linear-gradient(145deg, #0D3825 0%, #061F14 100%);
+      border-radius: 20px;
+      padding: 18px 16px;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      margin-top: 20px;
+      box-shadow: 0 10px 25px -5px rgba(13, 56, 37, 0.35);
+    }
+
+    .sidebar-app-card::after {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, rgba(142, 121, 94, 0.35) 0%, rgba(142, 121, 94, 0) 70%);
+      pointer-events: none;
+    }
+
+    .sidebar-app-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-app-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .sidebar-app-sub {
+      font-size: 10px;
+      color: #94A3B8;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-app-btn {
+      width: 100%;
+      background: var(--primary-forest);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--btn-radius);
+      padding: 8px 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .sidebar-app-btn:hover {
+      background: #176342;
+    }
+
+    /* ──── MAIN CONTENT AREA ──── */
+    .main-area {
+      flex: 1;
+      padding: 26px 36px 32px 36px;
+      background: #FAFCFB;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 540px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--btn-radius);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary-forest);
+      box-shadow: 0 0 0 3px rgba(15, 15, 15, 0.08);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 12.5px;
+      color: var(--text-dark);
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-subtle);
+    }
+
+    .shortcut-tag {
+      background: #F1F5F9;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      background: #F8FAFC;
+      color: var(--primary-forest);
+      border-color: #CBD5E1;
+    }
+
+    .icon-btn .badge-dot {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 7px;
+      height: 7px;
+      background: #EF4444;
+      border-radius: 50%;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .user-profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 14px 4px 4px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--btn-radius);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .user-profile-pill:hover {
+      background: #F8FAFC;
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FEF3C7;
+      border: 1.5px solid #FDE68A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #92400E;
+    }
+
+    .user-info {
+      line-height: 1.25;
+    }
+
+    .user-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .user-role {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Page Heading & Main Action Buttons */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+    }
+
+    .page-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .header-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary-forest);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 20px;
+      border-radius: var(--btn-radius);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 15, 15, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-forest-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 15, 15, 0.35);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--text-dark);
+      border: 1px solid var(--border-dark);
+      padding: 9px 20px;
+      border-radius: var(--btn-radius);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #F8FAFC;
+      border-color: #CBD5E1;
+    }
+
+    /* ──── 4 TOP STAT CARDS ──── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: var(--card-radius);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .stat-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-arrow-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #F8FAFC;
+      border: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      transition: all 0.2s;
+    }
+
+    .stat-card:hover .stat-arrow-btn {
+      background: var(--primary-forest);
+      color: #FFFFFF;
+      border-color: var(--primary-forest);
+      transform: rotate(45deg);
+    }
+
+    .stat-number {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--text-dark);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stat-pill {
+      background: #F1F5F9;
+      color: var(--text-dark);
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+    }
+
+    /* Highlight Green Stat Card */
+    .stat-card.highlight {
+      background: linear-gradient(145deg, #1c1c1c 0%, #000000 100%);
+      color: #FFFFFF;
+      border: none;
+      box-shadow: 0 10px 25px -5px rgba(15, 15, 15, 0.4);
+    }
+
+    .stat-card.highlight .stat-title {
+      color: #e5e2dc;
+    }
+
+    .stat-card.highlight .stat-number {
+      color: #FFFFFF;
+    }
+
+    .stat-card.highlight .stat-arrow-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .stat-card.highlight:hover .stat-arrow-btn {
+      background: #FFFFFF;
+      color: var(--primary-forest);
+    }
+
+    .stat-card.highlight .stat-badge {
+      color: #D2EBD9;
+    }
+
+    .stat-card.highlight .stat-pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    /* ──── MIDDLE SECTION (ANALYTICS, REMINDER, RECENT BOOKINGS) ──── */
+    .mid-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1.3fr 1.3fr;
+      gap: 16px;
+    }
+
+    .content-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: var(--card-radius);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .card-heading {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.2px;
+    }
+
+    .card-top-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-card);
+      border-radius: var(--btn-radius);
+      padding: 3px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    /* Analytics Capsule Chart */
+    .capsule-chart-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 150px;
+      padding: 10px 10px 0 10px;
+    }
+
+    .capsule-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .capsule-bar {
+      width: 32px;
+      border-radius: 20px;
+      position: relative;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .capsule-bar:hover {
+      transform: scaleY(1.05);
+    }
+
+    .capsule-bar.striped {
+      background: repeating-linear-gradient(
+        -45deg,
+        #E2E8F0,
+        #E2E8F0 4px,
+        #F1F5F9 4px,
+        #F1F5F9 8px
+      );
+      border: 1.5px solid #CBD5E1;
+    }
+
+    .capsule-bar.solid-green {
+      background: var(--primary-forest);
+      box-shadow: 0 6px 14px rgba(15, 15, 15, 0.25);
+    }
+
+    .capsule-bar.solid-mint {
+      background: #4ADE80;
+    }
+
+    .capsule-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-subtle);
+    }
+
+    .capsule-tooltip {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #DCFCE7;
+      color: #166534;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      border: 1px solid #BBF7D0;
+    }
+
+    /* Reminders Card */
+    .reminder-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .reminder-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .reminder-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reminder-action-btn {
+      width: 100%;
+      background: var(--primary-forest);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 0;
+      border-radius: var(--btn-radius);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .reminder-action-btn:hover {
+      background: var(--primary-forest-hover);
+    }
+
+    /* Recent Bookings List */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0;
+    }
+
+    .project-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .dot-blue { background: #3B82F6; }
+    .dot-teal { background: #0D9488; }
+    .dot-amber { background: #F59E0B; }
+    .dot-purple { background: #8B5CF6; }
+
+    .project-info {
+      flex: 1;
+      line-height: 1.25;
+    }
+
+    .project-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .project-due {
+      font-size: 10px;
+      color: var(--text-subtle);
+    }
+
+    /* ──── BOTTOM ROW (TEAM, PROGRESS GAUGE, TIME TRACKER) ──── */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1.3fr 1.3fr;
+      gap: 16px;
+    }
+
+    /* Team Collaboration List */
+    .team-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .team-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .team-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .team-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .team-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .team-task {
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .status-completed {
+      background: #DCFCE7;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+
+    .status-progress {
+      background: #FEF3C7;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+    }
+
+    .status-pending {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+    }
+
+    /* Semi Circle Donut Gauge */
+    .gauge-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 10px 0;
+    }
+
+    .gauge-svg {
+      width: 170px;
+      height: 95px;
+    }
+
+    .gauge-center-text {
+      position: absolute;
+      bottom: 25px;
+      text-align: center;
+    }
+
+    .gauge-percent {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.5px;
+    }
+
+    .gauge-sub {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .gauge-legend {
+      display: flex;
+      gap: 12px;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* ──── TIME TRACKER WIDGET (DARK GREEN ORGANIC TEXTURE) ──── */
+    .time-tracker-card {
+      background: radial-gradient(circle at 10% 20%, #1c1c1c 0%, #082618 90%);
+      border-radius: var(--card-radius);
+      padding: 20px;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 30px -6px rgba(8, 38, 24, 0.45);
+    }
+
+    /* Decorative wavy curves */
+    .time-tracker-card::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 1px solid rgba(74, 222, 128, 0.15);
+      pointer-events: none;
+    }
+
+    .time-tracker-card::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -20px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(74, 222, 128, 0.1);
+      pointer-events: none;
+    }
+
+    .time-tracker-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e5e2dc;
+      letter-spacing: 0.2px;
+    }
+
+    .time-tracker-clock {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+      text-align: center;
+      margin: 10px 0;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .time-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 2;
+    }
+
+    .time-ctrl-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--primary-forest);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .time-ctrl-btn:hover {
+      transform: scale(1.08);
+      background: #EAF5EE;
+    }
+
+    .time-ctrl-btn.stop {
+      background: #EF4444;
+      color: #FFFFFF;
+    }
+
+    .time-ctrl-btn.stop:hover {
+      background: #DC2626;
+    }
+
+    /* Floating Switch Indicator */
+    .preview-pill-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 24px;
+      background: #111827;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 999;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .preview-pill-banner a {
+      color: #4ADE80;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main App Shell Window -->
+  <div class="app-shell">
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar">
+      <div>
+        <!-- Brand / Logo -->
+        <div class="brand-header">
+          <div class="brand-logo-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Fairmont Club</div>
+            <div class="brand-sub">Holiday Admin</div>
+          </div>
+        </div>
+
+        <!-- Navigation Section: Menu -->
+        <div class="nav-section-label">Menu</div>
+        <nav class="nav-menu">
+          <a class="nav-item active" href="#">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="3" width="7" height="7" rx="2" />
+                <rect x="14" y="3" width="7" height="7" rx="2" />
+                <rect x="14" y="14" width="7" height="7" rx="2" />
+                <rect x="3" y="14" width="7" height="7" rx="2" />
+              </svg>
+              <span>Dashboard</span>
+            </div>
+          </a>
+
+          <a class="nav-item" href="#">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>Members</span>
+            </div>
+            <span class="nav-badge">248</span>
+          </a>
+
+          <a class="nav-item" href="#">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>Bookings</span>
+            </div>
+          </a>
+
+          <a class="nav-item" href="#">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+              <span>Agreements</span>
+            </div>
+          </a>
+
+          <a class="nav-item" href="#">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+              <span>Stay Vouchers</span>
+            </div>
+          </a>
+
+          <a class="nav-item" href="#">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>Staff Team</span>
+            </div>
+          </a>
+        </nav>
+
+        <!-- Navigation Section: General -->
+        <div class="nav-section-label">General</div>
+        <nav class="nav-menu">
+          <a class="nav-item" href="#">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>Attendance</span>
+            </div>
+          </a>
+
+          <a class="nav-item" href="#">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span>Settings</span>
+            </div>
+          </a>
+
+          <a class="nav-item" href="#" style="color:#DC2626;">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span>Logout</span>
+            </div>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Card: Mobile App Promo -->
+      <div class="sidebar-app-card">
+        <div class="sidebar-app-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </svg>
+        </div>
+        <div class="sidebar-app-title">Download our Mobile App</div>
+        <div class="sidebar-app-sub">Staff & Scanner Sync APK</div>
+        <button class="sidebar-app-btn">Download APK</button>
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN DASHBOARD AREA ═══ -->
+    <main class="main-area">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <!-- Search bar -->
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" placeholder="Search member, ID, booking, phone...">
+          <span class="shortcut-tag">⌘F</span>
+        </div>
+
+        <!-- Top Right Actions -->
+        <div class="topbar-actions">
+          <button class="icon-btn" title="Messages">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </button>
+
+          <button class="icon-btn" title="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span class="badge-dot"></span>
+          </button>
+
+          <!-- User Pill -->
+          <div class="user-profile-pill">
+            <div class="user-avatar">P</div>
+            <div class="user-info">
+              <div class="user-name">Aarav Mehta</div>
+              <div class="user-role">Super Admin</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Heading & Action Buttons -->
+      <section class="page-header">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-desc">Plan, prioritize, and accomplish your club operations with ease.</p>
+        </div>
+        <div class="header-btns">
+          <button class="btn-primary" onclick="alert('Demo: Opens New Member Registration!')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>+ Add Member</span>
+          </button>
+          <button class="btn-secondary" onclick="alert('Demo: Exporting Fairmont Club reports...')">Export Data</button>
+        </div>
+      </section>
+
+      <!-- ──── 4 TOP STAT CARDS ──── -->
+      <section class="stats-row">
+        <!-- Card 1: Highlight Green -->
+        <div class="stat-card highlight">
+          <div class="stat-header">
+            <span class="stat-title">Total Members</span>
+            <div class="stat-arrow-btn">↗</div>
+          </div>
+          <div class="stat-number">248</div>
+          <div class="stat-badge">
+            <span class="stat-pill">+5%</span> Increased from last month
+          </div>
+        </div>
+
+        <!-- Card 2: Active Members -->
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Active Members</span>
+            <div class="stat-arrow-btn">↗</div>
+          </div>
+          <div class="stat-number">192</div>
+          <div class="stat-badge">
+            <span class="stat-pill" style="background:#DCFCE7;color:#166534;">+8%</span> High engagement
+          </div>
+        </div>
+
+        <!-- Card 3: Pending Activation -->
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Pending Activation</span>
+            <div class="stat-arrow-btn">↗</div>
+          </div>
+          <div class="stat-number">14</div>
+          <div class="stat-badge">
+            <span class="stat-pill" style="background:#FEF3C7;color:#92400E;">3</span> Action required
+          </div>
+        </div>
+
+        <!-- Card 4: Stay Bookings -->
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Pending Vouchers</span>
+            <div class="stat-arrow-btn">↗</div>
+          </div>
+          <div class="stat-number">2</div>
+          <div class="stat-badge">
+            <span class="stat-pill">On Discuss</span> In verification
+          </div>
+        </div>
+      </section>
+
+      <!-- ──── MIDDLE GRID ──── -->
+      <section class="mid-grid">
+        <!-- Card 1: Booking & Entitlement Analytics -->
+        <div class="content-card">
+          <div class="card-top">
+            <span class="card-heading">Member Analytics</span>
+            <span style="font-size:11px;font-weight:700;color:var(--text-subtle);">Weekly Growth</span>
+          </div>
+
+          <!-- Capsule Chart -->
+          <div class="capsule-chart-wrap">
+            <div class="capsule-col">
+              <div class="capsule-bar striped" style="height: 60px;"></div>
+              <span class="capsule-label">S</span>
+            </div>
+            <div class="capsule-col">
+              <div class="capsule-bar solid-green" style="height: 105px;"></div>
+              <span class="capsule-label">M</span>
+            </div>
+            <div class="capsule-col">
+              <div class="capsule-bar solid-mint" style="height: 80px;">
+                <span class="capsule-tooltip">74%</span>
+              </div>
+              <span class="capsule-label">T</span>
+            </div>
+            <div class="capsule-col">
+              <div class="capsule-bar solid-green" style="height: 120px;"></div>
+              <span class="capsule-label">W</span>
+            </div>
+            <div class="capsule-col">
+              <div class="capsule-bar striped" style="height: 88px;"></div>
+              <span class="capsule-label">T</span>
+            </div>
+            <div class="capsule-col">
+              <div class="capsule-bar striped" style="height: 50px;"></div>
+              <span class="capsule-label">F</span>
+            </div>
+            <div class="capsule-col">
+              <div class="capsule-bar striped" style="height: 70px;"></div>
+              <span class="capsule-label">S</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Reminders & Tasks -->
+        <div class="content-card">
+          <div class="card-top">
+            <span class="card-heading">Reminders</span>
+            <span class="card-top-btn">Today</span>
+          </div>
+
+          <div class="reminder-box">
+            <div class="reminder-title">Stay Voucher Approval - Goa Resort</div>
+            <div class="reminder-time">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>Time: 02.00 pm - 04.00 pm</span>
+            </div>
+          </div>
+
+          <button class="reminder-action-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <span>Start Verification</span>
+          </button>
+        </div>
+
+        <!-- Card 3: Recent Bookings & Vouchers -->
+        <div class="content-card">
+          <div class="card-top">
+            <span class="card-heading">Active Bookings</span>
+            <button class="card-top-btn">+ New</button>
+          </div>
+
+          <div class="project-list">
+            <div class="project-item">
+              <div class="project-dot dot-blue"></div>
+              <div class="project-info">
+                <div class="project-name">Asian Elite - Goa Villa</div>
+                <div class="project-due">Check-in: 12 Nov, 2026 • 2 Nights</div>
+              </div>
+            </div>
+
+            <div class="project-item">
+              <div class="project-dot dot-teal"></div>
+              <div class="project-info">
+                <div class="project-name">Bharat Brahman - Jim Corbett</div>
+                <div class="project-due">Check-in: 18 Nov, 2026 • 3 Nights</div>
+              </div>
+            </div>
+
+            <div class="project-item">
+              <div class="project-dot dot-amber"></div>
+              <div class="project-info">
+                <div class="project-name">Global Elite - Manali Snow Suite</div>
+                <div class="project-due">Check-in: 24 Nov, 2026 • 1 Night</div>
+              </div>
+            </div>
+
+            <div class="project-item">
+              <div class="project-dot dot-purple"></div>
+              <div class="project-info">
+                <div class="project-name">Voucher Nights Deduction (#204)</div>
+                <div class="project-due">Staff: Karan Patel • Verified</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ──── BOTTOM ROW ──── -->
+      <section class="bottom-grid">
+        <!-- Card 1: Team / Staff Collaboration -->
+        <div class="content-card">
+          <div class="card-top">
+            <span class="card-heading">Staff Operations</span>
+            <button class="card-top-btn">+ Add Staff</button>
+          </div>
+
+          <div class="team-list">
+            <div class="team-item">
+              <div class="team-left">
+                <div class="team-avatar" style="background:#FDE68A;color:#92400E;">AV</div>
+                <div>
+                  <div class="team-name">Aditi Verma</div>
+                  <div class="team-task">Working on Member Agreement Vault</div>
+                </div>
+              </div>
+              <span class="status-pill status-completed">Completed</span>
+            </div>
+
+            <div class="team-item">
+              <div class="team-left">
+                <div class="team-avatar" style="background:#BFDBFE;color:#1E40AF;">KP</div>
+                <div>
+                  <div class="team-name">Karan Patel</div>
+                  <div class="team-task">Working on Voucher Nights Deduction</div>
+                </div>
+              </div>
+              <span class="status-pill status-progress">In Progress</span>
+            </div>
+
+            <div class="team-item">
+              <div class="team-left">
+                <div class="team-avatar" style="background:#DDD6FE;color:#5B21B6;">SR</div>
+                <div>
+                  <div class="team-name">Siddharth Rao</div>
+                  <div class="team-task">Working on New Signups Verification</div>
+                </div>
+              </div>
+              <span class="status-pill status-pending">Pending</span>
+            </div>
+
+            <div class="team-item">
+              <div class="team-left">
+                <div class="team-avatar" style="background:#FED7AA;color:#9A3412;">DO</div>
+                <div>
+                  <div class="team-name">Deepak Ojha</div>
+                  <div class="team-task">Working on Coupon Generation</div>
+                </div>
+              </div>
+              <span class="status-pill status-progress">In Progress</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Operations / Target Progress Donut -->
+        <div class="content-card">
+          <div class="card-top">
+            <span class="card-heading">Operations Target</span>
+            <span style="font-size:11px;font-weight:700;color:var(--text-subtle);">Monthly Goal</span>
+          </div>
+
+          <div class="gauge-wrap">
+            <!-- Semi Circle SVG Gauge -->
+            <svg class="gauge-svg" viewBox="0 0 200 110">
+              <!-- Background Path -->
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#E2E8F0" stroke-width="22" stroke-linecap="round" />
+              <!-- Pending striped representation -->
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#CBD5E1" stroke-width="22" stroke-dasharray="10 8" stroke-linecap="round" />
+              <!-- In Progress Path -->
+              <path d="M 20 100 A 80 80 0 0 1 150 40" fill="none" stroke="#1c1c1c" stroke-width="22" stroke-linecap="round" />
+              <!-- Completed Path -->
+              <path d="M 20 100 A 80 80 0 0 1 90 23" fill="none" stroke="#8e795e" stroke-width="22" stroke-linecap="round" />
+            </svg>
+
+            <div class="gauge-center-text">
+              <div class="gauge-percent">68%</div>
+              <div class="gauge-sub">Target Completed</div>
+            </div>
+
+            <div class="gauge-legend">
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#8e795e;"></div>
+                <span>Completed</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#1c1c1c;"></div>
+                <span>In Progress</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#CBD5E1;"></div>
+                <span>Pending</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Shift / Attendance Time Tracker (Organic Wave Aesthetic) -->
+        <div class="time-tracker-card">
+          <div class="time-tracker-title">Shift Time Tracker</div>
+          <div class="time-tracker-clock" id="liveClock">04:28:15</div>
+          
+          <div class="time-controls">
+            <button class="time-ctrl-btn" id="btnPause" title="Pause / Break">
+              ❚❚
+            </button>
+            <button class="time-ctrl-btn stop" id="btnClockOut" title="Punch Out / Stop">
+              ■
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Floating indicator for preview -->
+  <div class="preview-pill-banner">
+    <span>✨ <strong>Standalone Visual Preview</strong> (Current Dashboard untouched)</span>
+  </div>
+
+  <script>
+    // Live ticking shift clock demo
+    let seconds = 16095; // 04:28:15 in seconds
+    let isRunning = true;
+
+    function formatTime(sec) {
+      let h = Math.floor(sec / 3600);
+      let m = Math.floor((sec % 3600) / 60);
+      let s = sec % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    setInterval(() => {
+      if (isRunning) {
+        seconds++;
+        document.getElementById('liveClock').textContent = formatTime(seconds);
+      }
+    }, 1000);
+
+    document.getElementById('btnPause').addEventListener('click', function() {
+      isRunning = !isRunning;
+      this.textContent = isRunning ? '❚❚' : '▶';
+    });
+
+    document.getElementById('btnClockOut').addEventListener('click', function() {
+      if (confirm('Do you want to punch out from this shift?')) {
+        isRunning = false;
+        alert('Shift recorded successfully!');
+      }
+    });
+  </script>
+</body>
+</html>

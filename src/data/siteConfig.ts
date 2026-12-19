@@ -242,8 +242,9 @@ export const FOOTER_COLUMNS = [
   {
     title: "Client Services",
     links: [
+      { label: "Member Portal & Login", href: "/member/login" },
+      { label: "Staff & CRM Login", href: "/admin-login" },
       { label: "Bespoke Travel Desk", href: "/stays" },
-      { label: "Holiday Inquiry", href: "/stays" },
       { label: "Explore Portfolio", href: "/destinations" },
       { label: "Seasonal Privileges", href: "/offers" },
     ],

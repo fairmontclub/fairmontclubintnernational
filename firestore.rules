@@ -1,0 +1,1086 @@
+rules_version = '2';
+
+// ===============================================================
+// Fairmont Club International — Travel CRM & Member Portal
+// Cloud Firestore Security Rules (Prototype — Review & Test Before Production)
+// ===============================================================
+//
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Authentication Model:
+//   - Members authenticate with Firebase Auth (email/password or Google).
+//   - Staff / Admins authenticate with Firebase Auth and hold verified
+//     custom claims:
+//       - request.auth.token.role in ['superadmin', 'admin', 'sales', 'reservations', 'tme']
+//       - request.auth.token.employeeId (optional uppercase string, e.g. 'FCI001',
+//         used to scope self-service staff writes in attendance, shifts, and leave)
+//   - Server-side Next.js API routes (/api/crm/*) use a Google Service Account
+//     via Firestore REST API, which bypasses client Security Rules.
+//
+// Collection: users
+// Document ID: lowercase member email (legacy fallback: raw email or uid)
+// Fields:
+//   - email: string (required, valid email, <= 200, immutable for members/admins)
+//   - uid: string (optional, <= 128, immutable for members)
+//   - name: string (required, 1..150)
+//   - spouse_name: string (optional, <= 150)
+//   - phone: string (optional, <= 30)
+//   - alt_phone: string (optional, <= 30)
+//   - dob: string (optional, <= 30)
+//   - address: string (optional, <= 500)
+//   - city: string (optional, <= 100)
+//   - provider: string (optional, <= 40)
+//   - member_id: string (optional, <= 50, immutable for members)
+//   - membership_tier: string (optional, <= 80)
+//   - membership_type: string (optional, <= 100)
+//   - membership_status: string (optional, enum: active|pending|inactive|suspended|expired)
+//   - plan_type: string (optional, <= 50)
+//   - plan_name: string (optional, <= 100)
+//   - card_theme: string (optional, <= 50)
+//   - plan_years: number (optional, 0..100)
+//   - plans_days: number (optional, 0..36500)
+//   - membership_start_date: string (optional, <= 30)
+//   - membership_expiry_date: string (optional, <= 30)
+//   - start_date: string (optional, <= 30)
+//   - bonus_days: number (optional, 0..3650)
+//   - used_days: number (optional, 0..36500)
+//   - account_status: string (optional, enum: active|pending_approval|suspended|inactive)
+//   - is_activated: bool (optional)
+//   - activatedAt: timestamp|null (optional)
+//   - activatedBy: string (optional, <= 60)
+//   - membership_amount: number (optional, >= 0)
+//   - advance_amount: number (optional, >= 0)
+//   - due_amount: number (optional, >= 0)
+//   - amc_amount: number (optional, >= 0)
+//   - payment_status: string (required, enum: paid|pending|partial|active|failed|refunded)
+//   - role: string (required, 'user', immutable for members)
+//   - auto_password_generated: bool (optional)
+//   - password: string (optional, <= 128; server-managed only)
+//   - holiday_consultant: string (optional, <= 120)
+//   - holiday_consultant_emp_id: string (optional, <= 40)
+//   - manager_name: string (optional, <= 120)
+//   - manager_emp_id: string (optional, <= 40)
+//   - employee_id: string (optional, <= 40)
+//   - offers: map (optional, restricted keys)
+//   - createdAt: timestamp (required, immutable)
+//   - lastLogin: timestamp|null (optional)
+//   - createdBy: string (optional, <= 60)
+//
+// Collection: admins
+// Document ID: uppercase employeeId (e.g. FCI001)
+// Fields:
+//   - employeeId: string (required, 3..32, matches doc ID, immutable)
+//   - name: string (required, 1..120)
+//   - email: string (optional, valid email or '', <= 200)
+//   - passwordHash: string (required, 10..128)
+//   - team: string (required, 1..60)
+//   - role: string (required, enum: superadmin|admin|sales|reservations|tme)
+//   - status: string (required, enum: active|inactive|suspended)
+//   - activeSessionId: string|null (optional, <= 128)
+//   - createdAt: timestamp (required, immutable)
+//   - lastLogin: timestamp|null (optional)
+//
+// Collection: bookings
+// Document ID: auto-ID or booking ID
+// Fields:
+//   - email: string (required, valid email, <= 200)
+//   - userEmail: string (optional, valid email, <= 200)
+//   - uid: string (optional, <= 128)
+//   - member_id / memberId: string (optional, <= 50)
+//   - name: string (required, 1..150)
+//   - phone / mobile: string (optional, <= 30)
+//   - customer_type: string (optional, <= 30)
+//   - type: string (optional, enum: self_booking|flight_booking|physical_card_request|voucher_redemption|admin_booking|'')
+//   - location / destination: string (optional, <= 200)
+//   - stay_duration: string (optional, <= 120)
+//   - nights_booked / days_booked / nights / nights_deducted: number (optional, 0..365)
+//   - start_date / end_date / checkin / checkout / check_in / check_out: string (optional, <= 30)
+//   - adults: number (optional, 0..50)
+//   - children: number|string (optional, 0..50 or <= 50 chars)
+//   - rooms: number (optional, 0..50)
+//   - services: list (optional, <= 20 items)
+//   - flight_class: string (optional, <= 50)
+//   - pax: number (optional, 0..50)
+//   - delivery_address: string (optional, <= 500)
+//   - notes: string (optional, <= 1000)
+//   - booking_id / reservation_no / voucher_no: string (optional, <= 80)
+//   - confirmed_by: string (optional, <= 100)
+//   - property_name / property_location / resort_name: string (optional, <= 200)
+//   - property_contact: string (optional, <= 60)
+//   - city: string (optional, <= 100)
+//   - room_type: string (optional, <= 120)
+//   - includes / inclusion: string (optional, <= 500)
+//   - guests: string (optional, <= 120)
+//   - terms / policies: string (optional, <= 2000)
+//   - voucher_shared: bool (optional)
+//   - voucher_generated_at: timestamp (optional)
+//   - voucher_photo: string (optional, <= 500000)
+//   - submission_date: string (optional, <= 40)
+//   - status: string (required, valid booking status enum)
+//   - admin_remarks: string (optional, <= 1000)
+//   - reviewedBy: string (optional, <= 60)
+//   - reviewedAt: timestamp (optional)
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (optional)
+//
+// Collection: agreements
+// Document ID: agreementId (e.g. FCI-AGR-YYYYMMDD-XXXX)
+// Fields:
+//   - agreementId: string (required, 5..64, matches doc ID, immutable)
+//   - memberId: string (required, <= 50)
+//   - fullName: string (required, 1..150)
+//   - email: string (required, valid email, <= 200)
+//   - fatherHusbandName, dob, gender, mobileNumber, alternateNumber,
+//     aadhaarNumber, panNumber, occupation, city, state, pincode, fullAddress
+//   - packageName, membershipType, duration, destination, totalCost,
+//     initialPayment, remainingBalance, emiDetails, paymentMethod, paymentStatus
+//   - nomineeName, nomineeRelation, nomineeMobileNumber, nomineeAddress
+//   - selfieUrl, customerSignatureUrl, nomineeSignatureUrl, aadhaarUrl,
+//     panUrl, photoUrl, pdfUrl (optional URLs or data URIs <= 250000)
+//   - createdDateStr, createdTimestampStr, createdAt (required, immutable)
+//   - autoForwardScheduled, forwardStatus, forwardDateStr, forwardTimestamp,
+//     forwardSentAt, sentAt
+//
+// Collection: scheduled_emails
+// Document ID: auto-ID
+// Fields:
+//   - to: string (required, valid email, <= 200)
+//   - subject: string (required, 1..300)
+//   - html: string (required, 1..200000)
+//   - status: string (required, enum: pending|sending|sent|failed)
+//   - send_after: timestamp (optional)
+//   - createdAt: timestamp (required, immutable)
+//   - sentAt: timestamp (optional)
+//   - error: string (optional, <= 1000)
+//
+// Collection: employee_shifts
+// Document ID: {empId}_{YYYY-MM-DD}
+// Fields:
+//   - employeeId: string (required, 3..32, immutable)
+//   - employeeName: string (required, 1..120)
+//   - email: string (optional, <= 200)
+//   - role: string (required, <= 40)
+//   - team: string (required, <= 60)
+//   - date: string (required, YYYY-MM-DD, immutable)
+//   - firstLogin: string (required, <= 30, immutable)
+//   - firstLoginTimestamp: timestamp (required, immutable)
+//   - lastActive: string (required, <= 30)
+//   - lastHeartbeat: number (required, >= 0)
+//   - totalActiveSeconds: number (required, 0..86400)
+//   - shiftTargetHours: number (required, 1..24)
+//   - status: string (required, enum: active|paused|offline)
+//   - updatedAt: timestamp (required)
+//
+// Collection: leave_requests
+// Document ID: auto-ID
+// Fields:
+//   - employeeName: string (required, 1..120, immutable)
+//   - employeeId: string (required, 2..32, immutable)
+//   - department: string (required, 1..80)
+//   - phone: string (required, 5..30)
+//   - leaveType: string (required, 1..80)
+//   - fromDate: string (required, YYYY-MM-DD, immutable)
+//   - toDate: string (required, YYYY-MM-DD, immutable)
+//   - totalDays: number (required, 1..365, immutable)
+//   - reason: string (required, 1..2000)
+//   - emailSent: bool (required)
+//   - status: string (required, enum: Pending|Approved|Rejected)
+//   - createdAt: timestamp (required, immutable)
+//   - submittedBy: string (optional, <= 60)
+//   - source: string (optional, enum: member-dashboard|admin-dashboard)
+//   - uid: string (optional, <= 128)
+//   - reviewedBy, reviewedByEmpId, reviewedByRole, reviewedAt, reviewNotes, updatedAt
+//
+// Collection: guest_celebrations
+// Document ID: auto-ID
+// Fields:
+//   - refCode: string (required, 3..40, immutable)
+//   - fullName: string (required, 1..150)
+//   - dob, spouseName, spouseDob, anniversaryDate (optional string|null)
+//   - mobile: string (required, 5..30)
+//   - whatsapp: string (required, 5..30)
+//   - email: string|null (optional, <= 200)
+//   - city: string (required, 1..100)
+//   - destinations: list (required, <= 5)
+//   - budget: string (required, <= 100)
+//   - references: list (required, <= 20)
+//   - specialOccasions: list (required, <= 20)
+//   - vibes: list (required, <= 20)
+//   - specialNotes: string|null (optional, <= 2000)
+//   - status: string (required, enum: new|contacted|planned)
+//   - submittedBy: string (required, <= 150)
+//   - employeeId: string|null (optional, <= 40)
+//   - createdAt: timestamp (required, immutable)
+//   - createdDateStr: string (required, <= 20)
+//
+// Collection: mail
+// Document ID: auto-ID
+// Fields:
+//   - to: string (required, valid email, <= 200)
+//   - message: map (required, keys: subject, text, html)
+//
+// Collection: attendance
+// Document ID: {empId}_{YYYY-MM-DD}
+// Fields:
+//   - employeeId: string (required, 3..32, immutable)
+//   - name: string (required, 1..120)
+//   - team: string (required, <= 60)
+//   - date: string (required, YYYY-MM-DD, immutable)
+//   - status: string (required, enum: present|half|absent)
+//   - checkIn: timestamp (required, immutable)
+//   - checkInLocal: string (required, <= 30)
+//   - hasPhoto: bool (required)
+//   - location: map (required, keys: lat, lng, accuracy)
+//
+// Collection: attendance_photos
+// Document ID: {empId}_{YYYY-MM-DD}
+// Fields:
+//   - photo: string (required, JPEG/PNG/WebP data URI, <= 500000)
+//
+// Collection: otp_tokens
+// Document ID: lowercase email
+// Fields:
+//   - code, createdAt, expiresAt, verified, attempts, email
+//   - Locked down to server-only (Admin SDK / Service Account) to prevent
+//     unauthenticated OTP reading or tampering.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Default Deny
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function hasAuthEmail() {
+      return isAuthenticated() &&
+        ('email' in request.auth.token) &&
+        request.auth.token.email is string &&
+        request.auth.token.email.size() > 0;
+    }
+
+    function authEmailLower() {
+      return request.auth.token.email.lower();
+    }
+
+    function hasStaffClaim() {
+      return isAuthenticated() &&
+        ('role' in request.auth.token) &&
+        request.auth.token.role is string;
+    }
+
+    function hasStaffRole(roles) {
+      return hasStaffClaim() && request.auth.token.role in roles;
+    }
+
+    function isSuperAdmin() {
+      return hasStaffRole(['superadmin']);
+    }
+
+    function isAdmin() {
+      return hasStaffRole(['superadmin', 'admin']);
+    }
+
+    function isSalesStaff() {
+      return hasStaffRole(['superadmin', 'admin', 'sales']);
+    }
+
+    function isReservationsStaff() {
+      return hasStaffRole(['superadmin', 'admin', 'reservations']);
+    }
+
+    function isAnyStaff() {
+      return hasStaffRole(['superadmin', 'admin', 'sales', 'reservations', 'tme']);
+    }
+
+    function hasEmployeeIdClaim() {
+      return isAnyStaff() &&
+        ('employeeId' in request.auth.token) &&
+        request.auth.token.employeeId is string &&
+        request.auth.token.employeeId.size() >= 3;
+    }
+
+    function isMatchingEmployeeId(empId) {
+      return hasEmployeeIdClaim() &&
+        empId is string &&
+        request.auth.token.employeeId.upper() == empId.upper();
+    }
+
+    function isStaffOwner(empId, email) {
+      return isMatchingEmployeeId(empId) ||
+        (isAnyStaff() && hasAuthEmail() && email is string && email.size() > 0 && email.lower() == authEmailLower());
+    }
+
+    function isMemberDocIdOwner(userId) {
+      return isAuthenticated() && (
+        userId == request.auth.uid ||
+        (hasAuthEmail() && (userId == authEmailLower() || userId == request.auth.token.email))
+      );
+    }
+
+    function isMemberDataOwner(data) {
+      return isAuthenticated() && (
+        ('uid' in data && data.uid == request.auth.uid) ||
+        (hasAuthEmail() && 'email' in data && (data.email == request.auth.token.email || data.email == authEmailLower()))
+      );
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 200 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidOptionalEmailOrNull(data, field) {
+      return !(field in data) ||
+        data[field] == null ||
+        data[field] == '' ||
+        isValidEmail(data[field]);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+        (data[field] is string && data[field].size() >= minLen && data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalNullableString(data, field, maxLen) {
+      return !(field in data) ||
+        data[field] == null ||
+        (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalNumber(data, field, minVal, maxVal) {
+      return !(field in data) ||
+        (data[field] is number && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidOptionalTimestampOrNull(data, field) {
+      return !(field in data) ||
+        data[field] == null ||
+        data[field] is timestamp;
+    }
+
+    function isValidDateYMD(val) {
+      return val is string && val.matches("^\\d{4}-\\d{2}-\\d{2}$");
+    }
+
+    function isValidUrlOrDataUriOrEmpty(val, maxLen) {
+      return val is string &&
+        val.size() <= maxLen &&
+        (val == '' ||
+         val.matches("^https://.*") ||
+         val.matches("^http://.*") ||
+         val.matches("^data:image/(png|jpeg|jpg|webp);base64,.*") ||
+         val.matches("^data:application/pdf;base64,.*"));
+    }
+
+    function isValidOptionalMediaField(data, field, maxLen) {
+      return !(field in data) || isValidUrlOrDataUriOrEmpty(data[field], maxLen);
+    }
+
+    function isValidMap(mapData, allowedKeys) {
+      return mapData is map && mapData.keys().hasOnly(allowedKeys);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUserOffers(offers) {
+      return isValidMap(offers, [
+        'offer3N4D', 'offer3N4D_location', 'offer3N4D_status',
+        'offer1NightIndia', 'offer1NightIndia_location', 'offer1NightIndia_status',
+        'customOffers'
+      ]) &&
+      isValidOptionalBool(offers, 'offer3N4D') &&
+      isValidOptionalString(offers, 'offer3N4D_location', 0, 200) &&
+      isValidOptionalString(offers, 'offer3N4D_status', 0, 30) &&
+      isValidOptionalBool(offers, 'offer1NightIndia') &&
+      isValidOptionalString(offers, 'offer1NightIndia_location', 0, 200) &&
+      isValidOptionalString(offers, 'offer1NightIndia_status', 0, 30) &&
+      (!('customOffers' in offers) || (offers.customOffers is list && offers.customOffers.size() <= 20));
+    }
+
+    function isValidUser(data) {
+      let allowed = [
+        'email', 'uid', 'name', 'spouse_name', 'phone', 'alt_phone', 'dob',
+        'address', 'city', 'provider', 'member_id', 'membership_tier',
+        'membership_type', 'membership_status', 'plan_type', 'plan_name',
+        'card_theme', 'plan_years', 'plans_days', 'membership_start_date',
+        'membership_expiry_date', 'start_date', 'bonus_days', 'used_days',
+        'account_status', 'is_activated', 'activatedAt', 'activatedBy',
+        'membership_amount', 'advance_amount', 'due_amount', 'amc_amount',
+        'payment_status', 'role', 'auto_password_generated', 'password',
+        'holiday_consultant', 'holiday_consultant_emp_id', 'manager_name',
+        'manager_emp_id', 'employee_id', 'offers', 'createdAt', 'lastLogin',
+        'createdBy'
+      ];
+      return hasRequiredFields(['email', 'name', 'role', 'payment_status', 'createdAt']) &&
+        hasOnlyAllowedFields(allowed) &&
+        isValidEmail(data.email) &&
+        isValidString(data.name, 0, 150) &&
+        data.role == 'user' &&
+        data.payment_status in ['paid', 'pending', 'partial', 'active', 'failed', 'refunded'] &&
+        data.createdAt is timestamp &&
+        isValidOptionalString(data, 'uid', 0, 128) &&
+        isValidOptionalString(data, 'spouse_name', 0, 150) &&
+        isValidOptionalString(data, 'phone', 0, 30) &&
+        isValidOptionalString(data, 'alt_phone', 0, 30) &&
+        isValidOptionalString(data, 'dob', 0, 30) &&
+        isValidOptionalString(data, 'address', 0, 500) &&
+        isValidOptionalString(data, 'city', 0, 100) &&
+        isValidOptionalString(data, 'provider', 0, 40) &&
+        isValidOptionalString(data, 'member_id', 0, 50) &&
+        isValidOptionalString(data, 'membership_tier', 0, 80) &&
+        isValidOptionalString(data, 'membership_type', 0, 100) &&
+        (!('membership_status' in data) || data.membership_status in ['active', 'pending', 'inactive', 'suspended', 'expired']) &&
+        isValidOptionalString(data, 'plan_type', 0, 50) &&
+        isValidOptionalString(data, 'plan_name', 0, 100) &&
+        isValidOptionalString(data, 'card_theme', 0, 50) &&
+        isValidOptionalNumber(data, 'plan_years', 0, 100) &&
+        isValidOptionalNumber(data, 'plans_days', 0, 36500) &&
+        isValidOptionalString(data, 'membership_start_date', 0, 30) &&
+        isValidOptionalString(data, 'membership_expiry_date', 0, 30) &&
+        isValidOptionalString(data, 'start_date', 0, 30) &&
+        isValidOptionalNumber(data, 'bonus_days', 0, 3650) &&
+        isValidOptionalNumber(data, 'used_days', 0, 36500) &&
+        (!('account_status' in data) || data.account_status in ['active', 'pending_approval', 'suspended', 'inactive']) &&
+        isValidOptionalBool(data, 'is_activated') &&
+        isValidOptionalTimestampOrNull(data, 'activatedAt') &&
+        isValidOptionalString(data, 'activatedBy', 0, 60) &&
+        isValidOptionalNumber(data, 'membership_amount', 0, 100000000) &&
+        isValidOptionalNumber(data, 'advance_amount', 0, 100000000) &&
+        isValidOptionalNumber(data, 'due_amount', 0, 100000000) &&
+        isValidOptionalNumber(data, 'amc_amount', 0, 10000000) &&
+        isValidOptionalBool(data, 'auto_password_generated') &&
+        isValidOptionalString(data, 'password', 0, 128) &&
+        isValidOptionalString(data, 'holiday_consultant', 0, 120) &&
+        isValidOptionalString(data, 'holiday_consultant_emp_id', 0, 40) &&
+        isValidOptionalString(data, 'manager_name', 0, 120) &&
+        isValidOptionalString(data, 'manager_emp_id', 0, 40) &&
+        isValidOptionalString(data, 'employee_id', 0, 40) &&
+        (!('offers' in data) || isValidUserOffers(data.offers)) &&
+        isValidOptionalTimestampOrNull(data, 'lastLogin') &&
+        isValidOptionalString(data, 'createdBy', 0, 60);
+    }
+
+    function isValidAdmin(data, empId) {
+      let allowed = [
+        'employeeId', 'name', 'email', 'passwordHash', 'team',
+        'role', 'status', 'activeSessionId', 'createdAt', 'lastLogin'
+      ];
+      return empId.matches("^[A-Z0-9_-]{3,32}$") &&
+        hasRequiredFields(['employeeId', 'name', 'passwordHash', 'team', 'role', 'status', 'createdAt']) &&
+        hasOnlyAllowedFields(allowed) &&
+        data.employeeId is string &&
+        data.employeeId == empId &&
+        isValidString(data.name, 1, 120) &&
+        isValidOptionalEmailOrNull(data, 'email') &&
+        isValidString(data.passwordHash, 10, 128) &&
+        isValidString(data.team, 1, 60) &&
+        data.role in ['superadmin', 'admin', 'sales', 'reservations', 'tme'] &&
+        data.status in ['active', 'inactive', 'suspended'] &&
+        isValidOptionalNullableString(data, 'activeSessionId', 128) &&
+        data.createdAt is timestamp &&
+        isValidOptionalTimestampOrNull(data, 'lastLogin');
+    }
+
+    function isValidBooking(data) {
+      let allowed = [
+        'email', 'userEmail', 'uid', 'member_id', 'memberId', 'name', 'phone',
+        'mobile', 'customer_type', 'type', 'location', 'destination',
+        'stay_duration', 'nights_booked', 'days_booked', 'nights',
+        'nights_deducted', 'start_date', 'end_date', 'checkin', 'checkout',
+        'check_in', 'check_out', 'adults', 'children', 'rooms', 'services',
+        'flight_class', 'pax', 'delivery_address', 'notes', 'booking_id',
+        'reservation_no', 'voucher_no', 'confirmed_by', 'property_name',
+        'property_location', 'property_contact', 'resort_name', 'city',
+        'room_type', 'includes', 'inclusion', 'guests', 'terms', 'policies',
+        'voucher_shared', 'voucher_generated_at', 'voucher_photo',
+        'submission_date', 'status', 'admin_remarks', 'reviewedBy',
+        'reviewedAt', 'createdAt', 'updatedAt'
+      ];
+      let validStatuses = [
+        'pending', 'requested', 'new', 'pending_redemption', 'accepted',
+        'in_progress', 'accepted_pending_voucher', 'confirmed', 'voucher_shared',
+        'redeemed', 'declined', 'rejected', 'cancelled'
+      ];
+      return hasRequiredFields(['email', 'name', 'status', 'createdAt']) &&
+        hasOnlyAllowedFields(allowed) &&
+        isValidEmail(data.email) &&
+        (!('userEmail' in data) || isValidEmail(data.userEmail)) &&
+        isValidString(data.name, 1, 150) &&
+        data.status in validStatuses &&
+        data.createdAt is timestamp &&
+        isValidOptionalString(data, 'uid', 0, 128) &&
+        isValidOptionalString(data, 'member_id', 0, 50) &&
+        isValidOptionalString(data, 'memberId', 0, 50) &&
+        isValidOptionalString(data, 'phone', 0, 30) &&
+        isValidOptionalString(data, 'mobile', 0, 30) &&
+        isValidOptionalString(data, 'customer_type', 0, 30) &&
+        (!('type' in data) || data.type in ['self_booking', 'flight_booking', 'physical_card_request', 'voucher_redemption', 'admin_booking', '']) &&
+        isValidOptionalString(data, 'location', 0, 200) &&
+        isValidOptionalString(data, 'destination', 0, 200) &&
+        isValidOptionalString(data, 'stay_duration', 0, 120) &&
+        isValidOptionalNumber(data, 'nights_booked', 0, 365) &&
+        isValidOptionalNumber(data, 'days_booked', 0, 365) &&
+        isValidOptionalNumber(data, 'nights', 0, 365) &&
+        isValidOptionalNumber(data, 'nights_deducted', 0, 365) &&
+        isValidOptionalString(data, 'start_date', 0, 30) &&
+        isValidOptionalString(data, 'end_date', 0, 30) &&
+        isValidOptionalString(data, 'checkin', 0, 30) &&
+        isValidOptionalString(data, 'checkout', 0, 30) &&
+        isValidOptionalString(data, 'check_in', 0, 30) &&
+        isValidOptionalString(data, 'check_out', 0, 30) &&
+        isValidOptionalNumber(data, 'adults', 0, 50) &&
+        (!('children' in data) || (data.children is number && data.children >= 0 && data.children <= 50) || (data.children is string && data.children.size() <= 50)) &&
+        isValidOptionalNumber(data, 'rooms', 0, 50) &&
+        (!('services' in data) || (data.services is list && data.services.size() <= 20)) &&
+        isValidOptionalString(data, 'flight_class', 0, 50) &&
+        isValidOptionalNumber(data, 'pax', 0, 50) &&
+        isValidOptionalString(data, 'delivery_address', 0, 500) &&
+        isValidOptionalString(data, 'notes', 0, 1000) &&
+        isValidOptionalString(data, 'booking_id', 0, 80) &&
+        isValidOptionalString(data, 'reservation_no', 0, 80) &&
+        isValidOptionalString(data, 'voucher_no', 0, 80) &&
+        isValidOptionalString(data, 'confirmed_by', 0, 100) &&
+        isValidOptionalString(data, 'property_name', 0, 200) &&
+        isValidOptionalString(data, 'property_location', 0, 200) &&
+        isValidOptionalString(data, 'property_contact', 0, 60) &&
+        isValidOptionalString(data, 'resort_name', 0, 200) &&
+        isValidOptionalString(data, 'city', 0, 100) &&
+        isValidOptionalString(data, 'room_type', 0, 120) &&
+        isValidOptionalString(data, 'includes', 0, 500) &&
+        isValidOptionalString(data, 'inclusion', 0, 500) &&
+        isValidOptionalString(data, 'guests', 0, 120) &&
+        isValidOptionalString(data, 'terms', 0, 2000) &&
+        isValidOptionalString(data, 'policies', 0, 2000) &&
+        isValidOptionalBool(data, 'voucher_shared') &&
+        isValidOptionalTimestampOrNull(data, 'voucher_generated_at') &&
+        isValidOptionalMediaField(data, 'voucher_photo', 500000) &&
+        isValidOptionalString(data, 'submission_date', 0, 40) &&
+        isValidOptionalString(data, 'admin_remarks', 0, 1000) &&
+        isValidOptionalString(data, 'reviewedBy', 0, 60) &&
+        isValidOptionalTimestampOrNull(data, 'reviewedAt') &&
+        isValidOptionalTimestampOrNull(data, 'updatedAt');
+    }
+
+    function isValidMoneyOrString(data, field) {
+      return !(field in data) ||
+        (data[field] is number && data[field] >= 0 && data[field] <= 100000000) ||
+        (data[field] is string && data[field].size() <= 40);
+    }
+
+    function isValidAgreement(data, agrId) {
+      let allowed = [
+        'agreementId', 'memberId', 'fullName', 'fatherHusbandName', 'dob',
+        'gender', 'mobileNumber', 'alternateNumber', 'email', 'aadhaarNumber',
+        'panNumber', 'occupation', 'city', 'state', 'pincode', 'fullAddress',
+        'packageName', 'membershipType', 'duration', 'destination', 'totalCost',
+        'initialPayment', 'remainingBalance', 'emiDetails', 'paymentMethod',
+        'paymentStatus', 'nomineeName', 'nomineeRelation', 'nomineeMobileNumber',
+        'nomineeAddress', 'selfieUrl', 'customerSignatureUrl',
+        'nomineeSignatureUrl', 'aadhaarUrl', 'panUrl', 'photoUrl', 'pdfUrl',
+        'createdDateStr', 'createdTimestampStr', 'createdAt',
+        'autoForwardScheduled', 'forwardStatus', 'forwardDateStr',
+        'forwardTimestamp', 'forwardSentAt', 'sentAt'
+      ];
+      return hasRequiredFields(['agreementId', 'memberId', 'fullName', 'email', 'createdAt']) &&
+        hasOnlyAllowedFields(allowed) &&
+        isValidString(data.agreementId, 5, 64) &&
+        data.agreementId == agrId &&
+        isValidString(data.memberId, 1, 50) &&
+        isValidString(data.fullName, 1, 150) &&
+        isValidEmail(data.email) &&
+        data.createdAt is timestamp &&
+        isValidOptionalString(data, 'fatherHusbandName', 0, 150) &&
+        isValidOptionalString(data, 'dob', 0, 30) &&
+        isValidOptionalString(data, 'gender', 0, 30) &&
+        isValidOptionalString(data, 'mobileNumber', 0, 30) &&
+        isValidOptionalString(data, 'alternateNumber', 0, 30) &&
+        isValidOptionalString(data, 'aadhaarNumber', 0, 30) &&
+        isValidOptionalString(data, 'panNumber', 0, 30) &&
+        isValidOptionalString(data, 'occupation', 0, 120) &&
+        isValidOptionalString(data, 'city', 0, 100) &&
+        isValidOptionalString(data, 'state', 0, 100) &&
+        isValidOptionalString(data, 'pincode', 0, 20) &&
+        isValidOptionalString(data, 'fullAddress', 0, 500) &&
+        isValidOptionalString(data, 'packageName', 0, 120) &&
+        isValidOptionalString(data, 'membershipType', 0, 120) &&
+        isValidOptionalString(data, 'duration', 0, 80) &&
+        isValidOptionalString(data, 'destination', 0, 200) &&
+        isValidMoneyOrString(data, 'totalCost') &&
+        isValidMoneyOrString(data, 'initialPayment') &&
+        isValidMoneyOrString(data, 'remainingBalance') &&
+        isValidOptionalString(data, 'emiDetails', 0, 500) &&
+        isValidOptionalString(data, 'paymentMethod', 0, 60) &&
+        isValidOptionalString(data, 'paymentStatus', 0, 40) &&
+        isValidOptionalString(data, 'nomineeName', 0, 150) &&
+        isValidOptionalString(data, 'nomineeRelation', 0, 80) &&
+        isValidOptionalString(data, 'nomineeMobileNumber', 0, 30) &&
+        isValidOptionalString(data, 'nomineeAddress', 0, 500) &&
+        isValidOptionalMediaField(data, 'selfieUrl', 250000) &&
+        isValidOptionalMediaField(data, 'customerSignatureUrl', 250000) &&
+        isValidOptionalMediaField(data, 'nomineeSignatureUrl', 250000) &&
+        isValidOptionalMediaField(data, 'aadhaarUrl', 250000) &&
+        isValidOptionalMediaField(data, 'panUrl', 250000) &&
+        isValidOptionalMediaField(data, 'photoUrl', 250000) &&
+        isValidOptionalMediaField(data, 'pdfUrl', 250000) &&
+        isValidOptionalString(data, 'createdDateStr', 0, 40) &&
+        isValidOptionalString(data, 'createdTimestampStr', 0, 60) &&
+        isValidOptionalBool(data, 'autoForwardScheduled') &&
+        (!('forwardStatus' in data) || data.forwardStatus in ['scheduled', 'sent', 'cancelled', 'pending']) &&
+        isValidOptionalString(data, 'forwardDateStr', 0, 40) &&
+        isValidOptionalTimestampOrNull(data, 'forwardTimestamp') &&
+        isValidOptionalTimestampOrNull(data, 'forwardSentAt') &&
+        isValidOptionalTimestampOrNull(data, 'sentAt');
+    }
+
+    function isValidScheduledEmail(data) {
+      let allowed = ['to', 'subject', 'html', 'status', 'send_after', 'createdAt', 'sentAt', 'error'];
+      return hasRequiredFields(['to', 'subject', 'html', 'status', 'createdAt']) &&
+        hasOnlyAllowedFields(allowed) &&
+        isValidEmail(data.to) &&
+        isValidString(data.subject, 1, 300) &&
+        isValidString(data.html, 1, 200000) &&
+        data.status in ['pending', 'sending', 'sent', 'failed'] &&
+        isValidOptionalTimestampOrNull(data, 'send_after') &&
+        data.createdAt is timestamp &&
+        isValidOptionalTimestampOrNull(data, 'sentAt') &&
+        isValidOptionalString(data, 'error', 0, 1000);
+    }
+
+    function isValidEmployeeShift(data, shiftId) {
+      let allowed = [
+        'employeeId', 'employeeName', 'email', 'role', 'team', 'date',
+        'firstLogin', 'firstLoginTimestamp', 'lastActive', 'lastHeartbeat',
+        'totalActiveSeconds', 'shiftTargetHours', 'status', 'updatedAt'
+      ];
+      return hasRequiredFields([
+          'employeeId', 'employeeName', 'role', 'team', 'date',
+          'firstLogin', 'firstLoginTimestamp', 'lastActive', 'lastHeartbeat',
+          'totalActiveSeconds', 'shiftTargetHours', 'status', 'updatedAt'
+        ]) &&
+        hasOnlyAllowedFields(allowed) &&
+        isValidString(data.employeeId, 3, 32) &&
+        isValidDateYMD(data.date) &&
+        shiftId == data.employeeId + '_' + data.date &&
+        isValidString(data.employeeName, 1, 120) &&
+        isValidOptionalEmailOrNull(data, 'email') &&
+        isValidString(data.role, 1, 40) &&
+        isValidString(data.team, 1, 60) &&
+        isValidString(data.firstLogin, 1, 30) &&
+        data.firstLoginTimestamp is timestamp &&
+        isValidString(data.lastActive, 1, 30) &&
+        data.lastHeartbeat is number && data.lastHeartbeat >= 0 &&
+        data.totalActiveSeconds is number && data.totalActiveSeconds >= 0 && data.totalActiveSeconds <= 86400 &&
+        data.shiftTargetHours is number && data.shiftTargetHours >= 1 && data.shiftTargetHours <= 24 &&
+        data.status in ['active', 'paused', 'offline'] &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLeaveRequest(data) {
+      let allowed = [
+        'employeeName', 'employeeId', 'department', 'phone', 'leaveType',
+        'fromDate', 'toDate', 'totalDays', 'reason', 'emailSent', 'status',
+        'createdAt', 'submittedBy', 'source', 'uid', 'reviewedBy',
+        'reviewedByEmpId', 'reviewedByRole', 'reviewedAt', 'reviewNotes',
+        'updatedAt'
+      ];
+      return hasRequiredFields([
+          'employeeName', 'employeeId', 'department', 'phone', 'leaveType',
+          'fromDate', 'toDate', 'totalDays', 'reason', 'emailSent', 'status',
+          'createdAt'
+        ]) &&
+        hasOnlyAllowedFields(allowed) &&
+        isValidString(data.employeeName, 1, 120) &&
+        isValidString(data.employeeId, 2, 32) &&
+        isValidString(data.department, 1, 80) &&
+        isValidString(data.phone, 5, 30) &&
+        isValidString(data.leaveType, 1, 80) &&
+        isValidDateYMD(data.fromDate) &&
+        isValidDateYMD(data.toDate) &&
+        data.totalDays is number && data.totalDays >= 1 && data.totalDays <= 365 &&
+        isValidString(data.reason, 1, 2000) &&
+        data.emailSent is bool &&
+        data.status in ['Pending', 'Approved', 'Rejected'] &&
+        data.createdAt is timestamp &&
+        isValidOptionalString(data, 'submittedBy', 0, 60) &&
+        (!('source' in data) || data.source in ['member-dashboard', 'admin-dashboard']) &&
+        isValidOptionalString(data, 'uid', 0, 128) &&
+        isValidOptionalString(data, 'reviewedBy', 0, 120) &&
+        isValidOptionalString(data, 'reviewedByEmpId', 0, 32) &&
+        isValidOptionalString(data, 'reviewedByRole', 0, 40) &&
+        isValidOptionalTimestampOrNull(data, 'reviewedAt') &&
+        isValidOptionalString(data, 'reviewNotes', 0, 1000) &&
+        isValidOptionalTimestampOrNull(data, 'updatedAt');
+    }
+
+    function isValidGuestCelebration(data) {
+      let allowed = [
+        'refCode', 'fullName', 'dob', 'spouseName', 'spouseDob',
+        'anniversaryDate', 'mobile', 'whatsapp', 'email', 'city',
+        'destinations', 'budget', 'references', 'specialOccasions',
+        'vibes', 'specialNotes', 'status', 'submittedBy', 'employeeId',
+        'createdAt', 'createdDateStr'
+      ];
+      return hasRequiredFields([
+          'refCode', 'fullName', 'mobile', 'whatsapp', 'city', 'destinations',
+          'budget', 'references', 'specialOccasions', 'vibes', 'status',
+          'submittedBy', 'createdAt', 'createdDateStr'
+        ]) &&
+        hasOnlyAllowedFields(allowed) &&
+        isValidString(data.refCode, 3, 40) &&
+        isValidString(data.fullName, 1, 150) &&
+        isValidOptionalNullableString(data, 'dob', 30) &&
+        isValidOptionalNullableString(data, 'spouseName', 150) &&
+        isValidOptionalNullableString(data, 'spouseDob', 30) &&
+        isValidOptionalNullableString(data, 'anniversaryDate', 30) &&
+        isValidString(data.mobile, 5, 30) &&
+        isValidString(data.whatsapp, 5, 30) &&
+        isValidOptionalEmailOrNull(data, 'email') &&
+        isValidString(data.city, 1, 100) &&
+        data.destinations is list && data.destinations.size() <= 5 &&
+        (data.destinations.size() == 0 || (data.destinations[0] is string && data.destinations[0].size() <= 100)) &&
+        (data.destinations.size() < 2 || (data.destinations[1] is string && data.destinations[1].size() <= 100)) &&
+        (data.destinations.size() < 3 || (data.destinations[2] is string && data.destinations[2].size() <= 100)) &&
+        isValidString(data.budget, 0, 100) &&
+        data.references is list && data.references.size() <= 20 &&
+        data.specialOccasions is list && data.specialOccasions.size() <= 20 &&
+        data.vibes is list && data.vibes.size() <= 20 &&
+        isValidOptionalNullableString(data, 'specialNotes', 2000) &&
+        data.status in ['new', 'contacted', 'planned'] &&
+        isValidString(data.submittedBy, 1, 150) &&
+        isValidOptionalNullableString(data, 'employeeId', 40) &&
+        data.createdAt is timestamp &&
+        isValidString(data.createdDateStr, 1, 20);
+    }
+
+    function isValidMailDoc(data) {
+      return hasRequiredFields(['to', 'message']) &&
+        hasOnlyAllowedFields(['to', 'message']) &&
+        isValidEmail(data.to) &&
+        isValidMap(data.message, ['subject', 'text', 'html']) &&
+        data.message.keys().hasAll(['subject', 'text', 'html']) &&
+        isValidString(data.message.subject, 1, 300) &&
+        isValidString(data.message.text, 1, 50000) &&
+        isValidString(data.message.html, 1, 200000);
+    }
+
+    function isValidAttendance(data, docId) {
+      let allowed = [
+        'employeeId', 'name', 'team', 'date', 'status',
+        'checkIn', 'checkInLocal', 'hasPhoto', 'location'
+      ];
+      return hasRequiredFields(allowed) &&
+        hasOnlyAllowedFields(allowed) &&
+        isValidString(data.employeeId, 3, 32) &&
+        isValidDateYMD(data.date) &&
+        docId == data.employeeId + '_' + data.date &&
+        isValidString(data.name, 1, 120) &&
+        isValidString(data.team, 0, 60) &&
+        data.status in ['present', 'half', 'absent'] &&
+        data.checkIn is timestamp &&
+        isValidString(data.checkInLocal, 1, 30) &&
+        data.hasPhoto is bool &&
+        isValidMap(data.location, ['lat', 'lng', 'accuracy']) &&
+        data.location.keys().hasAll(['lat', 'lng', 'accuracy']) &&
+        data.location.lat is number && data.location.lat >= -90 && data.location.lat <= 90 &&
+        data.location.lng is number && data.location.lng >= -180 && data.location.lng <= 180 &&
+        data.location.accuracy is number && data.location.accuracy >= 0 && data.location.accuracy <= 100000;
+    }
+
+    function isValidAttendancePhoto(data) {
+      return hasRequiredFields(['photo']) &&
+        hasOnlyAllowedFields(['photo']) &&
+        data.photo is string &&
+        data.photo.size() > 0 &&
+        data.photo.size() <= 500000 &&
+        data.photo.matches("^data:image/(jpeg|jpg|png|webp);base64,.*");
+    }
+
+    function docIdMatchesStaff(docId) {
+      return hasEmployeeIdClaim() &&
+        docId.matches("^" + request.auth.token.employeeId.upper() + "_\\d{4}-\\d{2}-\\d{2}$");
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. users (Member accounts — PII protected)
+    match /users/{userId} {
+      allow read: if isSalesStaff() ||
+        isReservationsStaff() ||
+        isMemberDocIdOwner(userId) ||
+        (resource != null && isMemberDataOwner(resource.data));
+
+      allow create: if isValidUser(request.resource.data) && (
+        isSalesStaff() ||
+        (
+          isMemberDocIdOwner(userId) &&
+          isMemberDataOwner(request.resource.data) &&
+          request.resource.data.role == 'user' &&
+          request.resource.data.payment_status == 'pending' &&
+          (!('is_activated' in request.resource.data) || request.resource.data.is_activated == false) &&
+          (!('account_status' in request.resource.data) || request.resource.data.account_status == 'pending_approval') &&
+          (!('plans_days' in request.resource.data) || request.resource.data.plans_days == 0) &&
+          (!('plan_years' in request.resource.data) || request.resource.data.plan_years == 0) &&
+          (!('bonus_days' in request.resource.data) || request.resource.data.bonus_days == 0) &&
+          (!('used_days' in request.resource.data) || request.resource.data.used_days == 0) &&
+          (!('membership_amount' in request.resource.data) || request.resource.data.membership_amount == 0) &&
+          (!('advance_amount' in request.resource.data) || request.resource.data.advance_amount == 0) &&
+          (!('offers' in request.resource.data)) &&
+          (!('password' in request.resource.data))
+        )
+      );
+
+      allow update: if isValidUser(request.resource.data) && (
+        (
+          isAdmin() &&
+          areImmutableFieldsUnchanged(['email', 'createdAt']) &&
+          request.resource.data.role == resource.data.role
+        ) ||
+        (
+          hasStaffRole(['reservations']) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used_days']) &&
+          areImmutableFieldsUnchanged([
+            'email', 'uid', 'role', 'member_id', 'account_status',
+            'is_activated', 'payment_status', 'plans_days', 'bonus_days',
+            'offers', 'createdAt'
+          ])
+        ) ||
+        (
+          (isMemberDocIdOwner(userId) || isMemberDataOwner(resource.data)) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'lastLogin', 'auto_password_generated', 'phone', 'name'
+          ]) &&
+          areImmutableFieldsUnchanged([
+            'email', 'uid', 'role', 'member_id', 'account_status',
+            'is_activated', 'payment_status', 'membership_status',
+            'plans_days', 'plan_years', 'bonus_days', 'used_days',
+            'membership_amount', 'advance_amount', 'due_amount', 'amc_amount',
+            'offers', 'createdAt'
+          ])
+        )
+      );
+
+      allow delete: if isSuperAdmin();
+    }
+
+    // 2. admins (Staff & Admin accounts — contains passwordHash & activeSessionId)
+    match /admins/{empId} {
+      allow read: if isAdmin() || isMatchingEmployeeId(empId);
+      allow create: if isSuperAdmin() && isValidAdmin(request.resource.data, empId);
+      allow update: if isValidAdmin(request.resource.data, empId) && (
+        (
+          isSuperAdmin() &&
+          areImmutableFieldsUnchanged(['employeeId', 'createdAt'])
+        ) ||
+        (
+          isMatchingEmployeeId(empId) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLogin', 'activeSessionId']) &&
+          areImmutableFieldsUnchanged(['employeeId', 'name', 'email', 'passwordHash', 'team', 'role', 'status', 'createdAt'])
+        )
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // 3. bookings (Stay requests, flight requests, physical card requests & vouchers)
+    match /bookings/{bookingId} {
+      allow read: if isReservationsStaff() || (resource != null && (
+        isMemberDataOwner(resource.data) ||
+        (hasAuthEmail() && 'userEmail' in resource.data && (
+          resource.data.userEmail == request.auth.token.email ||
+          resource.data.userEmail == authEmailLower()
+        ))
+      ));
+
+      allow create: if isValidBooking(request.resource.data) && (
+        isReservationsStaff() ||
+        (
+          isAuthenticated() &&
+          isMemberDataOwner(request.resource.data) &&
+          request.resource.data.status in ['pending', 'requested'] &&
+          (!('type' in request.resource.data) || request.resource.data.type in ['self_booking', 'flight_booking', 'physical_card_request']) &&
+          (!('admin_remarks' in request.resource.data) || request.resource.data.admin_remarks == '') &&
+          (!('voucher_shared' in request.resource.data) || request.resource.data.voucher_shared == false) &&
+          !('reviewedBy' in request.resource.data) &&
+          !('reviewedAt' in request.resource.data) &&
+          request.resource.data.createdAt == request.time
+        )
+      );
+
+      allow update: if isReservationsStaff() &&
+        isValidBooking(request.resource.data) &&
+        areImmutableFieldsUnchanged(['createdAt']);
+
+      allow delete: if isReservationsStaff();
+    }
+
+    // 4. agreements (Membership agreements & KYC links)
+    match /agreements/{agreementId} {
+      allow read: if isSalesStaff() || (
+        isAuthenticated() && resource != null && (
+          (hasAuthEmail() && 'email' in resource.data && (
+            resource.data.email == request.auth.token.email ||
+            resource.data.email == authEmailLower()
+          )) ||
+          (hasAuthEmail() &&
+            exists(/databases/$(database)/documents/users/$(authEmailLower())) &&
+            'member_id' in get(/databases/$(database)/documents/users/$(authEmailLower())).data &&
+            resource.data.memberId == get(/databases/$(database)/documents/users/$(authEmailLower())).data.member_id)
+        )
+      );
+
+      allow create: if isSalesStaff() && isValidAgreement(request.resource.data, agreementId);
+
+      allow update: if isSalesStaff() &&
+        isValidAgreement(request.resource.data, agreementId) &&
+        areImmutableFieldsUnchanged(['agreementId', 'createdAt']);
+
+      allow delete: if isSuperAdmin();
+    }
+
+    // 5. scheduled_emails (Welcome & voucher email queue; processed by /api/crm/cron-emails)
+    match /scheduled_emails/{emailId} {
+      allow read: if isAdmin();
+      allow create: if hasStaffRole(['superadmin', 'admin', 'sales', 'reservations']) &&
+        isValidScheduledEmail(request.resource.data);
+      allow update: if hasStaffRole(['superadmin', 'admin', 'sales', 'reservations']) &&
+        isValidScheduledEmail(request.resource.data) &&
+        areImmutableFieldsUnchanged(['to', 'subject', 'html', 'createdAt']);
+      allow delete: if isSuperAdmin();
+    }
+
+    // 6. employee_shifts (Staff active shift timer & heartbeats)
+    match /employee_shifts/{shiftId} {
+      allow read: if isAdmin() ||
+        docIdMatchesStaff(shiftId) ||
+        (resource != null && isStaffOwner(resource.data.employeeId, resource.data.get('email', '')));
+      allow create: if isValidEmployeeShift(request.resource.data, shiftId) &&
+        isStaffOwner(request.resource.data.employeeId, request.resource.data.get('email', ''));
+      allow update: if isValidEmployeeShift(request.resource.data, shiftId) &&
+        (isAdmin() || isStaffOwner(resource.data.employeeId, resource.data.get('email', ''))) &&
+        areImmutableFieldsUnchanged(['employeeId', 'date', 'firstLogin', 'firstLoginTimestamp']);
+      allow delete: if isSuperAdmin();
+    }
+
+    // 7. leave_requests (Staff leave applications & HR review)
+    match /leave_requests/{leaveId} {
+      allow read: if isAdmin() || (
+        isAnyStaff() && resource != null && (
+          isMatchingEmployeeId(resource.data.employeeId) ||
+          ('submittedBy' in resource.data && isMatchingEmployeeId(resource.data.submittedBy)) ||
+          ('uid' in resource.data && resource.data.uid == request.auth.uid)
+        )
+      );
+
+      allow create: if isAnyStaff() &&
+        isValidLeaveRequest(request.resource.data) &&
+        isMatchingEmployeeId(request.resource.data.employeeId) &&
+        request.resource.data.status == 'Pending' &&
+        !('reviewedBy' in request.resource.data) &&
+        !('reviewedByEmpId' in request.resource.data) &&
+        !('reviewedByRole' in request.resource.data) &&
+        !('reviewedAt' in request.resource.data) &&
+        !('reviewNotes' in request.resource.data) &&
+        request.resource.data.createdAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidLeaveRequest(request.resource.data) &&
+        areImmutableFieldsUnchanged(['employeeId', 'employeeName', 'fromDate', 'toDate', 'totalDays', 'createdAt']);
+
+      allow delete: if isSuperAdmin();
+    }
+
+    // 8. guest_celebrations (Public intake at /celebration-form; Admin-only review/export)
+    match /guest_celebrations/{celebId} {
+      allow read: if isAdmin();
+
+      // Write-only public intake: strictly validated, initial status 'new', server timestamp
+      allow create: if isValidGuestCelebration(request.resource.data) &&
+        request.resource.data.status == 'new' &&
+        request.resource.data.createdAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidGuestCelebration(request.resource.data) &&
+        areImmutableFieldsUnchanged(['refCode', 'createdAt']);
+
+      allow delete: if isSuperAdmin();
+    }
+
+    // 9. mail (Firebase Trigger Email queue)
+    match /mail/{mailId} {
+      allow read: if isAdmin();
+      allow create: if isSalesStaff() && isValidMailDoc(request.resource.data);
+      allow update: if false;
+      allow delete: if isSuperAdmin();
+    }
+
+    // 10. attendance (Daily employee check-in records; doc ID = empId_YYYY-MM-DD)
+    match /attendance/{docId} {
+      allow read: if isAdmin() ||
+        docIdMatchesStaff(docId) ||
+        (resource != null && isMatchingEmployeeId(resource.data.employeeId));
+
+      allow create: if isValidAttendance(request.resource.data, docId) &&
+        isMatchingEmployeeId(request.resource.data.employeeId) &&
+        request.resource.data.checkIn == request.time;
+
+      allow update: if isAdmin() &&
+        isValidAttendance(request.resource.data, docId) &&
+        areImmutableFieldsUnchanged(['employeeId', 'date', 'checkIn']);
+
+      allow delete: if isSuperAdmin();
+    }
+
+    // 11. attendance_photos (Base64 selfie photos; doc ID = empId_YYYY-MM-DD)
+    match /attendance_photos/{docId} {
+      allow read: if isAdmin() || docIdMatchesStaff(docId);
+      allow create: if docIdMatchesStaff(docId) && isValidAttendancePhoto(request.resource.data);
+      allow update: if false;
+      allow delete: if isSuperAdmin();
+    }
+
+    // 12. otp_tokens (Server-managed only; prevents unauthenticated OTP theft)
+    match /otp_tokens/{email} {
+      allow read, write: if false;
+    }
+  }
+}

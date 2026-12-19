@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/crm/favicon.png">
+  <script src="/api/crm/config"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Dashboard — Fairmont Club International</title>
+<meta name="description" content="Access your Fairmont Club International membership dashboard. Track your plan, view profile, and manage your account.">
+<meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://fairmontclub.com/member/portal">
+<link rel="stylesheet" href="/crm/css/member-dashboard.css?v=20261005_1640">
+<style>
+  /* Guaranteed Immediate Card Visuals & Cache Override */
+  .theme-platinum, .theme-global-elite, .theme-global {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(6, 10, 22, 0.88) 100%),
+                url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1400&q=85') center/cover no-repeat !important;
+    border-color: rgba(148, 163, 184, 0.35) !important;
+  }
+  .theme-platinum .chip-row,
+  .theme-global .chip-row,
+  .theme-global-elite .chip-row,
+  .theme-silver .chip-row,
+  .theme-bharat .chip-row,
+  .theme-bharat-bharman .chip-row,
+  .theme-bharat-brahman .chip-row,
+  .theme-family .chip-row,
+  .theme-student .chip-row,
+  .theme-adventure .chip-row,
+  .theme-honeymoon .chip-row,
+  .no-chip .chip-row {
+    display: none !important;
+  }
+  .theme-platinum .tier-name, .theme-global-elite .tier-name, .theme-global .tier-name {
+    color: #FFFFFF !important;
+    font-family: 'Cinzel', serif !important;
+    letter-spacing: 2.8px !important;
+    font-size: 3.4cqw !important;
+    font-weight: 800 !important;
+    margin-bottom: 0.4cqw !important;
+  }
+  .member-name {
+    text-transform: capitalize !important;
+    letter-spacing: 0.6px !important;
+    font-size: 3.8cqw !important;
+    font-weight: 800 !important;
+    margin-bottom: 0.4cqw !important;
+    color: #FFFFFF !important;
+  }
+  .member-id {
+    font-family: 'Outfit', 'Courier New', monospace, sans-serif !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+    letter-spacing: 2px !important;
+    font-size: 2.2cqw !important;
+    font-weight: 600 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+    line-height: 1.2 !important;
+    margin-top: 0.3cqw !important;
+    margin-bottom: 1.8cqw !important;
+  }
+  .front-qr-label {
+    display: none !important;
+  }
+  .perks-row {
+    max-width: 86% !important;
+    margin: 0.5cqw 0 0.5cqw 0 !important;
+    gap: 1.2cqw !important;
+  }
+  .perk-pill {
+    background: rgba(15, 23, 42, 0.78) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 8px !important;
+    padding: 0.85cqw 1.8cqw !important;
+    font-size: 1.55cqw !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="/crm/js/mock-firebase.js"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/crm/favicon.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/crm/favicon.png">
+<link rel="shortcut icon" href="/crm/favicon.png">
+  <!-- PWA Capabilities -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/crm/favicon.png">
+  
+  </head>
+<body>
+
+<!-- ═══ LOADER ═══ -->
+<div class="md-loader" id="mdLoader">
+  <div class="md-loader-brand">Fairmont Club International</div>
+  <div class="md-loader-tag">Loading your dashboard</div>
+  <div class="md-loader-track"><div class="md-loader-fill"></div></div>
+</div>
+
+<!-- ═══ TOP NAVBAR ═══ -->
+<nav class="md-nav">
+  <div class="md-nav-left">
+    <a class="md-nav-logo" href="/member/portal">
+      <img src="/crm/favicon.png" alt="Fairmont Club" width="1024" height="1024">
+      <div class="md-nav-logo-text">
+        <span class="md-nav-logo-name">Fairmont Club International</span>
+        <span class="md-nav-logo-tag">Member Dashboard</span>
+      </div>
+    </a>
+    <span class="md-nav-badge">Member Portal</span>
+  </div>
+  <div class="md-nav-right">
+    <a href="/" class="md-nav-btn gold">← Main Site</a>
+    <div class="md-nav-user">
+      <div class="md-nav-avatar" id="mdNavAvatar">M</div>
+      <div>
+        <div class="md-nav-name" id="mdNavName">Member</div>
+        <div class="md-nav-role" id="mdNavRole">Member</div>
+      </div>
+    </div>
+    <button class="md-nav-btn" onclick="mdLogout()">Logout</button>
+  </div>
+</nav>
+
+<!-- ═══ HERO BANNER ═══ -->
+<section class="md-hero">
+  <div class="md-hero-inner">
+    <div class="md-hero-welcome">Welcome Back</div>
+    <h1 class="md-hero-name" id="mdHeroName">Loading...</h1>
+    <p class="md-hero-sub" id="mdHeroSub">Your membership dashboard</p>
+  </div>
+</section>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<div class="md-main">
+
+  <!-- ──── SUMMARY CARDS ──── -->
+  <div class="md-summary-grid">
+    <div class="md-summary-card">
+      <div class="md-summary-card-icon">📋</div>
+      <div class="md-summary-card-value" id="summaryPlan">—</div>
+      <div class="md-summary-card-label">Current Plan</div>
+    </div>
+    <div class="md-summary-card">
+      <div class="md-summary-card-icon">🌐</div>
+      <div class="md-summary-card-value" id="summaryCoverage" style="font-size:clamp(0.92rem,2vw,1.22rem);line-height:1.25;">Worldwide</div>
+      <div class="md-summary-card-label" id="summaryCoverageLabel">Membership Access</div>
+    </div>
+    <div class="md-summary-card">
+      <div class="md-summary-card-icon">🎁</div>
+      <div class="md-summary-card-value" id="summaryBonus">—</div>
+      <div class="md-summary-card-label">Bonus Days</div>
+    </div>
+    <div class="md-summary-card">
+      <div class="md-summary-card-icon">📅</div>
+      <div class="md-summary-card-value" id="summaryValidUntil">—</div>
+      <div class="md-summary-card-label">Valid Until</div>
+    </div>
+  </div>
+
+  <!-- ──── TABS ──── -->
+  <div class="md-tabs">
+    <button class="md-tab active" data-tab="membership" onclick="mdSwitchTab('membership')">Membership</button>
+    <button class="md-tab" data-tab="booking" onclick="mdSwitchTab('booking')">Book Vacation</button>
+    <button class="md-tab" data-tab="trips" onclick="mdSwitchTab('trips')">Trips & Bookings</button>
+    <button class="md-tab" data-tab="profile" onclick="mdSwitchTab('profile')">Profile</button>
+    <button class="md-tab" data-tab="notifications" onclick="mdSwitchTab('notifications')">Notifications</button>
+    <button class="md-tab" data-tab="settings" onclick="mdSwitchTab('settings')">Settings</button>
+    <button class="md-tab" data-tab="leave" onclick="mdSwitchTab('leave')">🏖️ Leave Request</button>
+  </div>
+
+  <!-- ════════ MEMBERSHIP TAB ════════ -->
+  <div class="md-tab-pane active" id="mdPane_membership">
+
+
+
+
+    <div class="md-membership-card">
+      <div class="md-membership-header">
+        <div>
+          <div class="md-membership-plan" id="memPlanName">—</div>
+          <div class="md-membership-type" id="memMembershipType">—</div>
+        </div>
+        <span class="md-membership-badge active" id="memStatusBadge">● Loading</span>
+      </div>
+      <div class="md-membership-body">
+        <div class="md-membership-grid">
+          <div class="md-membership-item">
+            <div class="md-membership-item-label">Start Date</div>
+            <div class="md-membership-item-value" id="memStartDate">—</div>
+          </div>
+          <div class="md-membership-item">
+            <div class="md-membership-item-label">Expiry Date</div>
+            <div class="md-membership-item-value" id="memExpiryDate">—</div>
+          </div>
+          <div class="md-membership-item">
+            <div class="md-membership-item-label">Total Plan Entitlement</div>
+            <div class="md-membership-item-value" id="memTotalDays">—</div>
+          </div>
+          <div class="md-membership-item">
+            <div class="md-membership-item-label">Used Stay Nights</div>
+            <div class="md-membership-item-value" id="memUsedDays">—</div>
+          </div>
+          <div class="md-membership-item">
+            <div class="md-membership-item-label">Bonus Days</div>
+            <div class="md-membership-item-value" id="memBonusDays">—</div>
+          </div>
+          <div class="md-membership-item">
+            <div class="md-membership-item-label">AMC Amount (Annual)</div>
+            <div class="md-membership-item-value" id="memAmcAmount" style="color:#C59B27;font-weight:700">₹12,000</div>
+          </div>
+        </div>
+
+        <!-- AMC Notice Banner -->
+        <div style="background:rgba(212,168,67,0.1);border:1.5px solid rgba(212,168,67,0.35);border-radius:12px;padding:14px 16px;margin:16px 0;display:flex;align-items:flex-start;gap:12px;">
+          <span style="font-size:1.3rem;line-height:1">📌</span>
+          <div>
+            <div style="font-weight:700;color:#0f0f0f;font-size:0.88rem;margin-bottom:3px;">Mandatory AMC Policy</div>
+            <div style="color:#855A00;font-size:0.84rem;font-weight:600;line-height:1.45;">
+              “If you want to utilise your membership nights, you have to pay the AMC in advance.”
+            </div>
+          </div>
+        </div>
+
+        <!-- Usage Progress -->
+        <div class="md-progress-wrap">
+          <div class="md-progress-header">
+            <span class="md-progress-label">Membership Usage</span>
+            <span class="md-progress-pct" id="memProgressPct">0% Used</span>
+          </div>
+          <div class="md-progress-bar">
+            <div class="md-progress-fill" id="memProgressFill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SPECIAL OFFERS CARD ── -->
+    <div class="financial-card" id="memOffersCard" style="display:none; margin-top:24px;">
+      <div class="financial-title-wrap">
+        <span class="financial-title-icon">🎁</span>
+        <span class="financial-title">Special Offers & Vouchers</span>
+      </div>
+      <div class="financial-list">
+        <div class="financial-row" id="offer3N4DCardRow" style="display:none;">
+          <div class="financial-icon-box">⛱️</div>
+          <div class="financial-info" style="flex:1">
+            <span class="financial-label">3 Night 4 Day Stay</span>
+            <span class="financial-value" id="offer3N4DLocationVal">Location: —</span>
+          </div>
+          <span class="md-membership-badge" id="offer3N4DStatusBadge" style="margin-left:auto">● Unused</span>
+        </div>
+        <div class="financial-row" id="offer1NCardRow" style="display:none;">
+          <div class="financial-icon-box">🏨</div>
+          <div class="financial-info" style="flex:1">
+            <span class="financial-label">1 Night Stay In India</span>
+            <span class="financial-value" id="offer1NLocationVal">Active Offer</span>
+          </div>
+          <span class="md-membership-badge" id="offer1NStatusBadge" style="margin-left:auto">● Unused</span>
+        </div>
+        <div id="memCustomOffersContainer"></div>
+        <div class="financial-row" id="offerBonusRow" style="display:none;">
+          <div class="financial-icon-box">🎁</div>
+          <div class="financial-info" style="flex:1">
+            <span class="financial-label">Bonus Days Offer</span>
+            <span class="financial-value" id="offerBonusVal" style="white-space:normal; line-height:1.4;">—</span>
+          </div>
+        </div>
+        <div style="margin-top:20px; padding:16px; background:rgba(10,33,74,0.02); border-left:3px solid #8e795e; border-radius:4px; font-size:0.82rem; color:#475569; line-height:1.6; text-align:left;">
+          <strong style="color:#0a214a; display:block; margin-bottom:6px;">Important Terms:</strong>
+          <ul style="margin:0; padding-left:16px; list-style-type:disc;">
+            <li>All the offers are valid after the full payment & valid till 1 Year.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── HOLIDAY ENTITLEMENT & YEARLY LEDGER (Screenshot 2 & 3) ── -->
+    <div class="financial-card" id="memEntitlementCard" style="margin-top:24px;">
+      <div class="financial-title-wrap" style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="financial-title-icon">🗓️</span>
+          <span class="financial-title">Holiday Entitlement Ledger (6 Nights & 7 Days / Year)</span>
+        </div>
+        <button class="md-btn md-btn-sm md-btn-primary" onclick="mdSwitchTab('booking')" style="font-size:0.75rem;padding:6px 14px;">+ Book Stay</button>
+      </div>
+      <p style="font-size:0.8rem;color:var(--text-mid);margin:8px 0 16px;">
+        As per holiday membership standards, each 7-day annual entitlement provides <strong>6 Nights & 7 Days</strong> of accommodation. You can select your stay duration (e.g. 1N/2D, 2N/3D) when booking.
+      </p>
+      <div style="overflow-x:auto;">
+        <table class="md-table" style="font-size:0.83rem;">
+          <thead>
+            <tr>
+              <th style="width:50px;">S.No</th>
+              <th>Length of Holiday</th>
+              <th>Name of Property</th>
+              <th>Booked Date</th>
+              <th>Booking Details</th>
+              <th>Availability</th>
+              <th style="text-align:center;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="memEntitlementTableBody">
+            <tr>
+              <td colspan="7" style="text-align:center;padding:24px;color:var(--text-muted);">Loading entitlement records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Bonus Offers Ledger (Screenshot 3) -->
+      <div id="memBonusLedgerSection" style="margin-top:24px;display:none;">
+        <h4 style="font-size:0.95rem;color:var(--navy);margin-bottom:8px;font-family:'Cormorant Garamond',serif;">🎁 Special Bonus Holiday Offers</h4>
+        <div style="overflow-x:auto;">
+          <table class="md-table" style="font-size:0.83rem;">
+            <thead>
+              <tr>
+                <th style="width:50px;">S.No</th>
+                <th>Offer</th>
+                <th>Name of Property</th>
+                <th>Booked Date</th>
+                <th>Booking Details</th>
+                <th>Availability</th>
+                <th style="text-align:center;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="memBonusTableBody">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FINANCIAL OVERVIEW CARD ── -->
+    <div class="financial-card" id="memFinancialCard" style="display:none;">
+      <div class="financial-title-wrap">
+        <span class="financial-title-icon">💳</span>
+        <span class="financial-title">Financial Overview</span>
+      </div>
+      <div class="financial-list">
+        <div class="financial-row">
+          <div class="financial-icon-box">💰</div>
+          <div class="financial-info">
+            <span class="financial-label">Total Amount</span>
+            <span class="financial-value" id="finTotalAmount">₹0</span>
+          </div>
+        </div>
+        <div class="financial-row">
+          <div class="financial-icon-box">📥</div>
+          <div class="financial-info">
+            <span class="financial-label">Advance Paid</span>
+            <span class="financial-value" id="finAdvancePaid">₹0</span>
+          </div>
+        </div>
+        <div class="financial-row">
+          <div class="financial-icon-box">⚠️</div>
+          <div class="financial-info">
+            <span class="financial-label">Due Balance</span>
+            <span class="financial-value" id="finDueBalance">₹0</span>
+          </div>
+        </div>
+        <div class="financial-row" id="finEmiRow">
+          <div class="financial-icon-box">🗂️</div>
+          <div class="financial-info">
+            <span class="financial-label">EMI Option / Details</span>
+            <span class="financial-value" id="finEmiDetails">No</span>
+          </div>
+        </div>
+        <div class="financial-row">
+          <div class="financial-icon-box">🔧</div>
+          <div class="financial-info">
+            <span class="financial-label">AMC Amount</span>
+            <span class="financial-value" id="finAmcAmount">₹0</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:16px;background:rgba(212,168,67,0.1);border:1.5px solid rgba(212,168,67,0.35);border-radius:10px;padding:12px 14px;color:#0f0f0f;font-size:0.83rem;line-height:1.45;font-weight:600">
+        📌 <strong>AMC Mandatory Policy:</strong><br>
+        <span style="color:#855A00;">“If you want to utilise your membership nights, you have to pay the AMC in advance.”</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ SELF BOOKING TAB ════════ -->
+  <div class="md-tab-pane" id="mdPane_booking">
+    <div class="booking-wizard-container">
+      
+      <!-- Main Toggle: Holidays vs Flights -->
+      <div class="booking-main-toggle">
+        <button class="booking-main-btn active" id="btnToggleHolidays" onclick="switchBookingSubTab('holidays')">
+          ⛱️ Holidays
+        </button>
+        <button class="booking-main-btn" id="btnToggleFlights" onclick="switchBookingSubTab('flights')">
+          ✈️ Flights
+        </button>
+      </div>
+
+      <!-- HOLIDAYS WIZARD -->
+      <div class="booking-form-card" id="subPane_holidays">
+        <!-- Header -->
+        <div class="md-membership-header" style="background:var(--grad-navy);padding:20px 32px;">
+          <div>
+            <div class="md-membership-plan">Book Stay / Holiday</div>
+            <div class="md-membership-type">Plan your vacation and submit stay request</div>
+          </div>
+        </div>
+
+        <!-- Section 1: Trip Details -->
+        <div class="booking-form-section">
+          <div class="booking-group-title">1. Trip Details</div>
+          <div class="booking-grid">
+            <div class="md-fg">
+              <label for="selfHolidayType">Holiday Type</label>
+              <select id="selfHolidayType" style="width:100%;" onchange="updateHolidayNights()">
+                <option value="national">📍 National (Domestic)</option>
+                <option value="international">🌍 International</option>
+              </select>
+            </div>
+            <div class="md-fg">
+              <label for="selfHolidayDest">Destination City</label>
+              <input type="text" id="selfHolidayDest" placeholder="e.g. Jaipur, Goa, Srinagar">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Accommodation -->
+        <div class="booking-form-section">
+          <div class="booking-group-title">2. Accommodation</div>
+          <div class="booking-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="md-fg">
+              <label for="selfHolidayAdults">Adults</label>
+              <input type="number" id="selfHolidayAdults" min="1" max="10" value="1">
+            </div>
+            <div class="md-fg">
+              <label for="selfHolidayChildren">Children</label>
+              <input type="number" id="selfHolidayChildren" min="0" max="10" value="0">
+            </div>
+            <div class="md-fg">
+              <label for="selfHolidayRooms">Rooms</label>
+              <input type="number" id="selfHolidayRooms" min="1" max="5" value="1">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Travel Dates & Stay Duration -->
+        <div class="booking-form-section">
+          <div class="booking-group-title">3. Travel Dates & Stay Duration</div>
+          <div class="booking-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="md-fg">
+              <label for="selfHolidayCheckin">Check-in Date</label>
+              <input type="date" id="selfHolidayCheckin" onchange="updateHolidayNights()">
+            </div>
+            <div class="md-fg">
+              <label for="selfHolidayDuration">Stay Duration</label>
+              <select id="selfHolidayDuration" style="width:100%;" onchange="updateHolidayNights()">
+                <option value="1">1N / 2D (1 Night Stay)</option>
+                <option value="2">2N / 3D (2 Nights Stay)</option>
+                <option value="3">3N / 4D (3 Nights Stay)</option>
+                <option value="4">4N / 5D (4 Nights Stay)</option>
+                <option value="5">5N / 6D (5 Nights Stay)</option>
+                <option value="6">6N / 7D (6 Nights Stay)</option>
+              </select>
+            </div>
+            <div class="md-fg">
+              <label for="selfHolidayCheckout">Check-out Date (Auto-calculated)</label>
+              <input type="date" id="selfHolidayCheckout" readonly style="background:#F1F5F9;cursor:not-allowed;">
+            </div>
+          </div>
+          
+          <!-- Nights calculation alert banner -->
+          <div class="booking-calc-bar">
+            <div class="booking-calc-info">
+              <div class="booking-calc-title" id="calcNightsLabel">Total Stay: 1 Night (1N / 2D)</div>
+              <div class="booking-calc-sub" id="calcNightsSub">Select check-in date to compute check-out date & entitlement deduction.</div>
+            </div>
+            <span class="booking-calc-badge" id="calcNightsBadge">1 Night</span>
+          </div>
+        </div>
+
+        <!-- Section 4: Additional Services -->
+        <div class="booking-form-section">
+          <div class="booking-group-title">4. Additional Services (Optional)</div>
+          <div class="services-grid">
+            <div class="service-card" onclick="toggleAdditionalService(this, 'Special')">
+              <span class="service-card-icon">⭐</span>
+              <span class="service-card-label">Special Request</span>
+              <span class="service-card-check">✓</span>
+            </div>
+            <div class="service-card" onclick="toggleAdditionalService(this, 'Cab')">
+              <span class="service-card-icon">🚗</span>
+              <span class="service-card-label">Cab / Transport</span>
+              <span class="service-card-check">✓</span>
+            </div>
+            <div class="service-card" onclick="toggleAdditionalService(this, 'Food')">
+              <span class="service-card-icon">🍲</span>
+              <span class="service-card-label">Food / Meals</span>
+              <span class="service-card-check">✓</span>
+            </div>
+            <div class="service-card" onclick="toggleAdditionalService(this, 'Flight')">
+              <span class="service-card-icon">✈️</span>
+              <span class="service-card-label">Flight Tickets</span>
+              <span class="service-card-check">✓</span>
+            </div>
+            <div class="service-card" onclick="toggleAdditionalService(this, 'Train')">
+              <span class="service-card-icon">🚂</span>
+              <span class="service-card-label">Train Reservation</span>
+              <span class="service-card-check">✓</span>
+            </div>
+            <div class="service-card" onclick="toggleAdditionalService(this, 'Bus')">
+              <span class="service-card-icon">🚌</span>
+              <span class="service-card-label">Bus Travel</span>
+              <span class="service-card-check">✓</span>
+            </div>
+            <div class="service-card" onclick="toggleAdditionalService(this, 'Outdoor')">
+              <span class="service-card-icon">🏔️</span>
+              <span class="service-card-label">Outdoor Sightseeing</span>
+              <span class="service-card-check">✓</span>
+            </div>
+            <div class="service-card" onclick="toggleAdditionalService(this, 'Pick/Drop')">
+              <span class="service-card-icon">🚐</span>
+              <span class="service-card-label">Airport Pick/Drop</span>
+              <span class="service-card-check">✓</span>
+            </div>
+            <div class="service-card" onclick="toggleAdditionalService(this, 'Visa')">
+              <span class="service-card-icon">🛂</span>
+              <span class="service-card-label">Visa Assistance</span>
+              <span class="service-card-check">✓</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div style="padding: 24px 32px; background: var(--cream); border-top: 1px solid var(--border-lt); text-align: right;">
+          <button class="md-btn md-btn-primary" id="btnSelfHolidaySubmit" onclick="handleSelfHolidaySubmit()" style="font-size:0.85rem; padding: 14px 36px;">
+            Book My Holiday →
+          </button>
+        </div>
+      </div>
+
+      <!-- FLIGHTS WIZARD -->
+      <div class="booking-form-card" id="subPane_flights" style="display:none;">
+        <!-- Header -->
+        <div class="md-membership-header" style="background:var(--grad-navy);padding:20px 32px;">
+          <div>
+            <div class="md-membership-plan">Search & Book Flights</div>
+            <div class="md-membership-type">Submit your flight travel preference</div>
+          </div>
+        </div>
+
+        <!-- Section 1: Trip Type -->
+        <div class="booking-form-section">
+          <div class="flight-toggle-group">
+            <button class="flight-toggle-btn active" id="btnFlightOneWay" onclick="switchFlightTripType('oneway')">
+              One Way
+            </button>
+            <button class="flight-toggle-btn" id="btnFlightRoundTrip" onclick="switchFlightTripType('roundtrip')">
+              Round Trip
+            </button>
+          </div>
+
+          <div class="booking-group-title">1. Flight Details</div>
+          <div class="booking-grid">
+            <div class="md-fg">
+              <label for="selfFlightFrom">✈️ Flying From</label>
+              <input type="text" id="selfFlightFrom" placeholder="City or Airport name">
+            </div>
+            <div class="md-fg">
+              <label for="selfFlightTo">🛫 Flying To</label>
+              <input type="text" id="selfFlightTo" placeholder="City or Airport name">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Trip Schedule -->
+        <div class="booking-form-section">
+          <div class="booking-group-title">2. Trip Schedule</div>
+          <div class="booking-grid">
+            <div class="md-fg">
+              <label for="selfFlightDeparture">📅 Departure Date</label>
+              <input type="date" id="selfFlightDeparture">
+            </div>
+            <div class="md-fg" id="selfFlightReturnGroup" style="display:none;">
+              <label for="selfFlightReturn">📅 Return Date</label>
+              <input type="date" id="selfFlightReturn">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Preference & Pax -->
+        <div class="booking-form-section">
+          <div class="booking-group-title">3. Travel Preferences</div>
+          <div class="booking-grid">
+            <div class="md-fg">
+              <label for="selfFlightClass">Travel Class</label>
+              <select id="selfFlightClass" style="width:100%;">
+                <option value="economy">Economy</option>
+                <option value="premium_economy">Premium Economy</option>
+                <option value="business">Business</option>
+                <option value="first">First Class</option>
+              </select>
+            </div>
+            <div class="md-fg">
+              <label for="selfFlightPax">Pax (Number of Passengers)</label>
+              <input type="number" id="selfFlightPax" min="1" max="10" value="1">
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div style="padding: 24px 32px; background: var(--cream); border-top: 1px solid var(--border-lt); text-align: right;">
+          <button class="md-btn md-btn-primary" id="btnSelfFlightSubmit" onclick="handleSelfFlightSubmit()" style="font-size:0.85rem; padding: 14px 36px;">
+            Search & Request Flights →
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════ TRIPS TAB ════════ -->
+  <div class="md-tab-pane" id="mdPane_trips">
+    <div class="md-profile-card">
+      <div class="md-membership-header" style="background:var(--grad-navy);padding:24px 32px;display:flex;flex-direction:column;align-items:start;gap:4px;">
+        <div class="md-membership-plan">My Vacation Stays</div>
+        <div class="md-membership-type" id="tripsSummaryText">History of stays and package days deducted</div>
+      </div>
+      <div class="md-membership-body" style="padding:28px 32px;">
+        <div style="overflow-x:auto;">
+          <table class="md-table" style="width:100%;">
+            <thead>
+              <tr>
+                <th>Destination / Location</th>
+                <th>Check-in Date</th>
+                <th>Check-out Date</th>
+                <th>Stay Duration</th>
+                <th>Status</th>
+                <th style="text-align:center;">Confirmation Voucher</th>
+              </tr>
+            </thead>
+            <tbody id="mdTripsBody">
+              <tr>
+                <td colspan="6" style="text-align:center;color:var(--text-muted);padding:40px;font-size:0.9rem;">No stays booked yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ PROFILE TAB ════════ -->
+  <div class="md-tab-pane" id="mdPane_profile">
+    <div class="md-profile-card">
+      <div class="md-profile-header">
+        <div class="md-profile-avatar" id="profAvatar">M</div>
+        <div>
+          <div class="md-profile-name" id="profName">—</div>
+          <div class="md-profile-email" id="profEmail">—</div>
+        </div>
+      </div>
+      <div class="md-profile-body">
+        <div class="md-profile-row">
+          <span class="md-profile-label">Full Name</span>
+          <span class="md-profile-value" id="profFullName">—</span>
+        </div>
+        <div class="md-profile-row" id="profSpouseRow" style="display:none;">
+          <span class="md-profile-label">Spouse / Co-Applicant</span>
+          <span class="md-profile-value" id="profSpouseVal">—</span>
+        </div>
+        <div class="md-profile-row">
+          <span class="md-profile-label">Email Address</span>
+          <span class="md-profile-value" id="profEmailVal">—</span>
+        </div>
+        <div class="md-profile-row">
+          <span class="md-profile-label">Mobile Number</span>
+          <span class="md-profile-value" id="profPhone">—</span>
+        </div>
+        <div class="md-profile-row">
+          <span class="md-profile-label">Member ID</span>
+          <span class="md-profile-value" id="profMemberId">—</span>
+        </div>
+        <div class="md-profile-row">
+          <span class="md-profile-label">Registration Date</span>
+          <span class="md-profile-value" id="profRegDate">—</span>
+        </div>
+        <div class="md-profile-row">
+          <span class="md-profile-label">Membership Status</span>
+          <span class="md-profile-value" id="profStatus">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ NOTIFICATIONS TAB ════════ -->
+  <div class="md-tab-pane" id="mdPane_notifications">
+    <div class="md-section-title">Latest Notifications</div>
+    <div class="md-section-sub">Stay updated on your membership and account activity.</div>
+    <ul class="md-notif-list" id="mdNotifList">
+      <li class="md-notif-item">
+        <span class="md-notif-icon">⏳</span>
+        <div class="md-notif-content">
+          <div class="md-notif-title">Loading notifications...</div>
+          <div class="md-notif-text">Please wait while we fetch your updates.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ════════ SETTINGS TAB ════════ -->
+  <div class="md-tab-pane" id="mdPane_settings">
+    <div class="md-settings-card" style="max-width:560px">
+      <div class="md-settings-title">Change Password</div>
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:24px;line-height:1.6">
+        Update your login password. You'll need to enter your current password for verification.
+      </p>
+
+      <div class="md-msg" id="pwdMsg"></div>
+
+      <div class="md-fg">
+        <label for="pwdCurrent">Current Password</label>
+        <input type="password" id="pwdCurrent" placeholder="Enter your current password" autocomplete="current-password">
+      </div>
+      <div class="md-fg">
+        <label for="pwdNew">New Password</label>
+        <input type="password" id="pwdNew" placeholder="At least 6 characters" autocomplete="new-password">
+      </div>
+      <div class="md-fg">
+        <label for="pwdConfirm">Confirm New Password</label>
+        <input type="password" id="pwdConfirm" placeholder="Re-enter new password" autocomplete="new-password">
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:24px">
+        <button class="md-btn md-btn-primary" id="btnChangePwd" onclick="mdChangePassword()">
+          Update Password
+        </button>
+      </div>
+    </div>
+
+    <div class="md-settings-card" style="max-width:560px;margin-top:24px">
+      <div class="md-settings-title">Account Actions</div>
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:20px;line-height:1.6">
+        Manage your account and session.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="/" class="md-btn md-btn-ghost">← Back to Main Site</a>
+        <button class="md-btn md-btn-danger" onclick="mdLogout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ LEAVE REQUEST TAB ════════ -->
+  <div class="md-tab-pane" id="mdPane_leave">
+    <div style="max-width:820px;margin:0 auto;">
+      
+      <!-- Header Banner -->
+      <div style="background:linear-gradient(135deg,#0f0f0f 0%,#0F3822 100%);color:#fff;border-radius:18px;padding:clamp(20px,3.5vw,32px);margin-bottom:24px;border:1.5px solid rgba(142,121,94,0.4);box-shadow:0 10px 30px rgba(10,33,74,0.15);position:relative;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(142,121,94,0.18);border:1px solid rgba(142,121,94,0.4);border-radius:30px;padding:4px 12px;font-size:0.75rem;font-weight:700;color:#FDE68A;margin-bottom:8px;letter-spacing:0.5px;text-transform:uppercase;">
+              <span>🏖️</span> Employee Portal • HR Notification
+            </div>
+            <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3vw,1.85rem);margin:0 0 6px;color:#FFFFFF;">
+              Employee Leave Request Form
+            </h2>
+            <p style="font-size:0.86rem;color:#E2E8F0;margin:0;max-width:540px;line-height:1.5;">
+              Employee leave application. Submitting this form directly notifies the HR Department at <strong style="color:#FDE68A;">hr@fairmontclub.com</strong>.
+            </p>
+          </div>
+          <div style="background:rgba(255,255,255,0.1);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:12px 16px;text-align:right;">
+            <div style="font-size:0.72rem;color:#CBD5E1;text-transform:uppercase;font-weight:700;">HR Direct Email</div>
+            <div style="font-size:0.88rem;color:#FDE68A;font-weight:700;font-family:monospace;">hr@fairmontclub.com</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Card -->
+      <div class="financial-card" style="padding:clamp(20px,3.5vw,32px);box-sizing:border-box;">
+        <form id="memLeaveRequestForm" onsubmit="handleMemLeaveSubmit(event)">
+          
+          <div style="border-bottom:1.5px solid #F1F5F9;padding-bottom:18px;margin-bottom:20px;">
+            <div style="font-size:0.82rem;font-weight:800;color:#0F492C;text-transform:uppercase;letter-spacing:0.8px;display:flex;align-items:center;gap:6px;margin-bottom:14px;">
+              <span>👤</span> Employee Details
+            </div>
+            
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+              <div class="md-fg" style="margin-bottom:0;">
+                <label for="memLeaveName">Full Name <span style="color:#DC2626">*</span></label>
+                <input type="text" id="memLeaveName" required placeholder="Enter employee full name">
+              </div>
+
+              <div class="md-fg" style="margin-bottom:0;">
+                <label for="memLeaveEmpId">Employee ID <span style="color:#DC2626">*</span></label>
+                <input type="text" id="memLeaveEmpId" required placeholder="e.g. FCI001, FCI012" style="text-transform:uppercase;font-family:monospace;font-weight:700;">
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:14px;">
+              <div class="md-fg" style="margin-bottom:0;">
+                <label for="memLeaveDept">Department / Team</label>
+                <input type="text" id="memLeaveDept" placeholder="e.g. Sales, Reservations, Support, Management">
+              </div>
+
+              <div class="md-fg" style="margin-bottom:0;">
+                <label for="memLeavePhone">Emergency Contact Number <span style="color:#DC2626">*</span></label>
+                <input type="tel" id="memLeavePhone" required placeholder="10-digit mobile number" pattern="[0-9]{10}">
+              </div>
+            </div>
+          </div>
+
+          <div style="border-bottom:1.5px solid #F1F5F9;padding-bottom:18px;margin-bottom:20px;">
+            <div style="font-size:0.82rem;font-weight:800;color:#0F492C;text-transform:uppercase;letter-spacing:0.8px;display:flex;align-items:center;gap:6px;margin-bottom:14px;">
+              <span>📅</span> Leave Dates & Type
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;">
+              <div class="md-fg" style="margin-bottom:0;">
+                <label for="memLeaveType">Leave Type <span style="color:#DC2626">*</span></label>
+                <select id="memLeaveType" required style="width:100%;padding:11px 14px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.9rem;color:#0f0f0f;background:#FFFFFF;cursor:pointer;">
+                  <option value="Casual Leave">Casual Leave (CL)</option>
+                  <option value="Sick Leave">Sick Leave / Medical (SL)</option>
+                  <option value="Emergency Leave">Emergency Leave</option>
+                  <option value="Planned Vacation">Planned Vacation / Personal</option>
+                  <option value="Half Day Leave">Half Day / Short Leave</option>
+                  <option value="Other">Other Reason</option>
+                </select>
+              </div>
+
+              <div class="md-fg" style="margin-bottom:0;">
+                <label for="memLeaveFrom">From Date <span style="color:#DC2626">*</span></label>
+                <input type="date" id="memLeaveFrom" required onchange="calculateMemLeaveDays()">
+              </div>
+
+              <div class="md-fg" style="margin-bottom:0;">
+                <label for="memLeaveTo">To Date <span style="color:#DC2626">*</span></label>
+                <input type="date" id="memLeaveTo" required onchange="calculateMemLeaveDays()">
+              </div>
+            </div>
+
+            <!-- Total Days Badge -->
+            <div id="memLeaveDaysBadge" style="margin-top:12px;background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:10px;padding:10px 14px;font-size:0.84rem;color:#15803D;font-weight:700;display:none;align-items:center;gap:8px;">
+              <span>⏱️</span>
+              <span id="memLeaveDaysText">Total Leave Days: 1 Day</span>
+            </div>
+          </div>
+
+          <div class="md-fg" style="margin-bottom:24px;">
+            <label for="memLeaveReason">Reason for Leave <span style="color:#DC2626">*</span></label>
+            <textarea id="memLeaveReason" required rows="4" placeholder="Detail reason for taking leave (e.g. Family event, medical reason, emergency, personal travel, etc.)..." style="width:100%;padding:12px 14px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.9rem;color:#0f0f0f;background:#FFFFFF;resize:vertical;font-family:inherit;line-height:1.5;box-sizing:border-box;"></textarea>
+          </div>
+
+          <div id="memLeaveSubmitMsg" style="display:none;padding:12px 16px;border-radius:10px;margin-bottom:18px;font-size:0.88rem;font-weight:600;"></div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <button type="submit" id="btnMemSubmitLeave" class="md-btn md-btn-primary" style="padding:13px 28px;font-size:0.95rem;font-weight:700;border-radius:10px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0F492C,#15803D);border:none;cursor:pointer;">
+              <span id="btnMemLeaveText">✈️ Submit Leave Request to HR</span>
+            </button>
+            <button type="button" class="md-btn md-btn-ghost" onclick="document.getElementById('memLeaveRequestForm').reset();document.getElementById('memLeaveDaysBadge').style.display='none';">
+              Reset
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- My Submitted Leave Applications -->
+      <div style="margin-top:24px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:clamp(18px,3vw,26px);box-shadow:0 4px 16px rgba(0,0,0,0.03);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+          <div style="font-weight:800;font-size:0.95rem;color:#0f0f0f;display:flex;align-items:center;gap:6px;">
+            <span>📋</span> My Leave Applications History
+          </div>
+          <button type="button" class="md-btn md-btn-ghost md-btn-sm" onclick="loadMemberRecentLeaves()">
+            🔄 Refresh
+          </button>
+        </div>
+        <div id="memLeaveRecentList" style="min-height:60px;">
+          <div style="color:#64748B;font-size:0.82rem;text-align:center;padding:18px 0;">Loading your leave applications...</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ MEMBER CONFIRMATION VOUCHER MODAL ═══ -->
+<div class="md-modal-bg" id="mdVoucherModal" style="display:none;position:fixed;inset:0;background:rgba(10,33,74,0.6);backdrop-filter:blur(4px);z-index:99999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;border-radius:12px;max-width:850px;width:100%;max-height:92vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #E2E8F0;padding-bottom:10px;">
+      <h3 style="font-family:'Cormorant Garamond',serif;color:#0f0f0f;font-size:1.2rem;margin:0;">📜 Official Booking Confirmation Voucher</h3>
+      <div style="display:flex;gap:10px;">
+        <button class="md-btn md-btn-sm" onclick="printMemberVoucherPdf()" style="background:#0f0f0f;color:#8e795e;font-weight:700;">🖨️ Print / Download PDF</button>
+        <button class="md-btn md-btn-sm" onclick="closeMemberVoucherModal()" style="background:#E2E8F0;color:#475569;">✕ Close</button>
+      </div>
+    </div>
+    <div id="mdVoucherPrintContainer"></div>
+  </div>
+
+
+
+<!-- ═══ TOAST ═══ -->
+<div class="md-toast" id="mdToast"></div>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+  // Immediate Activation Defense Guard (Runs before external scripts to prevent cache bypass)
+  (function() {
+    if (typeof firebase !== 'undefined') {
+      window.initFairmontFirebase && window.initFairmontFirebase();
+      if (firebase.apps.length) {
+        firebase.auth().onAuthStateChanged(async function(user) {
+        if (!user) return;
+        try {
+          const db = firebase.apps.length ? firebase.firestore() : null;
+          const emailLower = (user.email || '').trim().toLowerCase();
+          let uData = null;
+          if (emailLower) {
+            const s1 = await db.collection('users').doc(emailLower).get();
+            if (s1.exists) uData = s1.data();
+          }
+          if (!uData && user.email) {
+            const s2 = await db.collection('users').doc(user.email).get();
+            if (s2.exists) uData = s2.data();
+          }
+          if (!uData && user.uid) {
+            const s3 = await db.collection('users').doc(user.uid).get();
+            if (s3.exists) uData = s3.data();
+          }
+          if (uData && (uData.account_status === 'pending_approval' || uData.is_activated === false)) {
+            console.warn('Blocking unverified user access via inline defense guard.');
+            await firebase.auth().signOut();
+            window.location.replace('/member/login?status=pending_verification');
+            return;
+          }
+          if (uData && (uData.account_status === 'suspended' || uData.account_status === 'inactive')) {
+            await firebase.auth().signOut();
+            window.location.replace('/member/login?status=deactivated');
+            return;
+          }
+        } catch(e) {
+          console.warn('Inline guard error:', e);
+        }
+      });
+      }
+    }
+  })();
+</script>
+<script src="/crm/js/brand-logo.js?v=20261012_0820"></script>
+<script src="/crm/js/member-dashboard.js?v=20261012_0820"></script>
+</body>
+</html>

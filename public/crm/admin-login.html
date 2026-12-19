@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/crm/favicon.png">
+  <script src="/api/crm/config"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Login — Fairmont Club International</title>
+<meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://fairmontclub.com/admin-login">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+  <script src="/crm/js/mock-firebase.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F172A;overflow-x:hidden;}
+
+.auth-bg{position:fixed;inset:0;z-index:0;background:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1800&q=80') center/cover no-repeat;}
+.auth-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,23,42,0.97) 0%,rgba(30,41,59,0.90) 50%,rgba(15,23,42,0.98) 100%);}
+
+.auth-wrap{position:relative;z-index:10;width:100%;max-width:460px;padding:24px 20px;margin:0 auto;}
+
+/* Logo */
+.auth-logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:28px;text-decoration:none;}
+.auth-logo img{width:52px;height:52px;border-radius:50%;object-fit:contain;background:#fff;padding:4px;box-shadow:0 4px 20px rgba(0,0,0,0.35);}
+.auth-logo-text{display:flex;flex-direction:column;line-height:1.15;}
+.auth-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;color:#fff;}
+.auth-logo-tag{font-size:0.56rem;color:#D4A843;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;}
+
+/* Card */
+.auth-card{background:#fff;border-radius:20px;box-shadow:0 28px 72px rgba(0,0,0,0.45);overflow:hidden;}
+.auth-header{background:#F8FAFC;padding:20px 36px;border-bottom:1px solid #E2E8F0;text-align:center;}
+.auth-header-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(212,168,67,0.08);border:1px solid rgba(212,168,67,0.2);
+  color:#B8922E;font-size:0.65rem;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;padding:6px 16px;border-radius:40px;
+}
+
+.auth-body{padding:32px 36px 28px;}
+.auth-title{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;color:#1E293B;margin-bottom:5px;}
+.auth-sub{font-size:0.84rem;color:#94A3B8;margin-bottom:24px;line-height:1.65;}
+
+/* Form */
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:0.7rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#475569;margin-bottom:6px;}
+.fg input,.fg select{width:100%;padding:12px 16px;border:1.5px solid #E2E8F0;border-radius:10px;font-size:0.92rem;color:#1E293B;outline:none;transition:all 0.22s;font-family:'Inter',sans-serif;background:#F8FAFC;}
+.fg input:focus,.fg select:focus{border-color:#D4A843;background:#fff;box-shadow:0 0 0 3px rgba(212,168,67,0.1);}
+
+/* Button */
+.auth-btn{width:100%;padding:14px;background:linear-gradient(135deg,#D4A843 0%,#F0D78C 100%);color:#0F172A;border:none;border-radius:10px;font-size:0.82rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.28s;box-shadow:0 4px 18px rgba(212,168,67,0.3);display:flex;align-items:center;justify-content:center;gap:10px;}
+.auth-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,168,67,0.4);filter:brightness(1.04);}
+.auth-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+
+.auth-btn-secondary{background:#F1F5F9;color:#475569;box-shadow:none;border:1.5px solid #E2E8F0;margin-top:10px;}
+.auth-btn-secondary:hover:not(:disabled){background:#E2E8F0;box-shadow:none;filter:none;}
+
+/* Messages */
+.auth-msg{padding:11px 14px;border-radius:9px;font-size:0.82rem;font-weight:600;margin-bottom:16px;display:none;line-height:1.5;}
+.auth-msg.show{display:block;}
+.auth-msg.error{background:#FEF2F2;color:#DC2626;border:1px solid #FECACA;}
+.auth-msg.success{background:#F0FDF4;color:#16A34A;border:1px solid #BBF7D0;}
+
+/* Spinner */
+.spinner{width:17px;height:17px;border:2px solid rgba(15,23,42,0.25);border-top-color:#0F172A;border-radius:50%;animation:spin 0.7s linear infinite;display:none;flex-shrink:0;}
+.spinner.show{display:block;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Note */
+.auth-note{text-align:center;margin-top:20px;font-size:0.76rem;color:rgba(255,255,255,0.5);line-height:1.9;}
+.auth-note a{color:#D4A843;font-weight:700;cursor:pointer;transition:color 0.2s;text-decoration:none;}
+.auth-note a:hover{color:#F0D78C;}
+
+/* Security note */
+.security-note{
+  display:flex;align-items:flex-start;gap:10px;
+  background:rgba(212,168,67,0.04);border:1px solid rgba(212,168,67,0.1);
+  border-radius:10px;padding:14px 16px;margin-top:20px;
+}
+.security-note-icon{font-size:1rem;flex-shrink:0;margin-top:1px;}
+.security-note-text{font-size:0.75rem;color:#94A3B8;line-height:1.65;}
+
+/* Tabs */
+.login-tabs{display:flex;border-bottom:2px solid #E2E8F0;margin-bottom:24px;}
+.login-tab{flex:1;padding:12px;text-align:center;font-size:0.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#94A3B8;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.25s;}
+.login-tab.active{color:#D4A843;border-bottom-color:#D4A843;}
+.login-pane{display:none;}
+.login-pane.active{display:block;}
+
+@media(max-width:520px){
+  .auth-body{padding:24px 20px 22px;}
+  .auth-logo-name{font-size:1.15rem;}
+}
+
+</style>
+  <link rel="icon" type="image/png" sizes="32x32" href="/crm/favicon.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/crm/favicon.png">
+  <link rel="shortcut icon" href="/crm/favicon.png">
+  <!-- PWA Capabilities -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/crm/favicon.png">
+  
+  </head>
+<body>
+
+<div class="auth-bg"></div>
+
+<div class="auth-wrap">
+  <!-- Logo -->
+  <a class="auth-logo" href="/">
+    <img src="/crm/favicon.png" alt="Fairmont Club" width="1024" height="1024">
+    <div class="auth-logo-text">
+      <span class="auth-logo-name">Fairmont Club International</span>
+      <span class="auth-logo-tag">Member Services & Private Concierge</span>
+    </div>
+  </a>
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-header-badge">🔒 Employee Portal</div>
+    </div>
+
+    <div class="auth-body">
+      <!-- Tabs -->
+      <div class="login-tabs">
+        <div class="login-tab active" onclick="switchLoginTab('login')">Employee Login</div>
+        <div class="login-tab" onclick="switchLoginTab('setup')">First-Time Setup</div>
+      </div>
+
+      <!-- ═══ LOGIN PANE ═══ -->
+      <div class="login-pane active" id="paneLogin">
+        <div class="auth-title">Employee Login</div>
+        <p class="auth-sub">Sign in with your employee credentials to access the admin dashboard.</p>
+
+        <div class="auth-msg" id="adminMsg"></div>
+
+        <div class="fg">
+          <label>Employee ID</label>
+          <input type="text" id="empId" placeholder="e.g. EMP001" autocomplete="username">
+        </div>
+        <div class="fg">
+          <label>Password</label>
+          <input type="password" id="empPass" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <div class="fg">
+          <label>Team</label>
+          <select id="empTeam">
+            <option value="">Select your team</option>
+            <option value="management">Management</option>
+            <option value="sales">Sales</option>
+            <option value="tme">TME</option>
+            <option value="reservations">Reservations</option>
+            <option value="support">Customer Support</option>
+            <option value="operations">Operations</option>
+            <option value="marketing">Marketing</option>
+          </select>
+        </div>
+
+        <button class="auth-btn" id="adminLoginBtn" onclick="handleAdminLogin()">
+          <span id="adminBtnTxt">Sign In →</span>
+          <div class="spinner" id="adminSpin"></div>
+        </button>
+
+        <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;">
+          <span style="flex:1;height:1px;background:var(--border);"></span>
+          <span>or</span>
+          <span style="flex:1;height:1px;background:var(--border);"></span>
+        </div>
+
+        <button type="button" onclick="handleAdminGoogleLogin()" style="width:100%;padding:11px 16px;border-radius:10px;border:1px solid var(--border);background:#fff;color:#0f0f0f;font-weight:600;font-size:0.86rem;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:all 0.2s;">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Continue with Google (Office Staff / Admin)</span>
+        </button>
+
+        <div class="security-note">
+          <span class="security-note-icon">🔐</span>
+          <span class="security-note-text">This portal is for authorized Fairmont Club office staff &amp; admins only. Looking for Holiday Member Portal? <a href="/member/login" style="color:var(--gold);font-weight:600;">Go to Member Login →</a></span>
+        </div>
+      </div>
+
+      <!-- ═══ SETUP PANE (First-Time Admin Creation) ═══ -->
+      <div class="login-pane" id="paneSetup">
+        <div class="auth-title">Create Admin Account</div>
+        <p class="auth-sub">Set up your first admin account. This is for initial system setup only.</p>
+
+        <div class="auth-msg" id="setupMsg"></div>
+
+        <div class="fg">
+          <label>Employee ID</label>
+          <input type="text" id="setupEmpId" placeholder="e.g. FCI001" value="FCI001">
+        </div>
+        <div class="fg">
+          <label>Full Name</label>
+          <input type="text" id="setupName" placeholder="Your full name">
+        </div>
+        <div class="fg">
+          <label>Email</label>
+          <input type="email" id="setupEmail" placeholder="admin@fairmontclub.com">
+        </div>
+        <div class="fg">
+          <label>Password</label>
+          <input type="password" id="setupPass" placeholder="Min 6 characters">
+        </div>
+        <div class="fg">
+          <label>Team</label>
+          <select id="setupTeam">
+            <option value="management">Management</option>
+            <option value="sales">Sales</option>
+            <option value="tme">TME</option>
+            <option value="reservations">Reservations</option>
+            <option value="support">Customer Support</option>
+            <option value="operations">Operations</option>
+            <option value="marketing">Marketing</option>
+          </select>
+        </div>
+
+        <button class="auth-btn" id="setupBtn" onclick="handleSetupAdmin()">
+          <span id="setupBtnTxt">Create Admin Account →</span>
+          <div class="spinner" id="setupSpin"></div>
+        </button>
+
+        <div class="security-note">
+          <span class="security-note-icon">⚠️</span>
+          <span class="security-note-text">After creating the admin, switch to the "Employee Login" tab and sign in with your new credentials.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-note">
+    <a href="/">← Back to Main Website</a>
+  </div>
+</div>
+
+<script src="/crm/js/admin-auth.js?v=1791191958"></script>
+<script>
+/* ══════════════════════════════════════
+   FIREBASE INIT
+══════════════════════════════════════ */
+window.initFairmontFirebase && window.initFairmontFirebase();
+
+/* If already logged in as admin → go to dashboard */
+if (AdminAuth.isLoggedIn()) {
+  window.location.href = '/admin-dashboard';
+}
+
+// Toggle First-Time Super Admin Setup tab visibility via secure server check
+(async function initLoginCheck() {
+  try {
+    const isDemo = Boolean(window.FAIRMONT_CRM_CONFIG && window.FAIRMONT_CRM_CONFIG.isDemoMode);
+    if (isDemo) {
+      const db = firebase.apps.length ? firebase.firestore() : null;
+      if (!db) return;
+      const superSnap = await db.collection('admins').where('role', '==', 'superadmin').get();
+      if (!superSnap.empty) hideSetupTab();
+      else switchLoginTab('setup');
+      return;
+    }
+
+    const res = await fetch('/api/crm/admin-login', { cache: 'no-store' });
+    const data = await res.json();
+    if (data && data.ok) {
+      if (data.hasSuperAdmin) {
+        hideSetupTab();
+      } else {
+        switchLoginTab('setup');
+        showMsg('setupMsg', '👋 Welcome! Create your first Office Super Admin account below (include your Gmail if you also want Google login for CRM).', 'success');
+      }
+    }
+  } catch (e) {
+    console.warn("SuperAdmin status check skipped:", e);
+  }
+})();
+
+function hideSetupTab() {
+  const tabs = document.querySelectorAll('.login-tab');
+  tabs.forEach(tab => {
+    if (tab.textContent.includes('Setup') || (tab.getAttribute('onclick') && tab.getAttribute('onclick').includes('setup'))) {
+      tab.style.display = 'none';
+    }
+  });
+  switchLoginTab('login');
+}
+
+/* ── Tab Switching ── */
+function switchLoginTab(tab) {
+  document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.login-pane').forEach(p => p.classList.remove('active'));
+  if (tab === 'login') {
+    document.querySelectorAll('.login-tab')[0].classList.add('active');
+    document.getElementById('paneLogin').classList.add('active');
+  } else {
+    document.querySelectorAll('.login-tab')[1].classList.add('active');
+    document.getElementById('paneSetup').classList.add('active');
+  }
+}
+
+/* ── Helpers ── */
+function showMsg(id, text, type) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = 'auth-msg show ' + type;
+}
+function clearMsg(id) {
+  const el = document.getElementById(id);
+  el.className = 'auth-msg'; el.textContent = '';
+}
+function setBusy(btnId, txtId, spinId, busy) {
+  document.getElementById(btnId).disabled = busy;
+  document.getElementById(txtId).style.opacity = busy ? '0.5' : '1';
+  document.getElementById(spinId).classList.toggle('show', busy);
+}
+
+let tempAdminSession = null;
+
+/* ── Login handler ── */
+async function handleAdminLogin() {
+  clearMsg('adminMsg');
+  const empId = document.getElementById('empId').value.trim();
+  const pass  = document.getElementById('empPass').value;
+  const team  = document.getElementById('empTeam').value;
+
+  if (!empId || !pass || !team) {
+    showMsg('adminMsg', '⚠️ Please fill in all fields.', 'error');
+    return;
+  }
+
+  setBusy('adminLoginBtn', 'adminBtnTxt', 'adminSpin', true);
+  try {
+    const session = await AdminAuth.login(empId, pass, team);
+    showMsg('adminMsg', `✅ Welcome, ${session.name}! Redirecting...`, 'success');
+    AdminAuth.saveSession(session);
+    setTimeout(() => window.location.href = '/admin-dashboard', 800);
+  } catch (err) {
+    showMsg('adminMsg', '❌ ' + err.message, 'error');
+    setBusy('adminLoginBtn', 'adminBtnTxt', 'adminSpin', false);
+  }
+}
+
+async function handleAdminGoogleLogin() {
+  clearMsg('adminMsg');
+  setBusy('adminLoginBtn', 'adminBtnTxt', 'adminSpin', true);
+  try {
+    const session = await AdminAuth.loginWithGoogle();
+    showMsg('adminMsg', `✅ Welcome, ${session.name} (${session.role.toUpperCase()})! Opening Office CRM...`, 'success');
+    AdminAuth.saveSession(session);
+    setTimeout(() => window.location.href = '/admin-dashboard', 700);
+  } catch (err) {
+    showMsg('adminMsg', '❌ ' + err.message, 'error');
+    setBusy('adminLoginBtn', 'adminBtnTxt', 'adminSpin', false);
+  }
+}
+
+/* ── Setup (Create Admin) handler ── */
+async function handleSetupAdmin() {
+  clearMsg('setupMsg');
+  const empId = document.getElementById('setupEmpId').value.trim();
+  const name  = document.getElementById('setupName').value.trim();
+  const email = document.getElementById('setupEmail').value.trim();
+  const pass  = document.getElementById('setupPass').value;
+  const team  = document.getElementById('setupTeam').value;
+
+  if (!empId || !name || !pass || !team) {
+    showMsg('setupMsg', '⚠️ Please fill in Employee ID, Name, Password and Team.', 'error');
+    return;
+  }
+  if (pass.length < 6) {
+    showMsg('setupMsg', '⚠️ Password must be at least 6 characters.', 'error');
+    return;
+  }
+
+  setBusy('setupBtn', 'setupBtnTxt', 'setupSpin', true);
+  try {
+    const session = await AdminAuth.seedAdmin(empId, name, email, pass, team, 'superadmin');
+    if (session && session.employeeId) {
+      AdminAuth.saveSession(session);
+      showMsg('setupMsg', `✅ Super Admin "${name}" (${empId.toUpperCase()}) created! Opening Office CRM...`, 'success');
+      setTimeout(() => window.location.href = '/admin-dashboard', 800);
+    } else {
+      showMsg('setupMsg', `✅ Admin "${name}" (${empId.toUpperCase()}) created successfully! Switch to "Employee Login" tab to sign in.`, 'success');
+    }
+  } catch (err) {
+    showMsg('setupMsg', '❌ ' + err.message, 'error');
+  }
+  setBusy('setupBtn', 'setupBtnTxt', 'setupSpin', false);
+}
+
+/* Enter key shortcut */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    if (document.getElementById('paneLogin').classList.contains('active')) handleAdminLogin();
+    else handleSetupAdmin();
+  }
+});
+</script>
+</body>
+</html>

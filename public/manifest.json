@@ -1,0 +1,15 @@
+{
+  "name": "Fairmont Club International",
+  "short_name": "Fairmont Club",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#8e795e",
+  "icons": [
+    {
+      "src": "/crm/favicon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}

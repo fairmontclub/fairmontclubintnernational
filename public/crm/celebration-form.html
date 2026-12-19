@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/crm/favicon.png">
+  <script src="/api/crm/config"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Relationship & Celebration Form — Fairmont Club International</title>
+  <meta name="description" content="Celebrate life's milestones with Fairmont Club International. Share your birthdays, anniversaries, dream destinations, and loved ones to receive bespoke holiday privileges.">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  
+  <!-- Google Fonts: Luxury Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="/crm/js/mock-firebase.js"></script>
+  
+  <!-- Employee Auth Protection -->
+  <script>
+    (function() {
+      // Local development exemption
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
+      
+      const rawSession = sessionStorage.getItem('fci_admin_session') || localStorage.getItem('fci_admin_session');
+      let session = null;
+      if (rawSession) {
+        try {
+          session = JSON.parse(rawSession);
+          if (session && session.expiresAt && Date.now() > session.expiresAt) {
+            session = null;
+          }
+        } catch(e) { session = null; }
+      }
+      
+      if (!session || !session.employeeId) {
+        alert("🔒 Restricted Access: Celebration Form is an internal tool only accessible to authorized employees. Please log in to your employee portal.");
+        window.location.replace('/admin-login');
+      }
+    })();
+  </script>
+  
+  <!-- Canvas Confetti for Celebration Feedback -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #0f0f0f;
+      --primary-dark: #000000;
+      --primary-light: #1c1c1c;
+      --gold: #8e795e;
+      --gold-light: #d4bc9c;
+      --gold-dark: #6e5c44;
+      --gold-gradient: linear-gradient(135deg, #F6E27A 0%, #8e795e 50%, #9B7816 100%);
+      --surface: #FFFFFF;
+      --surface-subtle: #FBFBF9;
+      --border-color: #E6E8E3;
+      --text-main: #14221A;
+      --text-muted: #666666;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 4px 14px rgba(15,15,15,0.06);
+      --shadow-lg: 0 16px 40px rgba(15,15,15,0.12);
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #0F492C 0%, #062817 45%, #03140B 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: clamp(14px, 4vw, 40px) clamp(10px, 3vw, 24px) clamp(50px, 8vw, 90px);
+      position: relative;
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Ambient Gold Shimmer Ornaments */
+    body::before {
+      content: "";
+      position: absolute;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(600px, 100vw);
+      max-width: 100vw;
+      height: min(600px, 100vw);
+      background: radial-gradient(circle, rgba(142, 121, 94, 0.15) 0%, rgba(142, 121, 94, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* ─── Embedded Mode (Inside Admin Dashboard iframe) ─── */
+    html.is-embedded,
+    body.is-embedded {
+      background: transparent !important;
+      min-height: auto !important;
+      padding: 6px 4px 20px !important;
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    body.is-embedded::before {
+      display: none !important;
+    }
+
+    body.is-embedded .form-wrapper {
+      max-width: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body.is-embedded .form-header {
+      display: none !important;
+    }
+
+    body.is-embedded .form-card {
+      box-shadow: none !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: 14px !important;
+      padding: clamp(14px, 2.8vw, 28px) clamp(10px, 2.2vw, 20px) !important;
+      background: #FFFFFF !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .form-wrapper {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      box-sizing: border-box;
+    }
+
+    /* ─── Hero Header (Standalone Mode) ─── */
+    .form-header {
+      text-align: center;
+      margin-bottom: clamp(18px, 4vw, 34px);
+      color: #FFFFFF;
+      padding: 0 4px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      background: rgba(142, 121, 94, 0.14);
+      border: 1px solid rgba(142, 121, 94, 0.4);
+      padding: 6px clamp(10px, 2.5vw, 18px);
+      border-radius: 9999px;
+      color: var(--gold-light);
+      font-size: clamp(0.68rem, 2vw, 0.76rem);
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      backdrop-filter: blur(8px);
+      max-width: 100%;
+      word-break: break-word;
+      box-sizing: border-box;
+    }
+
+    .brand-logo-img {
+      height: clamp(38px, 6vw, 54px);
+      object-fit: contain;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+      max-width: 100%;
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 4.5vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+      background: linear-gradient(135deg, #FFFFFF 30%, #F5E6B3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .form-subtitle {
+      font-size: clamp(0.82rem, 2.5vw, 0.94rem);
+      color: #D1E5DA;
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    /* ─── Card Container ─── */
+    .form-card {
+      background: var(--surface);
+      border-radius: clamp(14px, 3vw, 22px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      border: 1px solid rgba(142, 121, 94, 0.35);
+      padding: clamp(16px, 4vw, 38px) clamp(12px, 3.5vw, 32px);
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* ─── Section Divider ─── */
+    .section-block {
+      margin-bottom: clamp(18px, 3.5vw, 30px);
+      padding-bottom: clamp(16px, 3.5vw, 26px);
+      border-bottom: 1px solid var(--border-color);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .section-icon-badge {
+      width: clamp(32px, 4.5vw, 40px);
+      height: clamp(32px, 4.5vw, 40px);
+      border-radius: 10px;
+      background: #F3F8F5;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1rem, 2.8vw, 1.25rem);
+      border: 1px solid #D5E5DC;
+      flex-shrink: 0;
+    }
+
+    .section-heading-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .section-heading-text h2 {
+      font-size: clamp(0.96rem, 2.6vw, 1.18rem);
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: -0.2px;
+      word-break: break-word;
+    }
+
+    .section-heading-text p {
+      font-size: clamp(0.72rem, 2vw, 0.82rem);
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+
+    /* ─── Grid Form Layouts (Fully Adaptive with minmax(0, 1fr)) ─── */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(10px, 2.2vw, 16px);
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(10px, 1.8vw, 14px);
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid-3 {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #273E31;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      word-break: break-word;
+    }
+
+    .form-group label .req {
+      color: #C2410C;
+    }
+
+    .form-group label .hint {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--surface-subtle);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      transition: var(--transition);
+      outline: none;
+    }
+
+    input[type="date"].form-control {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .form-control:focus {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 15, 15, 0.1);
+    }
+
+    .form-control::placeholder {
+      color: #9AA7A0;
+    }
+
+    /* Quick Checkbox Row */
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      cursor: pointer;
+      user-select: none;
+      flex-wrap: wrap;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .checkbox-row input {
+      accent-color: var(--primary);
+      cursor: pointer;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ─── Travel Budget Options ─── */
+    .budget-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .budget-pill {
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      background: #FDFEFC;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .budget-pill:hover {
+      border-color: var(--primary);
+      background: #F5FAF7;
+      transform: translateY(-2px);
+    }
+
+    .budget-pill.selected {
+      border-color: var(--primary);
+      background: #E8F4EE;
+      box-shadow: 0 4px 12px rgba(15,15,15,0.12);
+    }
+
+    .budget-pill-tier {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .budget-pill-val {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ─── Dynamic Add-on Repeaters ─── */
+    .repeater-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .repeater-card {
+      background: #F7FAF8;
+      border: 1.5px solid #D8E7DE;
+      border-radius: var(--radius-md);
+      padding: clamp(12px, 3vw, 18px);
+      position: relative;
+      animation: fadeIn 0.3s ease-out;
+      transition: var(--transition);
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .repeater-card:hover {
+      border-color: #B4D3C0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .repeater-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .repeater-card-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-remove-row {
+      background: transparent;
+      border: none;
+      color: #DC2626;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: var(--transition);
+    }
+
+    .btn-remove-row:hover {
+      background: #FEE2E2;
+    }
+
+    .btn-add-repeater {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 12px 18px;
+      background: #FFFFFF;
+      border: 1.5px dashed var(--gold-dark);
+      border-radius: var(--radius-md);
+      color: #785A00;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 6px;
+    }
+
+    .btn-add-repeater:hover {
+      background: #FCF9EE;
+      border-color: var(--gold);
+      color: #553E00;
+      transform: translateY(-1px);
+    }
+
+    /* ─── Vibe Chips ─── */
+    .vibe-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .vibe-chip {
+      padding: 7px 14px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--border-color);
+      background: #FDFDFB;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+
+    .vibe-chip:hover {
+      border-color: var(--primary);
+    }
+
+    .vibe-chip.selected {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(15,15,15,0.2);
+    }
+
+    /* ─── Action Button ─── */
+    .submit-btn-wrap {
+      margin-top: 32px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .btn-luxury-submit {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: clamp(14px, 3.5vw, 18px) clamp(16px, 4vw, 28px);
+      background: var(--gold-gradient);
+      color: #0E291B;
+      font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(142, 121, 94, 0.35);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .btn-luxury-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(142, 121, 94, 0.45);
+      filter: brightness(1.05);
+    }
+
+    .btn-luxury-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Shimmer effect */
+    .btn-luxury-submit::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(60deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: rotate(30deg);
+      animation: shimmer 4s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) rotate(30deg); }
+      100% { transform: translateX(100%) rotate(30deg); }
+    }
+
+    /* ─── Success Modal Screen ─── */
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 20, 11, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.3s ease-out;
+      box-sizing: border-box;
+    }
+
+    .success-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--gold);
+      max-width: 520px;
+      width: 100%;
+      padding: clamp(24px, 5vw, 40px) clamp(16px, 4vw, 32px);
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
+      max-height: 94vh;
+      overflow-y: auto;
+    }
+
+    .success-icon-wrap {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px;
+      background: #EAF7EE;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      border: 2px solid #84D69B;
+    }
+
+    .success-ref-pill {
+      display: inline-block;
+      background: #FCF8E8;
+      border: 1px dashed var(--gold);
+      padding: 6px 18px;
+      border-radius: 9999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #785A00;
+      margin: 12px 0 20px;
+      letter-spacing: 0.8px;
+      max-width: 100%;
+      word-break: break-all;
+    }
+
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .btn-wa-chat {
+      background: #25D366;
+      color: #FFFFFF;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-sizing: border-box;
+      width: 100%;
+      text-align: center;
+    }
+
+    .btn-wa-chat:hover {
+      background: #1EBE5D;
+      transform: translateY(-2px);
+    }
+
+    .btn-reset-form {
+      background: transparent;
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .btn-reset-form:hover {
+      background: #F3F4F6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ─── All-Screen Mobile & Tablet Responsiveness ─── */
+    @media (max-width: 768px) {
+      .form-control, select.form-control, textarea.form-control {
+        font-size: 16px !important;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .budget-options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      .budget-pill {
+        padding: 9px 4px !important;
+      }
+      .budget-pill-tier {
+        font-size: 0.68rem !important;
+      }
+      .budget-pill-val {
+        font-size: 0.78rem !important;
+      }
+      .vibe-chip {
+        flex: 1 1 calc(50% - 8px);
+        text-align: center;
+        font-size: 0.78rem;
+        padding: 7px 8px;
+      }
+      .repeater-card {
+        padding: 12px 10px;
+      }
+      .btn-luxury-submit {
+        padding: 14px 12px;
+        font-size: 0.92rem;
+      }
+      .success-card {
+        padding: 24px 14px;
+        width: 95%;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+    }
+
+    @media (max-width: 340px) {
+      .budget-options-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .vibe-chip {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-wrapper">
+    <!-- Luxury Header -->
+    <header class="form-header">
+      <div class="brand-pill">✨ Fairmont Club International • Exclusive Guest Privileges</div>
+      <h1 class="form-title">Guest Relationship & Celebration Form</h1>
+      <p class="form-subtitle">
+        Celebrate life's timeless milestones with us. Tell us about your special dates, loved ones, and dream destinations so our holiday specialists can craft unforgettable surprises and bespoke vacation privileges.
+      </p>
+    </header>
+
+    <!-- Main Card -->
+    <div class="form-card">
+      <form id="celebrationForm" onsubmit="handleCelebrationSubmit(event)">
+
+        <!-- ════════ SECTION 1: PRIMARY GUEST & SPOUSE ════════ -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-icon-badge">👤</div>
+            <div class="section-heading-text">
+              <h2>Primary Guest & Spouse Details</h2>
+              <p>Essential personal milestones for surprise anniversary and birthday gifts</p>
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-bottom:16px;">
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="req">*</span></label>
+              <input type="text" id="fullName" class="form-control" placeholder="e.g. Rajesh Kumar" required>
+            </div>
+            <div class="form-group">
+              <label for="dob">Date of Birth <span class="hint">(Your Birthday)</span></label>
+              <input type="date" id="dob" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-bottom:16px;">
+            <div class="form-group">
+              <label for="spouseName">Spouse's Name <span class="hint">(If applicable)</span></label>
+              <input type="text" id="spouseName" class="form-control" placeholder="e.g. Priya Sharma">
+            </div>
+            <div class="form-group">
+              <label for="spouseDob">Spouse's Date of Birth <span class="hint">(Spouse's Birthday)</span></label>
+              <input type="date" id="spouseDob" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-group" style="max-width:375px;width:100%;">
+            <label for="anniversaryDate">Wedding Anniversary Date <span class="hint">💍 Milestone celebration</span></label>
+            <input type="date" id="anniversaryDate" class="form-control">
+          </div>
+        </div>
+
+        <!-- ════════ SECTION 2: CONTACT & CITY ════════ -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-icon-badge">📱</div>
+            <div class="section-heading-text">
+              <h2>Contact Information & Location</h2>
+              <p>Where can we share your custom itineraries and festive greetings?</p>
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-bottom:16px;">
+            <div class="form-group">
+              <label for="mobile">Mobile Number <span class="req">*</span></label>
+              <input type="tel" id="mobile" class="form-control" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required oninput="handleMobileInput(this)">
+            </div>
+            <div class="form-group">
+              <label for="whatsapp">WhatsApp Number</label>
+              <input type="tel" id="whatsapp" class="form-control" placeholder="WhatsApp contact number" pattern="[0-9]{10}" maxlength="10">
+              <label class="checkbox-row">
+                <input type="checkbox" id="sameAsMobile" onchange="toggleSameWhatsApp(this)">
+                Same as Mobile Number
+              </label>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="email">Email Address <span class="hint">(For itinerary confirmations)</span></label>
+              <input type="email" id="email" class="form-control" placeholder="e.g. member@example.com">
+            </div>
+            <div class="form-group">
+              <label for="city">City of Residence <span class="req">*</span></label>
+              <input type="text" id="city" class="form-control" placeholder="e.g. New Delhi, Mumbai, Lucknow" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════════ SECTION 3: TRAVEL PREFERENCES ════════ -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-icon-badge">✈️</div>
+            <div class="section-heading-text">
+              <h2>Preferred Travel Destinations & Budget</h2>
+              <p>Top 3 dream destinations on your bucket list</p>
+            </div>
+          </div>
+
+          <div class="form-grid-3" style="margin-bottom:20px;">
+            <div class="form-group">
+              <label for="dest1">Destination 1 <span class="req">*</span></label>
+              <input type="text" id="dest1" class="form-control" placeholder="e.g. Kashmir / Switzerland" required>
+            </div>
+            <div class="form-group">
+              <label for="dest2">Destination 2</label>
+              <input type="text" id="dest2" class="form-control" placeholder="e.g. Maldives / Bali">
+            </div>
+            <div class="form-group">
+              <label for="dest3">Destination 3</label>
+              <input type="text" id="dest3" class="form-control" placeholder="e.g. Dubai / Goa">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Preferred Travel Budget per Holiday</label>
+            <div class="budget-options-grid" id="budgetOptionsGrid">
+              <div class="budget-pill" onclick="selectBudget('Under ₹50,000', this)">
+                <span class="budget-pill-tier">Economy</span>
+                <span class="budget-pill-val">&lt; ₹50,000</span>
+              </div>
+              <div class="budget-pill selected" onclick="selectBudget('₹50,000 - ₹1,00,000', this)">
+                <span class="budget-pill-tier">Comfort</span>
+                <span class="budget-pill-val">₹50K - ₹1 Lakh</span>
+              </div>
+              <div class="budget-pill" onclick="selectBudget('₹1,00,000 - ₹2,50,000', this)">
+                <span class="budget-pill-tier">Premium</span>
+                <span class="budget-pill-val">₹1L - ₹2.5 Lakh</span>
+              </div>
+              <div class="budget-pill" onclick="selectBudget('₹2,50,000 - ₹5,00,000', this)">
+                <span class="budget-pill-tier">Luxury</span>
+                <span class="budget-pill-val">₹2.5L - ₹5 Lakh</span>
+              </div>
+              <div class="budget-pill" onclick="selectBudget('₹5,00,000+', this)">
+                <span class="budget-pill-tier">Elite Royal</span>
+                <span class="budget-pill-val">₹5,00,000+</span>
+              </div>
+            </div>
+            <input type="hidden" id="selectedBudget" value="₹50,000 - ₹1,00,000">
+          </div>
+        </div>
+
+        <!-- ════════ SECTION 4: ADD-ON — FAMILY & GROUP REFERENCES ════════ -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-icon-badge">👨‍👩‍👧‍👦</div>
+            <div class="section-heading-text">
+              <h2>Family, Friends & Group Travel References</h2>
+              <p>Add loved ones or friends who love to travel with you for group privileges</p>
+            </div>
+          </div>
+
+          <div class="repeater-container" id="referencesContainer">
+            <!-- Dynamic rows will be rendered here -->
+          </div>
+
+          <button type="button" class="btn-add-repeater" onclick="addReferenceRow()">
+            <span>➕ Add Another Reference</span>
+          </button>
+        </div>
+
+        <!-- ════════ SECTION 5: ADD-ON — OTHER SPECIAL OCCASIONS ════════ -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-icon-badge">🎂</div>
+            <div class="section-heading-text">
+              <h2>Other Special Occasions & Family Milestones</h2>
+              <p>Kid's birthdays, parents' jubilees, retirements, or milestone dates</p>
+            </div>
+          </div>
+
+          <div class="repeater-container" id="occasionsContainer">
+            <!-- Dynamic rows will be rendered here -->
+          </div>
+
+          <button type="button" class="btn-add-repeater" onclick="addOccasionRow()">
+            <span>➕ Add Another Special Occasion</span>
+          </button>
+        </div>
+
+        <!-- ════════ SECTION 6: VACATION VIBE & NOTES ════════ -->
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-icon-badge">🏖️</div>
+            <div class="section-heading-text">
+              <h2>Preferred Vacation Styles & Special Notes</h2>
+              <p>Select the holiday experiences you enjoy the most</p>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:18px;">
+            <label>Favorite Holiday Vibes</label>
+            <div class="vibe-chips-wrap" id="vibeChipsWrap">
+              <div class="vibe-chip selected" onclick="toggleVibeChip(this)">🏖️ Beach & Islands</div>
+              <div class="vibe-chip selected" onclick="toggleVibeChip(this)">🏔️ Hill Station & Snow</div>
+              <div class="vibe-chip" onclick="toggleVibeChip(this)">🏰 Heritage & Palaces</div>
+              <div class="vibe-chip" onclick="toggleVibeChip(this)">🦁 Wildlife & Safari</div>
+              <div class="vibe-chip" onclick="toggleVibeChip(this)">🚢 Luxury Cruise</div>
+              <div class="vibe-chip" onclick="toggleVibeChip(this)">🧘 Wellness & Ayurveda</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="specialNotes">Special Requests or Dietary Preferences <span class="hint">(Optional)</span></label>
+            <textarea id="specialNotes" class="form-control" rows="3" placeholder="e.g. Pure Vegetarian meals, pool villa preference, anniversary surprise cake..."></textarea>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="submit-btn-wrap">
+          <button type="submit" id="submitBtn" class="btn-luxury-submit">
+            <span>✨ Submit Celebration & Travel Profile</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ════════ SUCCESS MODAL ════════ -->
+  <div class="success-overlay" id="successModal">
+    <div class="success-card">
+      <div class="success-icon-wrap">🎉</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#0E3520;margin-bottom:8px;">Thank You!</h2>
+      <p style="font-size:0.95rem;color:#4B6354;line-height:1.5;">
+        Your celebration profile has been safely received. Our holiday concierge will ensure your milestone dates are celebrated with exclusive Fairmont Club privileges.
+      </p>
+
+      <div class="success-ref-pill" id="successRefCode">Ref: OH-CELEB-2026-0001</div>
+
+      <div class="success-actions">
+        <a id="successWhatsAppBtn" href="https://fairmontclub.com/stays" target="_blank" class="btn-wa-chat">
+          <span>💬 Chat with Concierge on WhatsApp</span>
+        </a>
+        <button type="button" class="btn-reset-form" onclick="resetFormForNewEntry()">
+          <span>Fill Another Response</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ═════════════════ Firebase Init ═════════════════ */
+    window.initFairmontFirebase && window.initFairmontFirebase();
+    const db = firebase.apps.length ? firebase.firestore() : null;
+
+    /* ═════════════════ Embedded Mode Detection ═════════════════ */
+    (function checkEmbedded() {
+      try {
+        const isEmbedded = (window.self !== window.top) || (new URLSearchParams(window.location.search).get('embedded') === '1');
+        if (isEmbedded) {
+          document.documentElement.classList.add('is-embedded');
+          if (document.body) {
+            document.body.classList.add('is-embedded');
+          } else {
+            window.addEventListener('DOMContentLoaded', () => document.body.classList.add('is-embedded'));
+          }
+        }
+      } catch(e) {}
+    })();
+
+    /* ═════════════════ Auto-Resize Reporting to Parent Window ═════════════════ */
+    function notifyParentResize() {
+      if (window.parent && window.parent !== window) {
+        try {
+          const card = document.querySelector('.form-card');
+          const finalH = card ? (card.offsetHeight + 60) : 800;
+          window.parent.postMessage({
+            type: 'CELEBRATION_FRAME_RESIZE',
+            height: finalH
+          }, '*');
+        } catch(e) {}
+      }
+    }
+
+    /* ═════════════════ State Management ═════════════════ */
+    let referenceCounter = 0;
+    let occasionCounter = 0;
+
+    // Initialize with 1 empty reference and 1 empty occasion row
+    window.addEventListener('DOMContentLoaded', () => {
+      addReferenceRow();
+      addOccasionRow();
+      setTimeout(notifyParentResize, 150);
+    });
+
+    /* ─── Phone & WhatsApp Sync ─── */
+    function handleMobileInput(el) {
+      const sameCheckbox = document.getElementById('sameAsMobile');
+      if (sameCheckbox && sameCheckbox.checked) {
+        document.getElementById('whatsapp').value = el.value;
+      }
+    }
+
+    function toggleSameWhatsApp(cb) {
+      const mobileVal = document.getElementById('mobile').value;
+      const waInput = document.getElementById('whatsapp');
+      if (cb.checked) {
+        waInput.value = mobileVal;
+      } else {
+        waInput.value = '';
+      }
+    }
+
+    /* ─── Budget Selector ─── */
+    function selectBudget(budgetVal, el) {
+      document.querySelectorAll('.budget-pill').forEach(p => p.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('selectedBudget').value = budgetVal;
+    }
+
+    /* ─── Vibe Chips Toggle ─── */
+    function toggleVibeChip(el) {
+      el.classList.toggle('selected');
+    }
+
+    /* ─── Dynamic References Repeater ─── */
+    function addReferenceRow() {
+      referenceCounter++;
+      const id = referenceCounter;
+      const container = document.getElementById('referencesContainer');
+      const card = document.createElement('div');
+      card.className = 'repeater-card';
+      card.id = `refCard_${id}`;
+
+      card.innerHTML = `
+        <div class="repeater-card-header">
+          <span class="repeater-card-title">👥 Reference #${id}</span>
+          <button type="button" class="btn-remove-row" onclick="removeReferenceRow(${id})">✕ Remove</button>
+        </div>
+        <div class="form-grid-2" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" class="form-control ref-name" placeholder="Full Name of Friend / Family">
+          </div>
+          <div class="form-group">
+            <label>Relationship</label>
+            <select class="form-control ref-relation">
+              <option value="Friend">Friend</option>
+              <option value="Family / Relative">Family / Relative</option>
+              <option value="Brother / Sister">Brother / Sister</option>
+              <option value="Parents">Parents</option>
+              <option value="In-Laws">In-Laws</option>
+              <option value="Colleague">Colleague</option>
+              <option value="Group Member">Group Member</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Contact / WhatsApp Number</label>
+            <input type="tel" class="form-control ref-phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10">
+          </div>
+          <div class="form-group">
+            <label>Travel Interest / Destination Notes</label>
+            <input type="text" class="form-control ref-notes" placeholder="e.g. Planning Goa trip with us">
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+      setTimeout(notifyParentResize, 50);
+    }
+
+    function removeReferenceRow(id) {
+      const card = document.getElementById(`refCard_${id}`);
+      if (card) {
+        card.remove();
+      }
+      // Keep at least 1 card
+      const remaining = document.querySelectorAll('.repeater-card');
+      if (remaining.length === 0) {
+        addReferenceRow();
+      }
+      setTimeout(notifyParentResize, 50);
+    }
+
+    /* ─── Dynamic Occasions Repeater ─── */
+    function addOccasionRow() {
+      occasionCounter++;
+      const id = occasionCounter;
+      const container = document.getElementById('occasionsContainer');
+      const card = document.createElement('div');
+      card.className = 'repeater-card';
+      card.id = `occCard_${id}`;
+
+      card.innerHTML = `
+        <div class="repeater-card-header">
+          <span class="repeater-card-title">🎉 Occasion #${id}</span>
+          <button type="button" class="btn-remove-row" onclick="removeOccasionRow(${id})">✕ Remove</button>
+        </div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label>Occasion Type</label>
+            <select class="form-control occ-type">
+              <option value="Kid's Birthday">Kid's Birthday</option>
+              <option value="Parent's 50th / 60th Birthday">Parent's 50th / 60th Birthday</option>
+              <option value="Silver Jubilee (25th)">Silver Jubilee (25th)</option>
+              <option value="Golden Jubilee (50th)">Golden Jubilee (50th)</option>
+              <option value="Milestone Anniversary">Milestone Anniversary</option>
+              <option value="Graduation Celebration">Graduation Celebration</option>
+              <option value="Retirement">Retirement</option>
+              <option value="Honeymoon">Honeymoon</option>
+              <option value="Housewarming">Housewarming</option>
+              <option value="Other Celebration">Other Celebration</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Celebration Date</label>
+            <input type="date" class="form-control occ-date">
+          </div>
+          <div class="form-group">
+            <label>Whose Occasion / Details</label>
+            <input type="text" class="form-control occ-notes" placeholder="e.g. Son Aarav's 10th Birthday">
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+      setTimeout(notifyParentResize, 50);
+    }
+
+    function removeOccasionRow(id) {
+      const card = document.getElementById(`occCard_${id}`);
+      if (card) {
+        card.remove();
+      }
+      const remaining = document.querySelectorAll('#occasionsContainer .repeater-card');
+      if (remaining.length === 0) {
+        addOccasionRow();
+      }
+      setTimeout(notifyParentResize, 50);
+    }
+
+    /* ─── Form Submission ─── */
+    async function handleCelebrationSubmit(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>⏳ Saving Celebration Profile...</span>`;
+
+      try {
+        const fullName = document.getElementById('fullName').value.trim();
+        const dob = document.getElementById('dob').value;
+        const spouseName = document.getElementById('spouseName').value.trim();
+        const spouseDob = document.getElementById('spouseDob').value;
+        const anniversaryDate = document.getElementById('anniversaryDate').value;
+
+        const mobile = document.getElementById('mobile').value.trim();
+        const whatsapp = document.getElementById('whatsapp').value.trim() || mobile;
+        const email = document.getElementById('email').value.trim();
+        const city = document.getElementById('city').value.trim();
+
+        const dest1 = document.getElementById('dest1').value.trim();
+        const dest2 = document.getElementById('dest2').value.trim();
+        const dest3 = document.getElementById('dest3').value.trim();
+        const budget = document.getElementById('selectedBudget').value;
+
+        // Collect References
+        const references = [];
+        document.querySelectorAll('#referencesContainer .repeater-card').forEach(c => {
+          const name = c.querySelector('.ref-name')?.value.trim();
+          const relation = c.querySelector('.ref-relation')?.value;
+          const phone = c.querySelector('.ref-phone')?.value.trim();
+          const notes = c.querySelector('.ref-notes')?.value.trim();
+          if (name || phone) {
+            references.push({ name, relation, phone, notes });
+          }
+        });
+
+        // Collect Special Occasions
+        const specialOccasions = [];
+        document.querySelectorAll('#occasionsContainer .repeater-card').forEach(c => {
+          const type = c.querySelector('.occ-type')?.value;
+          const date = c.querySelector('.occ-date')?.value;
+          const notes = c.querySelector('.occ-notes')?.value.trim();
+          if (date || notes) {
+            specialOccasions.push({ type, date, notes });
+          }
+        });
+
+        // Collect Vacation Vibes
+        const vibes = [];
+        document.querySelectorAll('#vibeChipsWrap .vibe-chip.selected').forEach(chip => {
+          vibes.push(chip.textContent.trim());
+        });
+
+        const specialNotes = document.getElementById('specialNotes').value.trim();
+
+        // Generate unique reference code: OH-CELEB-XXXXX
+        const randNum = Math.floor(10000 + Math.random() * 90000);
+        const refCode = `OH-CELEB-${randNum}`;
+
+        // Collect current employee session if available
+        const sessionRaw = sessionStorage.getItem('fci_admin_session') || localStorage.getItem('fci_admin_session');
+        let currentAdmin = null;
+        if (sessionRaw) {
+          try { currentAdmin = JSON.parse(sessionRaw); } catch(e) {}
+        }
+
+        // Save payload to Firestore collection: 'guest_celebrations'
+        const payload = {
+          refCode: refCode,
+          fullName: fullName,
+          dob: dob || null,
+          spouseName: spouseName || null,
+          spouseDob: spouseDob || null,
+          anniversaryDate: anniversaryDate || null,
+          mobile: mobile,
+          whatsapp: whatsapp,
+          email: email || null,
+          city: city,
+          destinations: [dest1, dest2, dest3].filter(Boolean),
+          budget: budget,
+          references: references,
+          specialOccasions: specialOccasions,
+          vibes: vibes,
+          specialNotes: specialNotes || null,
+          status: 'new', // 'new', 'contacted', 'planned'
+          submittedBy: currentAdmin ? `${currentAdmin.name || currentAdmin.employeeId} (${currentAdmin.employeeId})` : 'Employee Portal',
+          employeeId: currentAdmin ? currentAdmin.employeeId : null,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          createdDateStr: new Date().toISOString().split('T')[0]
+        };
+
+        await db.collection('guest_celebrations').add(payload);
+
+        // Show Confetti celebration animation!
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 80,
+            spread: 70,
+            origin: { y: 0.6 }
+          });
+        }
+
+        // Show Success Modal
+        document.getElementById('successRefCode').textContent = `Ref: ${refCode}`;
+        
+        // Setup WhatsApp Concierge message
+        const waMsg = encodeURIComponent(`Hello Fairmont Club International, I have submitted my Celebration & Travel Profile under Reference ID: ${refCode}. My name is ${fullName} from ${city}.`);
+        document.getElementById('successWhatsAppBtn').href = `https://fairmontclub.com/stays?text=${waMsg}`;
+
+        document.getElementById('successModal').style.display = 'flex';
+
+      } catch (err) {
+        console.error("Submission error:", err);
+        alert("Failed to submit form: " + (err.message || "Please check your internet connection."));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>✨ Submit Celebration & Travel Profile</span>`;
+      }
+    }
+
+    function resetFormForNewEntry() {
+      document.getElementById('celebrationForm').reset();
+      document.getElementById('referencesContainer').innerHTML = '';
+      document.getElementById('occasionsContainer').innerHTML = '';
+      addReferenceRow();
+      addOccasionRow();
+      document.getElementById('successModal').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(notifyParentResize, 50);
+    }
+  </script>
+</body>
+</html>

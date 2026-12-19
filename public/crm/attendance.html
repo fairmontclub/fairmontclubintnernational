@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/crm/favicon.png">
+  <script src="/api/crm/config"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Attendance — Fairmont Club</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="/crm/js/mock-firebase.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,-apple-system,sans-serif; }
+  body { background:#f1f5f9; color:#0f172a; min-height:100vh; }
+  .hidden { display:none !important; }
+
+  /* ── Header ── */
+  header { background:#0f172a; color:#fff; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  header .brand { font-size:1.1rem; font-weight:700; letter-spacing:.5px; }
+  header .brand span { color:#f59e0b; }
+  header .user-info { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:.85rem; }
+  .chip { display:inline-block; padding:3px 10px; border-radius:999px; font-size:.75rem; font-weight:600; }
+  .chip-team { background:#334155; color:#e2e8f0; }
+  .chip-role { background:#f59e0b; color:#0f172a; }
+  .btn { border:none; border-radius:8px; padding:10px 18px; font-size:.9rem; font-weight:600; cursor:pointer; transition:opacity .15s; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .btn-primary { background:#f59e0b; color:#0f172a; }
+  .btn-dark { background:#0f172a; color:#fff; }
+  .btn-outline { background:transparent; border:1px solid #cbd5e1; color:#334155; padding:6px 12px; font-size:.8rem; }
+  .btn-logout { background:#dc2626; color:#fff; padding:7px 14px; font-size:.8rem; }
+
+  main { max-width:1100px; margin:24px auto; padding:0 16px 40px; display:flex; flex-direction:column; gap:24px; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 1px 4px rgba(15,23,42,.08); padding:22px; }
+  .card h2 { font-size:1.05rem; margin-bottom:4px; }
+  .card .sub { font-size:.82rem; color:#64748b; margin-bottom:16px; }
+
+  /* ── Login ── */
+  .login-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .login-card { background:#fff; border-radius:14px; box-shadow:0 8px 30px rgba(15,23,42,.12); padding:32px; width:100%; max-width:400px; }
+  .login-card h1 { font-size:1.3rem; text-align:center; margin-bottom:2px; }
+  .login-card p.tag { text-align:center; font-size:.8rem; color:#64748b; margin-bottom:22px; }
+  .field { margin-bottom:14px; }
+  .field label { display:block; font-size:.78rem; font-weight:600; color:#475569; margin-bottom:5px; }
+  .field input, .field select { width:100%; padding:11px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:.92rem; }
+  .field input:focus, .field select:focus { outline:2px solid #f59e0b; border-color:transparent; }
+  .msg { font-size:.83rem; margin:10px 0; padding:9px 12px; border-radius:8px; }
+  .msg.error { background:#fef2f2; color:#b91c1c; }
+  .msg.success { background:#f0fdf4; color:#15803d; }
+  .msg.info { background:#eff6ff; color:#1d4ed8; }
+  .w-full { width:100%; }
+
+  /* ── Mark attendance ── */
+  .timing-hint { background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 14px; font-size:.8rem; color:#92400e; margin-bottom:16px; }
+  video { width:100%; max-width:420px; border-radius:10px; background:#000; display:block; margin:0 auto 14px; transform:scaleX(-1); }
+  .mark-actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .result-box { text-align:center; }
+  .result-box img { width:140px; height:140px; object-fit:cover; border-radius:50%; border:4px solid #e2e8f0; margin-bottom:10px; }
+  .status-chip { font-size:.95rem; font-weight:700; padding:6px 18px; border-radius:999px; display:inline-block; margin-bottom:6px; }
+  .st-present { background:#dcfce7; color:#15803d; }
+  .st-half { background:#fef3c7; color:#b45309; }
+  .st-absent { background:#fee2e2; color:#b91c1c; }
+  .loc-line { font-size:.78rem; color:#64748b; margin-top:4px; }
+  .loc-line a { color:#1d4ed8; }
+
+  /* ── Calendar ── */
+  .cal-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .cal-head h3 { font-size:.98rem; }
+  .cal-nav { display:flex; gap:8px; }
+  .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+  .cal-dow { text-align:center; font-size:.7rem; font-weight:700; color:#94a3b8; padding:4px 0; }
+  .cal-cell { aspect-ratio:1; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:.78rem; gap:2px; }
+  .cal-cell .sym { font-size:1rem; font-weight:700; }
+  .cal-cell.today { outline:2px solid #f59e0b; }
+  .cal-cell.c-present { background:#f0fdf4; border-color:#86efac; }
+  .cal-cell.c-present .sym { color:#8e795e; }
+  .cal-cell.c-half { background:#fffbeb; border-color:#fcd34d; }
+  .cal-cell.c-half .sym { color:#d97706; }
+  .cal-cell.c-absent { background:#fef2f2; border-color:#fca5a5; }
+  .cal-cell.c-absent .sym { color:#dc2626; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:.75rem; color:#475569; margin-top:14px; }
+  .summary-chips { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .sum-chip { padding:6px 14px; border-radius:8px; font-size:.8rem; font-weight:600; }
+  .sum-p { background:#dcfce7; color:#15803d; }
+  .sum-h { background:#fef3c7; color:#b45309; }
+  .sum-a { background:#fee2e2; color:#b91c1c; }
+
+  /* ── Admin table ── */
+  .table-wrap { overflow-x:auto; }
+  table.att { border-collapse:collapse; font-size:.75rem; min-width:100%; }
+  table.att th, table.att td { border:1px solid #e2e8f0; padding:5px 6px; text-align:center; white-space:nowrap; }
+  table.att thead th { background:#f8fafc; font-size:.68rem; color:#64748b; position:sticky; top:0; }
+  table.att td.emp-name, table.att th.emp-name { text-align:left; font-weight:600; position:sticky; left:0; background:#fff; min-width:130px; z-index:1; }
+  table.att thead th.emp-name { background:#f8fafc; }
+  table.att td.has-rec { cursor:pointer; }
+  table.att td.has-rec:hover { filter:brightness(.95); }
+  td.s-present { background:#f0fdf4; color:#8e795e; font-weight:700; }
+  td.s-half { background:#fffbeb; color:#d97706; font-weight:700; }
+  td.s-absent { background:#fef2f2; color:#dc2626; font-weight:700; }
+
+  /* ── Modal ── */
+  .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.6); display:flex; align-items:center; justify-content:center; padding:20px; z-index:100; }
+  .modal { background:#fff; border-radius:14px; padding:24px; max-width:380px; width:100%; text-align:center; max-height:90vh; overflow-y:auto; }
+  .modal img { width:100%; border-radius:10px; margin:12px 0; }
+  .modal h3 { font-size:1rem; }
+  .modal .detail { font-size:.82rem; color:#475569; margin:3px 0; }
+  .modal .btn { margin-top:14px; }
+
+  @media (max-width:600px) {
+    .card { padding:16px; }
+    .cal-cell { font-size:.68rem; }
+    .cal-cell .sym { font-size:.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ LOGIN VIEW ══════════ -->
+<div id="loginView" class="login-wrap hidden">
+  <div class="login-card">
+    <h1>Fairmont Club <span style="color:#f59e0b">Attendance</span></h1>
+    <p class="tag">Login with your Employee ID to mark attendance</p>
+    <div class="field">
+      <label for="empId">Employee ID</label>
+      <input type="text" id="empId" placeholder="e.g. OW001" autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="empPass">Password</label>
+      <input type="password" id="empPass" placeholder="Enter your password" autocomplete="current-password">
+    </div>
+    <div class="field">
+      <label for="empTeam">Team</label>
+      <select id="empTeam">
+        <option value="">Select your team</option>
+        <option value="management">Management</option>
+        <option value="sales">Sales</option>
+        <option value="tme">TME</option>
+        <option value="reservations">Reservations</option>
+        <option value="support">Customer Support</option>
+        <option value="operations">Operations</option>
+        <option value="marketing">Marketing</option>
+      </select>
+    </div>
+    <div id="loginMsg"></div>
+    <button id="loginBtn" class="btn btn-primary w-full" onclick="handleLogin()">Login</button>
+  </div>
+</div>
+
+<!-- ══════════ APP VIEW ══════════ -->
+<div id="appView" class="hidden">
+  <header>
+    <div class="brand">Fairmont Club <span>Attendance</span></div>
+    <div class="user-info">
+      <span id="userName"></span>
+      <span class="chip chip-team" id="userTeam"></span>
+      <span class="chip chip-role" id="userRole"></span>
+      <button class="btn btn-logout" onclick="handleLogout()">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Mark Attendance -->
+    <section class="card">
+      <h2>Mark Attendance</h2>
+      <div class="sub" id="todayLine"></div>
+      <div id="timingHint" class="timing-hint"></div>
+      <div id="markMsg"></div>
+
+      <!-- Already marked -->
+      <div id="alreadyBox" class="result-box hidden">
+        <img id="alreadyPhoto" alt="Attendance photo">
+        <div><span id="alreadyStatus" class="status-chip"></span></div>
+        <div class="detail" id="alreadyTime" style="font-size:.85rem;color:#475569"></div>
+        <div class="loc-line" id="alreadyLoc"></div>
+      </div>
+
+      <!-- Mark flow -->
+      <div id="markFlow">
+        <div class="mark-actions" id="startBox">
+          <button id="openCamBtn" class="btn btn-dark" onclick="openCamera()">📷 Open Camera &amp; Mark Attendance</button>
+        </div>
+        <div id="camBox" class="hidden">
+          <video id="camVideo" autoplay playsinline muted></video>
+          <div class="mark-actions">
+            <button id="captureBtn" class="btn btn-primary" onclick="captureAndMark()">✅ Capture &amp; Submit</button>
+            <button class="btn btn-outline" onclick="cancelCamera()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Calendar -->
+    <section class="card">
+      <div class="cal-head">
+        <h3>My Attendance Calendar</h3>
+        <div class="cal-nav">
+          <button class="btn btn-outline" onclick="shiftMyMonth(-1)">‹</button>
+          <button class="btn btn-outline" onclick="shiftMyMonth(1)">›</button>
+        </div>
+      </div>
+      <div class="sub" id="myMonthLabel" style="margin-bottom:10px"></div>
+      <div class="cal-grid" id="myCalGrid"></div>
+      <div class="legend">
+        <span>✓ Present</span><span>½ Half Day</span><span>✗ Absent</span><span>— Not marked / Future</span>
+      </div>
+      <div class="summary-chips" id="mySummary"></div>
+    </section>
+
+    <!-- Admin: All Employees -->
+    <section class="card hidden" id="adminSection">
+      <div class="cal-head">
+        <h3>All Employees — Attendance</h3>
+        <div class="cal-nav">
+          <button class="btn btn-outline" onclick="shiftAdminMonth(-1)">‹</button>
+          <button class="btn btn-outline" onclick="shiftAdminMonth(1)">›</button>
+        </div>
+      </div>
+      <div class="sub" id="adminMonthLabel" style="margin-bottom:10px"></div>
+      <div class="table-wrap" id="adminTableWrap">Loading…</div>
+      <div class="legend">
+        <span>✓ Present</span><span>½ Half Day</span><span>✗ Absent</span><span>blank — Not marked / Future</span>
+        <span style="color:#1d4ed8">Click a marked day to see photo &amp; location</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ══════════ DETAIL MODAL ══════════ -->
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3 id="mName"></h3>
+    <div><span id="mStatus" class="status-chip"></span></div>
+    <img id="mPhoto" alt="Attendance photo">
+    <div class="detail" id="mDate"></div>
+    <div class="detail" id="mTime"></div>
+    <div class="loc-line" id="mLoc"></div>
+    <button class="btn btn-dark" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script src="/crm/js/admin-auth.js?v=1791191958"></script>
+<script>
+/* ═════════════════ Firebase init ═════════════════ */
+window.initFairmontFirebase && window.initFairmontFirebase();
+const db = firebase.apps.length ? firebase.firestore() : null;
+
+/* ═════════════════ State ═════════════════ */
+let session    = null;
+let camStream  = null;
+let currentLoc = null;
+let myMonth    = firstOfMonth(new Date());
+let adminMonth = firstOfMonth(new Date());
+
+const $ = id => document.getElementById(id);
+
+/* ═════════════════ Helpers ═════════════════ */
+function firstOfMonth(d){ return new Date(d.getFullYear(), d.getMonth(), 1); }
+function dateStr(d){
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function timeStr(d){
+  let h = d.getHours(), m = String(d.getMinutes()).padStart(2,'0');
+  const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+  return h + ':' + m + ' ' + ap;
+}
+function monthLabel(d){
+  return d.toLocaleString('en-IN', { month:'long', year:'numeric' });
+}
+
+/* Photos are stored as compressed base64 (JPEG ~40-60KB) in a separate
+   "attendance_photos" collection — keeps the attendance docs/admin grid light
+   and avoids Firebase Storage entirely (no Blaze plan needed). */
+async function getPhoto(docId){
+  try {
+    const s = await db.collection('attendance_photos').doc(docId).get();
+    return s.exists ? s.data().photo : null;
+  } catch (e) { return null; }
+}
+
+/* Sales timing rules:
+   Sat/Sun  → 10:30–12:00 Present · 12:00–13:00 Half Day · after 13:00 Absent
+   Mon–Fri  → 11:30–12:30 Present · 12:30–14:00 Half Day · after 14:00 Absent
+   Early check-in (before window) counts as Present.
+   Non-sales teams → always Present on check-in. */
+function computeStatus(team, now){
+  if ((team || '').toLowerCase() !== 'sales') return 'present';
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const day  = now.getDay(); // 0=Sun, 6=Sat
+  if (day === 0 || day === 6) {
+    if (mins < 12*60)  return 'present';
+    if (mins < 13*60)  return 'half';
+    return 'absent';
+  }
+  if (mins < 12*60+30) return 'present';
+  if (mins < 14*60)    return 'half';
+  return 'absent';
+}
+
+const STATUS_META = {
+  present: { sym:'✓', label:'Present',  chip:'st-present', cell:'c-present', tcell:'s-present' },
+  half:    { sym:'½', label:'Half Day', chip:'st-half',    cell:'c-half',    tcell:'s-half'    },
+  absent:  { sym:'✗', label:'Absent',   chip:'st-absent',  cell:'c-absent',  tcell:'s-absent'  }
+};
+
+function showMsg(boxId, text, type){
+  $(boxId).innerHTML = text ? `<div class="msg ${type}">${text}</div>` : '';
+}
+
+/* ═════════════════ Auth ═════════════════ */
+async function handleLogin(){
+  const empId = $('empId').value.trim();
+  const pass  = $('empPass').value;
+  const team  = $('empTeam').value;
+  if (!empId || !pass || !team) {
+    showMsg('loginMsg', '⚠️ Please fill in all fields.', 'error');
+    return;
+  }
+  $('loginBtn').disabled = true;
+  showMsg('loginMsg', 'Checking…', 'info');
+  try {
+    const s = await AdminAuth.login(empId, pass, team);
+    AdminAuth.saveSession(s);
+    session = s;
+    showApp();
+  } catch (err) {
+    showMsg('loginMsg', '❌ ' + err.message, 'error');
+    $('loginBtn').disabled = false;
+  }
+}
+
+function handleLogout(){
+  stopCamera();
+  AdminAuth.logout();
+  location.reload();
+}
+
+/* ═════════════════ App boot ═════════════════ */
+function showApp(){
+  $('loginView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+
+  $('userName').textContent = session.name + ' (' + session.employeeId + ')';
+  $('userTeam').textContent = (session.team || '').toUpperCase();
+  $('userRole').textContent = (session.role || '').toUpperCase();
+
+  const now = new Date();
+  $('todayLine').textContent = now.toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+  /* Timing hint */
+  const isSales = (session.team || '').toLowerCase() === 'sales';
+  if (isSales) {
+    const day = now.getDay();
+    $('timingHint').textContent = (day === 0 || day === 6)
+      ? 'Today (weekend): Present 10:30 AM–12:00 PM · Half Day 12:00–1:00 PM · After 1:00 PM = Absent'
+      : 'Today: Present 11:30 AM–12:30 PM · Half Day 12:30–2:00 PM · After 2:00 PM = Absent';
+  } else {
+    $('timingHint').textContent = 'Your attendance will be marked Present on check-in (timing rules apply to Sales team only).';
+  }
+
+  /* Admin section only for admin/superadmin */
+  const role = (session.role || '').toLowerCase();
+  if (role === 'admin' || role === 'superadmin') {
+    $('adminSection').classList.remove('hidden');
+    loadAdminView();
+  }
+
+  loadToday();
+  loadMyCalendar();
+}
+
+/* ═════════════════ Mark Attendance ═════════════════ */
+async function loadToday(){
+  const docId = session.employeeId + '_' + dateStr(new Date());
+  const snap  = await db.collection('attendance').doc(docId).get();
+  if (snap.exists) {
+    const photo = await getPhoto(docId);
+    showAlreadyMarked(snap.data(), photo);
+  }
+}
+
+function showAlreadyMarked(r, photo){
+  $('markFlow').classList.add('hidden');
+  $('alreadyBox').classList.remove('hidden');
+  const meta = STATUS_META[r.status] || STATUS_META.present;
+  if (photo) { $('alreadyPhoto').src = photo; $('alreadyPhoto').style.display = ''; }
+  else       { $('alreadyPhoto').style.display = 'none'; }
+  $('alreadyStatus').textContent = meta.label;
+  $('alreadyStatus').className = 'status-chip ' + meta.chip;
+  $('alreadyTime').textContent = 'Marked at ' + (r.checkInLocal || '—');
+  $('alreadyLoc').innerHTML = r.location
+    ? `📍 <a href="https://www.google.com/maps?q=${r.location.lat},${r.location.lng}" target="_blank">View location</a>`
+    : '';
+}
+
+async function openCamera(){
+  showMsg('markMsg', '', '');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showMsg('markMsg', '❌ Camera not available. Please open this page on HTTPS (secure connection).', 'error');
+    return;
+  }
+  $('openCamBtn').disabled = true;
+  try {
+    /* Camera + location together; both are mandatory */
+    const locPromise = new Promise((resolve, reject) => {
+      navigator.geolocation.getCurrentPosition(resolve, reject,
+        { enableHighAccuracy:true, timeout:15000, maximumAge:0 });
+    });
+    camStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user' }, audio:false });
+    $('camVideo').srcObject = camStream;
+    currentLoc = await locPromise;
+    $('startBox').classList.add('hidden');
+    $('camBox').classList.remove('hidden');
+  } catch (err) {
+    stopCamera();
+    $('openCamBtn').disabled = false;
+    if (err && err.code === 1) {
+      showMsg('markMsg', '❌ Permission denied. Camera and location are required to mark attendance. Please allow both in your browser and try again.', 'error');
+    } else {
+      showMsg('markMsg', '❌ Could not access camera/location: ' + (err.message || err), 'error');
+    }
+  }
+}
+
+function cancelCamera(){
+  stopCamera();
+  $('camBox').classList.add('hidden');
+  $('startBox').classList.remove('hidden');
+  $('openCamBtn').disabled = false;
+}
+
+function stopCamera(){
+  if (camStream) {
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = null;
+  }
+}
+
+async function captureAndMark(){
+  if (!camStream || !currentLoc) return;
+  $('captureBtn').disabled = true;
+  showMsg('markMsg', 'Saving… please wait.', 'info');
+
+  try {
+    const now   = new Date();
+    const today = dateStr(now);
+    const docId = session.employeeId + '_' + today;
+
+    /* Double-check duplicate */
+    const existing = await db.collection('attendance').doc(docId).get();
+    if (existing.exists) {
+      showMsg('markMsg', '⚠️ Attendance already marked for today.', 'error');
+      cancelCamera();
+      const photo = await getPhoto(docId);
+      showAlreadyMarked(existing.data(), photo);
+      return;
+    }
+
+    /* Capture photo → compress to max 480px JPEG (~40-60KB base64) */
+    const video  = $('camVideo');
+    const canvas = document.createElement('canvas');
+    const scale  = Math.min(1, 480 / video.videoWidth);
+    canvas.width  = video.videoWidth * scale;
+    canvas.height = video.videoHeight * scale;
+    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+    const photoData = canvas.toDataURL('image/jpeg', 0.6);
+
+    /* Save attendance record + photo (photo first: attendance doc is the "marked" marker) */
+    const status = computeStatus(session.team, now);
+    const record = {
+      employeeId:   session.employeeId,
+      name:         session.name,
+      team:         session.team || '',
+      date:         today,
+      status:       status,
+      checkIn:      firebase.firestore.FieldValue.serverTimestamp(),
+      checkInLocal: timeStr(now),
+      hasPhoto:     true,
+      location: {
+        lat:      currentLoc.coords.latitude,
+        lng:      currentLoc.coords.longitude,
+        accuracy: Math.round(currentLoc.coords.accuracy)
+      }
+    };
+    await db.collection('attendance_photos').doc(docId).set({ photo: photoData });
+    await db.collection('attendance').doc(docId).set(record);
+
+    stopCamera();
+    showMsg('markMsg', '✅ Attendance marked successfully!', 'success');
+    showAlreadyMarked(record, photoData);
+    loadMyCalendar();
+    if (!$('adminSection').classList.contains('hidden')) loadAdminView();
+  } catch (err) {
+    showMsg('markMsg', '❌ Failed to save attendance: ' + err.message, 'error');
+    $('captureBtn').disabled = false;
+  }
+}
+
+/* ═════════════════ My Calendar ═════════════════ */
+function shiftMyMonth(n){
+  myMonth = new Date(myMonth.getFullYear(), myMonth.getMonth() + n, 1);
+  loadMyCalendar();
+}
+
+async function loadMyCalendar(){
+  /* Single-field query (no composite index needed); month filtered client-side */
+  const snap = await db.collection('attendance')
+    .where('employeeId', '==', session.employeeId).get();
+  const records = {};
+  snap.forEach(doc => { records[doc.data().date] = doc.data(); });
+  renderMyCalendar(records);
+}
+
+function renderMyCalendar(records){
+  const y = myMonth.getFullYear(), m = myMonth.getMonth();
+  $('myMonthLabel').textContent = monthLabel(myMonth);
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const daysInMonth = new Date(y, m+1, 0).getDate();
+  const startDow = new Date(y, m, 1).getDay();
+
+  let html = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+    .map(d => `<div class="cal-dow">${d}</div>`).join('');
+  for (let i = 0; i < startDow; i++) html += '<div></div>';
+
+  let p = 0, h = 0, a = 0;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateObj = new Date(y, m, d);
+    const ds = dateStr(dateObj);
+    const isToday = dateObj.getTime() === today.getTime();
+    const isPast  = dateObj < today;
+    const rec = records[ds];
+
+    let cls = '', sym = '';
+    if (rec) {
+      const meta = STATUS_META[rec.status] || STATUS_META.present;
+      cls = meta.cell; sym = meta.sym;
+      if (rec.status === 'present') p++; else if (rec.status === 'half') h++; else a++;
+    } else if (isPast) {
+      cls = STATUS_META.absent.cell; sym = STATUS_META.absent.sym; a++;
+    }
+    html += `<div class="cal-cell ${cls} ${isToday ? 'today' : ''}">
+               <span>${d}</span><span class="sym">${sym}</span>
+             </div>`;
+  }
+  $('myCalGrid').innerHTML = html;
+  $('mySummary').innerHTML =
+    `<span class="sum-chip sum-p">✓ Present: ${p}</span>
+     <span class="sum-chip sum-h">½ Half Day: ${h}</span>
+     <span class="sum-chip sum-a">✗ Absent: ${a}</span>`;
+}
+
+/* ═════════════════ Admin View ═════════════════ */
+function shiftAdminMonth(n){
+  adminMonth = new Date(adminMonth.getFullYear(), adminMonth.getMonth() + n, 1);
+  loadAdminView();
+}
+
+async function loadAdminView(){
+  $('adminTableWrap').innerHTML = 'Loading…';
+  const y = adminMonth.getFullYear(), m = adminMonth.getMonth();
+  $('adminMonthLabel').textContent = monthLabel(adminMonth);
+
+  const first = dateStr(new Date(y, m, 1));
+  const last  = dateStr(new Date(y, m+1, 0));
+
+  const [employees, attSnap] = await Promise.all([
+    AdminAuth.getAllAdmins(),
+    db.collection('attendance').where('date','>=',first).where('date','<=',last).get()
+  ]);
+
+  /* Group records by employeeId */
+  const byEmp = {};
+  attSnap.forEach(doc => {
+    const r = doc.data();
+    (byEmp[r.employeeId] = byEmp[r.employeeId] || {})[r.date] = r;
+  });
+
+  const active = employees.filter(e => e.status === 'active')
+    .sort((a,b) => (a.name || a.id).localeCompare(b.name || b.id));
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const daysInMonth = new Date(y, m+1, 0).getDate();
+
+  let html = '<table class="att"><thead><tr><th class="emp-name">Employee</th>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dow = ['S','M','T','W','T','F','S'][new Date(y, m, d).getDay()];
+    html += `<th>${d}<br>${dow}</th>`;
+  }
+  html += '<th>✓</th><th>½</th><th>✗</th></tr></thead><tbody>';
+
+  active.forEach(emp => {
+    const recs = byEmp[emp.id] || {};
+    let p = 0, h = 0, a = 0;
+    html += `<tr><td class="emp-name">${emp.name || emp.id}<br><span style="color:#94a3b8;font-weight:400">${emp.id} · ${emp.team || ''}</span></td>`;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateObj = new Date(y, m, d);
+      const ds = dateStr(dateObj);
+      const rec = recs[ds];
+      if (rec) {
+        const meta = STATUS_META[rec.status] || STATUS_META.present;
+        if (rec.status === 'present') p++; else if (rec.status === 'half') h++; else a++;
+        html += `<td class="has-rec ${meta.tcell}" onclick="openDetail('${emp.id}','${ds}')">${meta.sym}</td>`;
+      } else if (dateObj < today) {
+        a++;
+        html += '<td class="s-absent">✗</td>';
+      } else {
+        html += '<td></td>';
+      }
+    }
+    html += `<td style="color:#8e795e;font-weight:700">${p}</td>
+             <td style="color:#d97706;font-weight:700">${h}</td>
+             <td style="color:#dc2626;font-weight:700">${a}</td></tr>`;
+  });
+  html += '</tbody></table>';
+
+  $('adminTableWrap').innerHTML = active.length ? html : 'No active employees found.';
+  window._adminRecords = byEmp; // for detail modal
+}
+
+/* ═════════════════ Detail Modal ═════════════════ */
+async function openDetail(empId, ds){
+  const rec = (window._adminRecords[empId] || {})[ds];
+  if (!rec) return;
+  const meta = STATUS_META[rec.status] || STATUS_META.present;
+  $('mName').textContent = (rec.name || empId) + ' (' + empId + ')';
+  $('mStatus').textContent = meta.label;
+  $('mStatus').className = 'status-chip ' + meta.chip;
+  $('mPhoto').style.display = 'none';
+  $('mDate').textContent = '📅 ' + ds;
+  $('mTime').textContent = '🕐 Marked at ' + (rec.checkInLocal || '—');
+  $('mLoc').innerHTML = rec.location
+    ? `📍 <a href="https://www.google.com/maps?q=${rec.location.lat},${rec.location.lng}" target="_blank">View on Google Maps</a> (±${rec.location.accuracy || '?'}m)`
+    : '📍 Location not available';
+  $('modalBackdrop').classList.remove('hidden');
+
+  /* Photo loaded lazily from attendance_photos */
+  const photo = await getPhoto(empId + '_' + ds);
+  if (photo) {
+    $('mPhoto').src = photo;
+    $('mPhoto').style.display = 'block';
+  }
+}
+function closeModal(){ $('modalBackdrop').classList.add('hidden'); }
+
+/* ═════════════════ Init ═════════════════ */
+if (AdminAuth.isLoggedIn()) {
+  session = AdminAuth.getSession();
+  showApp();
+} else {
+  $('loginView').classList.remove('hidden');
+}
+$('empPass').addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+</script>
+</body>
+</html>
