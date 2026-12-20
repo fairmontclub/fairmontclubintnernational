@@ -1,3 +1,55 @@
+export interface CommitmentPillar {
+  id: "hospitality" | "planning" | "cruises" | "customer-centric";
+  title: string;
+  description: string;
+}
+
+export const BRAND_COMMITMENT: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  ctaHref: string;
+  image: string;
+  imageAlt: string;
+  pillars: CommitmentPillar[];
+} = {
+  eyebrow: "Excellence in Hospitality, Passion for Travel",
+  title: "Fairmont Club International – A Commitment to Exceptional Holidays",
+  description:
+    "At Fairmont Club International, we believe that a perfect holiday is about more than just visiting a destination. It is about exceptional service, effortless travel, and meaningful experiences. Our commitment is to deliver thoughtfully planned holidays, combining premium hospitality, remarkable destinations, and personalised services to make every journey truly rewarding.",
+  ctaLabel: "Plan Your Holiday",
+  ctaHref: "/stays",
+  image: "/images/residence-villa.jpg",
+  imageAlt: "Private cliffside luxury resort terrace overlooking tranquil azure waters",
+  pillars: [
+    {
+      id: "hospitality",
+      title: "Premium Hospitality",
+      description:
+        "Experience carefully selected luxury hotels and resorts that combine elegance, comfort, and exceptional hospitality.",
+    },
+    {
+      id: "planning",
+      title: "Seamless Holiday Planning",
+      description:
+        "Enjoy thoughtfully organised travel experiences designed around your comfort, convenience, and preferences.",
+    },
+    {
+      id: "cruises",
+      title: "Exclusive Cruise Experiences",
+      description:
+        "Explore spectacular destinations while discovering the elegance and excitement of ocean travel.",
+    },
+    {
+      id: "customer-centric",
+      title: "Customer-Centric Approach",
+      description:
+        "Your satisfaction is at the heart of everything we do, with a commitment to quality, transparency, and personalised assistance.",
+    },
+  ],
+};
+
 export interface ExperienceItem {
   id: string;
   pillar: "Culinary" | "Wellness" | "Culture" | "Expedition";

@@ -1,6 +1,7 @@
 import React from "react";
 import { HeroSection } from "@/components/home/HeroSection";
 import { BentoShowcase } from "@/components/home/BentoShowcase";
+import { CommitmentSection } from "@/components/home/CommitmentSection";
 import { DestinationExplorer } from "@/components/home/DestinationExplorer";
 import { NewOpeningsSection } from "@/components/home/NewOpeningsSection";
 import { ResidencesSection } from "@/components/home/ResidencesSection";
@@ -13,6 +14,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <BentoShowcase />
+      <CommitmentSection />
       <DestinationExplorer />
       <NewOpeningsSection />
       <ResidencesSection />
