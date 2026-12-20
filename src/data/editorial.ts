@@ -50,6 +50,35 @@ export const BRAND_COMMITMENT: {
   ],
 };
 
+export const ABOUT_FAIRMONT = {
+  eyebrow: "About Us",
+  title: "About Fairmont Club International",
+  unitLine: "(A Unit of Accor Club and Fivestar Alliance Private Limited)",
+  paragraphs: [
+    "Fairmont Club International, (A Unit of Accor Club and Fivestar Alliance Private Limited), is a luxury holiday planning and lifestyle hospitality company dedicated to creating exceptional travel experiences for individuals, couples, and families across the world.",
+    "With a vision to redefine modern vacationing, we bring together the elegance of premium hotels, luxurious resorts, spectacular cruise experiences, and carefully curated domestic and international holidays. Our philosophy is built on the foundation of trust, transparency, reliability, and exceptional customer service.",
+    "As a company operating in the leisure, travel, and hospitality sector, we aim to make luxury holidays more accessible through thoughtfully designed vacation programmes and personalised travel solutions. Whether it is a relaxing beachside escape, a breathtaking mountain retreat, an international adventure, or an unforgettable luxury cruise, we strive to make every journey seamless, comfortable, and extraordinary.",
+    "At Fairmont Club International, we believe that our people are the foundation of our success. Our commitment to professionalism, teamwork, innovation, and customer satisfaction drives us to build lasting relationships with our valued members and guests.",
+    "From destination selection and premium accommodation to personalised holiday planning and travel assistance, our approach is focused on delivering convenience, comfort, and peace of mind throughout your journey.",
+    "Our ambition is to set new standards in leisure and lifestyle hospitality, where luxury meets affordability, and every holiday becomes a cherished memory.",
+  ],
+  differentiatorsHeading: "What Makes Us Different",
+  differentiators: [
+    "Premium hotels, luxury resorts and cruise experiences.",
+    "Handpicked domestic and international holiday destinations.",
+    "Luxury travel experiences with exceptional value.",
+    "Seamless booking and personalised holiday planning.",
+    "Comfortable, safe and memorable family vacations.",
+    "Discover exquisite cuisines and diverse cultures.",
+    "Dedicated customer service and travel assistance.",
+    "Commitment to quality, transparency and customer satisfaction.",
+  ],
+  closingLine:
+    "Fairmont Club International — Where Luxury Meets Leisure, and Every Journey Becomes a Lifetime Memory.",
+  image: "/images/dest-udaipur.jpg",
+  imageAlt: "Lakeside heritage architecture reflecting golden twilight waters",
+} as const;
+
 export interface ExperienceItem {
   id: string;
   pillar: "Culinary" | "Wellness" | "Culture" | "Expedition";

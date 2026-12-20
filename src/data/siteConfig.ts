@@ -34,7 +34,7 @@ export const SITE_BRAND = {
   name: "FAIRMONT CLUB",
   subtitle: "INTERNATIONAL",
   fullName: "Fairmont Club International",
-  legalName: "Fairmont Club International",
+  legalName: "Fairmont Club International (A Unit of Accor Club and Fivestar Alliance Private Limited)",
   tagline:
     "Curated global holidays, private club privileges, resort arrangements, and bespoke voyages.",
   // Client-supplied corporate contact details remain pending confirmation.
@@ -199,6 +199,11 @@ export const PRIMARY_NAV: NavItem[] = [
     },
   },
   {
+    id: "about",
+    label: "About Us",
+    href: "/about",
+  },
+  {
     id: "offers",
     label: "Offers",
     href: "/offers",
@@ -214,6 +219,7 @@ export const FOOTER_COLUMNS = [
   {
     title: "Fairmont Club",
     links: [
+      { label: "About Us", href: "/about" },
       { label: "Editorial Journal", href: "/journal" },
       { label: "New Openings", href: "/destinations" },
       { label: "Architecture & Craft", href: "/journal/architecture-of-stillness" },
