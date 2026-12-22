@@ -111,3 +111,200 @@ export function getConnectedCityCount(hotel: CatalogHotel): number {
           h.filterCountry.toLowerCase() === hotel.filterCountry.toLowerCase()))
   ).length;
 }
+
+export type DestinationSetting =
+  | "Coastal Sanctuary"
+  | "Hill & Alpine Retreat"
+  | "Heritage & Palace"
+  | "Wildlife & Nature"
+  | "Urban Luxury & Business";
+
+export type CatalogTheme =
+  | "family"
+  | "honeymoon"
+  | "coastal"
+  | "hill-station"
+  | "safari"
+  | "urban"
+  | "cruise"
+  | "wellness";
+
+const COASTAL_LOCATIONS = new Set([
+  "goa",
+  "alibaug",
+  "daman",
+  "dapoli",
+  "mauritius",
+  "indonesia",
+  "philippines",
+  "da nang",
+  "colombo",
+  "greece",
+]);
+
+const HILL_LOCATIONS = new Set([
+  "shimla",
+  "mussoorie",
+  "nainital",
+  "mahabaleshwar",
+  "panchgani",
+  "lonavala",
+  "matheran",
+  "igatpuri",
+  "karjat",
+  "khopoli",
+  "saputara",
+  "ranikhet",
+  "harsil",
+  "rudraprayag",
+  "rishikesh",
+  "haridwar",
+  "uttarkashi",
+  "katra",
+  "kandy",
+  "nepal",
+  "new zealand",
+]);
+
+const WILDLIFE_LOCATIONS = new Set([
+  "gir national park",
+  "tadoba national park",
+  "south africa",
+]);
+
+const HERITAGE_LOCATIONS = new Set([
+  "agra",
+  "jaipur",
+  "udaipur",
+  "neemrana",
+  "tijara",
+  "amritsar",
+  "aurangabad",
+  "chhatrapati sambhajinagar",
+  "dwarka",
+  "somnath",
+  "vrindavan",
+  "egypt",
+  "cambodia",
+]);
+
+const CRUISE_GATEWAYS = new Set([
+  "goa",
+  "mumbai",
+  "colombo",
+  "dubai",
+  "uae",
+  "greece",
+  "mauritius",
+  "australia",
+  "amsterdam",
+  "indonesia",
+  "philippines",
+  "thailand",
+  "da nang",
+  "ho chi minh",
+  "vietnam",
+]);
+
+export function getHotelSetting(hotel: CatalogHotel): DestinationSetting {
+  const cityKey = (hotel.city || hotel.country || "").toLowerCase();
+  const fcKey = (hotel.filterCountry || "").toLowerCase();
+  const txt = `${hotel.name} ${hotel.excerpt}`.toLowerCase();
+
+  if (
+    WILDLIFE_LOCATIONS.has(cityKey) ||
+    WILDLIFE_LOCATIONS.has(fcKey) ||
+    /\b(safari|wildlife|jungle|tiger reserve|national park)\b/.test(txt)
+  ) {
+    return "Wildlife & Nature";
+  }
+
+  if (
+    COASTAL_LOCATIONS.has(cityKey) ||
+    COASTAL_LOCATIONS.has(fcKey) ||
+    /\b(beach|beachfront|island|coast|coastal|seaside|ocean|lagoon)\b/.test(txt) ||
+    hotel.amenities.some((a) => a.toLowerCase().includes("beach"))
+  ) {
+    return "Coastal Sanctuary";
+  }
+
+  if (
+    HILL_LOCATIONS.has(cityKey) ||
+    HILL_LOCATIONS.has(fcKey) ||
+    /\b(hill station|hills|mountain|valley|himalaya|alpine|ghats)\b/.test(txt)
+  ) {
+    return "Hill & Alpine Retreat";
+  }
+
+  if (
+    HERITAGE_LOCATIONS.has(cityKey) ||
+    HERITAGE_LOCATIONS.has(fcKey) ||
+    /\b(palace|heritage|haveli|mahal|fort|royal|historic|ancient)\b/.test(txt)
+  ) {
+    return "Heritage & Palace";
+  }
+
+  return "Urban Luxury & Business";
+}
+
+export function getHotelRegionGroup(hotel: CatalogHotel): string {
+  return hotel.scope === "domestic" ? "India" : hotel.continent || "International";
+}
+
+export function getHotelCityLabel(hotel: CatalogHotel): string {
+  return hotel.scope === "domestic"
+    ? hotel.city
+    : hotel.filterCountry || hotel.country;
+}
+
+export function getHotelThemes(hotel: CatalogHotel): CatalogTheme[] {
+  const themes = new Set<CatalogTheme>(["family"]);
+  const setting = getHotelSetting(hotel);
+  const cityKey = getHotelCityLabel(hotel).toLowerCase();
+  const txt = `${hotel.name} ${hotel.excerpt}`.toLowerCase();
+  const amenitiesLower = hotel.amenities.map((a) => a.toLowerCase());
+
+  if (setting === "Coastal Sanctuary") {
+    themes.add("coastal");
+    themes.add("honeymoon");
+  }
+  if (setting === "Hill & Alpine Retreat") {
+    themes.add("hill-station");
+    themes.add("honeymoon");
+  }
+  if (setting === "Heritage & Palace") {
+    themes.add("urban");
+    themes.add("honeymoon");
+  }
+  if (setting === "Wildlife & Nature") {
+    themes.add("safari");
+  }
+  if (setting === "Urban Luxury & Business") {
+    themes.add("urban");
+  }
+  if (CRUISE_GATEWAYS.has(cityKey) || /\b(cruise|harbour|harbor|marina|port)\b/.test(txt)) {
+    themes.add("cruise");
+  }
+  if (
+    amenitiesLower.includes("spa") ||
+    /\b(spa|wellness|ayurveda|retreat|thermal|yoga)\b/.test(txt)
+  ) {
+    themes.add("wellness");
+  }
+  if (/\b(honeymoon|romantic|couple|private villa)\b/.test(txt)) {
+    themes.add("honeymoon");
+  }
+
+  return Array.from(themes);
+}
+
+export function getNormalizedAmenities(hotel: CatalogHotel): string[] {
+  const set = new Set<string>();
+  for (const a of hotel.amenities) {
+    const low = a.toLowerCase();
+    if (low === "pool" || low === "swimming pool") set.add("Swimming pool");
+    else if (low === "wifi") set.add("Wifi");
+    else set.add(a);
+  }
+  return Array.from(set);
+}

@@ -37,12 +37,32 @@ export function DestinationExplorer() {
   const [savedSlugs, setSavedSlugs] = useState<Record<string, boolean>>({});
   const railRef = useRef<HTMLDivElement>(null);
 
+  const categoryCounts = useMemo(() => {
+    const map: Record<string, number> = { All: 0 };
+    for (const c of CATEGORIES) {
+      map[c] = PROPERTIES.filter((p) => {
+        const rOk = selectedRegion === "All" || p.region === selectedRegion;
+        const cOk = c === "All" || p.category === c;
+        return rOk && cOk;
+      }).length;
+    }
+    return map;
+  }, [selectedRegion]);
+
   const filtered = useMemo(() => {
     return PROPERTIES.filter((p) => {
       const rOk = selectedRegion === "All" || p.region === selectedRegion;
       const cOk = selectedCategory === "All" || p.category === selectedCategory;
       return rOk && cOk;
     });
+  }, [selectedRegion, selectedCategory]);
+
+  const allDestinationsHref = useMemo(() => {
+    const params = new URLSearchParams();
+    if (selectedRegion !== "All") params.set("region", selectedRegion);
+    if (selectedCategory !== "All") params.set("setting", selectedCategory);
+    const qs = params.toString();
+    return qs ? `/destinations?${qs}` : "/destinations";
   }, [selectedRegion, selectedCategory]);
 
   const scrollRail = (direction: "prev" | "next") => {
@@ -85,7 +105,16 @@ export function DestinationExplorer() {
               id="explorer-region"
               value={selectedRegion}
               onChange={(e) => {
-                setSelectedRegion(e.target.value as "All" | Region);
+                const nextRegion = e.target.value as "All" | Region;
+                setSelectedRegion(nextRegion);
+                if (selectedCategory !== "All") {
+                  const hasMatch = PROPERTIES.some(
+                    (p) =>
+                      (nextRegion === "All" || p.region === nextRegion) &&
+                      p.category === selectedCategory
+                  );
+                  if (!hasMatch) setSelectedCategory("All");
+                }
                 railRef.current?.scrollTo({ left: 0, behavior: "smooth" });
               }}
               className="w-full border-b border-[#0f0f0f] bg-transparent py-2.5 text-sm text-[#0f0f0f] focus:outline-none cursor-pointer"
@@ -114,20 +143,23 @@ export function DestinationExplorer() {
               }}
               className="w-full border-b border-[#0f0f0f] bg-transparent py-2.5 text-sm text-[#0f0f0f] focus:outline-none cursor-pointer"
             >
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {c === "All" ? "All Sanctuaries" : c}
-                </option>
-              ))}
+              {CATEGORIES.map((c) => {
+                const count = categoryCounts[c] ?? 0;
+                return (
+                  <option key={c} value={c} disabled={c !== "All" && count === 0}>
+                    {c === "All" ? `All Sanctuaries (${count})` : `${c} (${count})`}
+                  </option>
+                );
+              })}
             </select>
           </div>
 
           <div className="sm:col-span-4 flex items-center justify-between sm:justify-end gap-4">
             <Link
-              href="/destinations"
+              href={allDestinationsHref}
               className="btn-luxury-outline w-full sm:w-auto px-7 py-3.5 text-center whitespace-nowrap"
             >
-              View All Sanctuaries
+              View All Destinations (179)
             </Link>
           </div>
         </div>

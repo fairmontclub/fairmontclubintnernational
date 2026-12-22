@@ -15,8 +15,11 @@ export default async function DestinationsPage({
   searchParams: Promise<{
     scope?: string;
     region?: string;
+    city?: string;
     theme?: string;
     setting?: string;
+    q?: string;
+    amenity?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -24,12 +27,12 @@ export default async function DestinationsPage({
   return (
     <div className="pt-28 lg:pt-36 bg-white">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-12">
-        <p className="eyebrow text-[#8e795e] mb-4">Global Collection</p>
-        <h1 className="display-serif-upper text-4xl sm:text-5xl lg:text-6xl text-[#0f0f0f] max-w-3xl mb-5">
-          Sanctuaries Defined by Landscape &amp; Stillness
+        <p className="eyebrow text-[#8e795e] mb-4">Global Collection · 179 Partner Properties</p>
+        <h1 className="display-serif-upper text-4xl sm:text-5xl lg:text-6xl text-[#0f0f0f] max-w-4xl mb-5">
+          All Domestic &amp; International Destinations
         </h1>
         <p className="text-base text-[#555555] max-w-2xl leading-relaxed mb-8">
-          Browse our illustrative domestic and international destination guides across heritage cities, coastal sanctuaries, mountain retreats, and island atolls.
+          Explore all 179 partner hotels and resorts across 46 Indian cities and 27 international destinations across 6 continents — dynamically linked by scope, region, city, travel theme, setting, and amenities.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
@@ -78,8 +81,11 @@ export default async function DestinationsPage({
       <DestinationsDirectory
         initialScope={params.scope}
         initialRegion={params.region}
+        initialCity={params.city}
         initialTheme={params.theme}
         initialSetting={params.setting}
+        initialQuery={params.q}
+        initialAmenity={params.amenity}
       />
     </div>
   );
