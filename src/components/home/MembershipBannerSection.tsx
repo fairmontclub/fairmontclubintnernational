@@ -1,0 +1,52 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { MEMBERSHIP_BANNER } from "@/data/membershipCatalog";
+import "@/components/membership/membership-fern.css";
+
+export function MembershipBannerSection() {
+  return (
+    <section className="fm-home-banner" aria-label="Membership Plans Overview">
+      <div className="fm-home-banner-wrap">
+        <div className="fm-deal-banner">
+          <div className="fm-deal-left">
+            <div className="fm-deal-deco" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="white">
+                <circle cx="100" cy="100" r="95" stroke="white" strokeWidth="2" fill="none" />
+                <circle cx="100" cy="100" r="70" stroke="white" strokeWidth="1" fill="none" />
+                <circle cx="100" cy="100" r="45" stroke="white" strokeWidth="1" fill="none" />
+                <polygon points="100,5 107,95 100,100 93,95" fill="white" opacity="0.8" />
+                <polygon points="100,195 107,105 100,100 93,105" fill="white" opacity="0.5" />
+                <polygon points="5,100 95,107 100,100 95,93" fill="white" opacity="0.5" />
+                <polygon points="195,100 105,107 100,100 105,93" fill="white" opacity="0.8" />
+              </svg>
+            </div>
+
+            <span className="fm-deal-sub">{MEMBERSHIP_BANNER.subtitle}</span>
+            <h2 className="fm-deal-heading">{MEMBERSHIP_BANNER.heading}</h2>
+            <Link href={MEMBERSHIP_BANNER.ctaHref} className="fm-deal-btn">
+              {MEMBERSHIP_BANNER.ctaLabel}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </div>
+
+          <div className="fm-deal-right">
+            <img
+              src={MEMBERSHIP_BANNER.image}
+              alt="Scenic horizon highlighting global holiday membership access"
+              loading="lazy"
+            />
+            <div className="fm-deal-script-overlay">
+              <div className="fm-deal-script-line">{MEMBERSHIP_BANNER.scriptLine1}</div>
+              <div className="fm-deal-script-line">{MEMBERSHIP_BANNER.scriptLine2}</div>
+              <div className="fm-deal-script-underline" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

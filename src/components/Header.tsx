@@ -6,6 +6,8 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowRight,
+  Building2,
+  ChevronDown,
   ChevronRight,
   Compass,
   Globe,
@@ -17,6 +19,10 @@ import {
 import { BrandMark } from "./BrandMark";
 import { CURRENCIES, PRIMARY_NAV, NavItem, SITE_BRAND } from "@/data/siteConfig";
 import { PROPERTIES, Region } from "@/data/properties";
+import {
+  ALL_CATALOG_HOTELS,
+  getHotelDetailHref,
+} from "@/data/destinationsCatalog";
 import { JOURNAL_ARTICLES } from "@/data/editorial";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 
@@ -30,13 +36,26 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [finderOpen, setFinderOpen] = useState(false);
   const [expandedNavId, setExpandedNavId] = useState<string | null>("hotels");
-  const [selectedCurrency, setSelectedCurrency] = useState<string>("USD");
+  const [selectedCurrency, setSelectedCurrency] = useState<string>("INR");
   const [currencyOpen, setCurrencyOpen] = useState(false);
+  const [destDropdownOpen, setDestDropdownOpen] = useState(false);
 
   const menuDialogRef = useRef<HTMLDivElement>(null);
   const finderDialogRef = useRef<HTMLDivElement>(null);
+  const destDropdownRef = useRef<HTMLDivElement>(null);
   useFocusTrap(menuDialogRef, menuOpen);
   useFocusTrap(finderDialogRef, finderOpen);
+
+  useEffect(() => {
+    if (!destDropdownOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (destDropdownRef.current && !destDropdownRef.current.contains(e.target as Node)) {
+        setDestDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [destDropdownOpen]);
 
   // Discovery / Search state
   const [query, setQuery] = useState("");
@@ -56,6 +75,7 @@ export function Header() {
     setMenuOpen(false);
     setFinderOpen(false);
     setCurrencyOpen(false);
+    setDestDropdownOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -64,6 +84,7 @@ export function Header() {
         setMenuOpen(false);
         setFinderOpen(false);
         setCurrencyOpen(false);
+        setDestDropdownOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -112,6 +133,21 @@ export function Header() {
     });
   }, [query, regionFilter]);
 
+  const filteredCatalogHotels = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return ALL_CATALOG_HOTELS.filter((h) => {
+      if (regionFilter === "India" && h.scope !== "domestic") return false;
+      if (regionFilter === "Europe" && h.continent !== "Europe") return false;
+      if (regionFilter === "Asia-Pacific" && h.continent !== "Asia" && h.continent !== "Oceania") return false;
+      if (regionFilter === "Middle East & Africa" && h.continent !== "Middle East" && h.continent !== "Africa") return false;
+      if (regionFilter === "Americas" && h.continent !== "America") return false;
+      if (!q) return true;
+      return `${h.name} ${h.city} ${h.state} ${h.country} ${h.location}`
+        .toLowerCase()
+        .includes(q);
+    }).slice(0, 9);
+  }, [query, regionFilter]);
+
   const handleGoToStays = (slug?: string) => {
     const params = new URLSearchParams();
     if (slug) params.set("destination", slug);
@@ -139,13 +175,80 @@ export function Header() {
         </header>
       ) : !isSafari ? (
         <header className="fixed top-0 left-0 right-0 z-30 h-20 bg-white/95 backdrop-blur-md border-b border-[#e5e2dc]">
-          <div className="max-w-[1440px] mx-auto h-full px-5 sm:px-8 lg:px-12 flex items-center justify-between">
-            <Link
-              href="/"
-              className="text-[10px] uppercase tracking-[0.22em] text-[#6b6b6b] hover:text-[#0f0f0f] transition-colors hidden sm:inline-block"
-            >
-              Club Home
-            </Link>
+          <div className="max-w-[1440px] mx-auto h-full px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-2 sm:gap-4">
+            <div className="hidden sm:flex items-center gap-3 md:gap-6">
+              <Link
+                href="/"
+                className="text-[10px] uppercase tracking-[0.22em] text-[#6b6b6b] hover:text-[#0f0f0f] transition-colors"
+              >
+                Club Home
+              </Link>
+
+              {/* Destinations Dropdown (India / Domestic & International) */}
+              <div
+                ref={destDropdownRef}
+                className="relative"
+                onMouseEnter={() => setDestDropdownOpen(true)}
+                onMouseLeave={() => setDestDropdownOpen(false)}
+              >
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    if (e.detail === 0) {
+                      setDestDropdownOpen((v) => !v);
+                    } else {
+                      setDestDropdownOpen(true);
+                    }
+                  }}
+                  aria-expanded={destDropdownOpen}
+                  aria-haspopup="menu"
+                  className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#0f0f0f] hover:opacity-70 transition-opacity cursor-pointer py-2"
+                >
+                  <span>Destinations</span>
+                  <ChevronDown className="w-3.5 h-3.5" />
+                </button>
+
+                {destDropdownOpen && (
+                  <div
+                    role="menu"
+                    className="absolute left-0 top-full w-60 bg-white border border-[#e5e2dc] shadow-xl py-2 z-50"
+                  >
+                    <Link
+                      href="/india"
+                      role="menuitem"
+                      onClick={() => setDestDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-xs font-medium text-[#0f0f0f] hover:bg-[#f7f8fa] transition-colors"
+                    >
+                      <Building2 className="w-4 h-4 text-[#041126] shrink-0" />
+                      <div>
+                        <span className="block font-semibold">India / Domestic</span>
+                        <span className="text-[10px] text-[#6b6b6b]">102 Hotels · 46 Cities</span>
+                      </div>
+                    </Link>
+                    <Link
+                      href="/international"
+                      role="menuitem"
+                      onClick={() => setDestDropdownOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-xs font-medium text-[#0f0f0f] hover:bg-[#f7f8fa] transition-colors border-t border-[#f1efe9]"
+                    >
+                      <Globe className="w-4 h-4 text-[#041126] shrink-0" />
+                      <div>
+                        <span className="block font-semibold">International</span>
+                        <span className="text-[10px] text-[#6b6b6b]">77 Hotels · 27 Countries</span>
+                      </div>
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              <Link
+                href="/membership"
+                className="text-[10px] uppercase tracking-[0.22em] text-[#6b6b6b] hover:text-[#0f0f0f] transition-colors"
+              >
+                Membership
+              </Link>
+            </div>
+
             <Link href="/" aria-label="Fairmont Club International Home" className="mx-auto sm:mx-0">
               <BrandMark />
             </Link>
@@ -162,7 +265,7 @@ export function Header() {
 
       {/* Signature Floating Pill Dock (full-width bottom bar on mobile, floating pill on sm+) */}
       <div className="fixed bottom-0 inset-x-0 sm:bottom-6 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40">
-        <div className="flex items-center justify-between sm:justify-center gap-1.5 sm:rounded-full bg-[#161818]/94 sm:bg-[#161818]/78 backdrop-blur-md border-t sm:border border-white/15 px-2.5 pt-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] sm:p-1.5 shadow-[0_-8px_30px_rgba(0,0,0,0.28)] sm:shadow-[0_14px_40px_rgba(0,0,0,0.38)] transition-all duration-500">
+        <div className="flex items-center justify-between sm:justify-center gap-1 sm:gap-1.5 sm:rounded-full bg-[#161818]/94 sm:bg-[#161818]/78 backdrop-blur-md border-t sm:border border-white/15 px-2 pt-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] sm:p-1.5 shadow-[0_-8px_30px_rgba(0,0,0,0.28)] sm:shadow-[0_14px_40px_rgba(0,0,0,0.38)] transition-all duration-500">
           <button
             type="button"
             onClick={() => {
@@ -170,7 +273,7 @@ export function Header() {
               setFinderOpen(false);
             }}
             aria-label="Open navigation menu"
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2.5 rounded-full px-2.5 sm:px-5 py-2.5 text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.22em] text-white bg-white/[0.04] border border-white/25 hover:bg-white/15 transition-colors cursor-pointer whitespace-nowrap"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-2.5 rounded-full px-2 sm:px-5 py-2.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.22em] text-white bg-white/[0.04] border border-white/25 hover:bg-white/15 transition-colors cursor-pointer whitespace-nowrap"
           >
             <Menu className="w-3.5 h-3.5 shrink-0" />
             <span>Menu</span>
@@ -179,7 +282,7 @@ export function Header() {
           <Link
             href="/safari"
             aria-label="Explore Wildlife Safari"
-            className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full px-2.5 sm:px-4 py-2.5 text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.22em] border transition-colors whitespace-nowrap ${
+            className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-2 rounded-full px-2 sm:px-4 py-2.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.22em] border transition-colors whitespace-nowrap ${
               isSafari
                 ? "bg-[#A8714F] text-white border-[#C79A73]/60"
                 : "text-[#f2d6be] bg-[#A8714F]/22 border-[#C79A73]/35 hover:bg-[#A8714F] hover:text-white"
@@ -197,7 +300,7 @@ export function Header() {
                 setMenuOpen(false);
               }}
               aria-label="Find my stay or voyage"
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full px-2.5 sm:px-5 py-2.5 text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.22em] text-white bg-white/[0.12] border border-white/15 hover:bg-white hover:text-black transition-colors cursor-pointer whitespace-nowrap"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-2 rounded-full px-2 sm:px-5 py-2.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.22em] text-white bg-white/[0.12] border border-white/15 hover:bg-white hover:text-black transition-colors cursor-pointer whitespace-nowrap"
             >
               <Search className="w-3.5 h-3.5 shrink-0" />
               <span>Find My Stay</span>
@@ -218,28 +321,28 @@ export function Header() {
           className="fixed inset-0 z-[600] bg-[#0d100f]/96 backdrop-blur-xl text-white overflow-y-auto overscroll-contain animate-overlay-in flex flex-col justify-between focus:outline-none"
         >
           {/* Overlay Top Bar */}
-          <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 pt-7 pb-6 flex items-center justify-between gap-4">
+          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-10 lg:px-14 pt-5 sm:pt-7 pb-4 sm:pb-6 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close navigation menu"
-              className="w-11 h-11 flex items-center justify-center text-white/85 hover:text-white transition-colors cursor-pointer"
+              className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center text-white/85 hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-6 h-6 stroke-[1.25]" />
             </button>
 
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-3 min-w-0">
               <a
                 href="/admin-login"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-full border border-white/30 px-3.5 sm:px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.18em] text-white/90 hover:bg-white/15 transition-colors whitespace-nowrap"
+                className="rounded-full border border-white/30 px-2.5 sm:px-5 py-2 sm:py-2.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.18em] text-white/90 hover:bg-white/15 transition-colors whitespace-nowrap"
               >
                 Office CRM
               </a>
               <a
                 href="/member/login"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-full border border-[#8e795e]/70 px-4 sm:px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#e4d5bd] hover:bg-[#8e795e] hover:text-white transition-colors whitespace-nowrap"
+                className="rounded-full border border-[#8e795e]/70 px-2.5 sm:px-5 py-2 sm:py-2.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.2em] text-[#e4d5bd] hover:bg-[#8e795e] hover:text-white transition-colors whitespace-nowrap"
               >
                 Member Login
               </a>
@@ -256,7 +359,7 @@ export function Header() {
                   setMenuOpen(false);
                   setFinderOpen(true);
                 }}
-                className="rounded-full bg-white text-[#0d100f] px-5 sm:px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] hover:bg-[#e5e2dc] transition-colors cursor-pointer whitespace-nowrap"
+                className="rounded-full bg-white text-[#0d100f] px-3 sm:px-6 py-2 sm:py-2.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.22em] hover:bg-[#e5e2dc] transition-colors cursor-pointer whitespace-nowrap"
               >
                 Stay Finder
               </button>
@@ -264,7 +367,7 @@ export function Header() {
           </div>
 
           {/* Overlay Center 2-Column Content */}
-          <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 py-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center flex-1">
+          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-10 lg:px-14 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center flex-1">
             {/* Left Primary Navigation List */}
             <nav
               aria-label="Full screen menu"
@@ -449,8 +552,8 @@ export function Header() {
           </div>
 
           {/* Overlay Bottom Utility Strip */}
-          <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 pb-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-white/80">
-            <div className="flex items-center gap-6">
+          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-10 lg:px-14 pb-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.2em] text-white/80">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
               <button
                 type="button"
                 onClick={() => {
@@ -521,21 +624,23 @@ export function Header() {
           data-lenis-prevent
           className="fixed inset-0 z-[600] bg-white text-[#0f0f0f] overflow-y-auto overscroll-contain animate-overlay-in focus:outline-none"
         >
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-8">
-            <div className="flex items-center justify-between pb-6 border-b border-[#e5e2dc]">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 pb-6 border-b border-[#e5e2dc]">
               <button
                 type="button"
                 onClick={() => setFinderOpen(false)}
                 aria-label="Close stay finder"
-                className="w-10 h-10 flex items-center justify-center hover:opacity-60 transition-opacity cursor-pointer"
+                className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center hover:opacity-60 transition-opacity cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
-              <BrandMark />
+              <div className="hidden min-[400px]:block">
+                <BrandMark />
+              </div>
               <button
                 type="button"
                 onClick={() => handleGoToStays()}
-                className="btn-luxury-dark py-2.5 px-5 cursor-pointer"
+                className="btn-luxury-dark py-2 px-3.5 sm:py-2.5 sm:px-5 text-[9px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.22em] cursor-pointer whitespace-nowrap"
               >
                 Full Availability
               </button>
@@ -624,8 +729,26 @@ export function Header() {
               </div>
             </div>
 
-            <div className="py-6 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#666666]">
-              <span>{filteredFinder.length} Sanctuaries Available</span>
+            <div className="py-6 flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-[#666666]">
+              <div className="flex flex-wrap items-center gap-4">
+                <span>
+                  {filteredFinder.length} Sanctuaries &amp; {ALL_CATALOG_HOTELS.length} Partner Hotels
+                </span>
+                <Link
+                  href="/india"
+                  onClick={() => setFinderOpen(false)}
+                  className="text-[#0f0f0f] border-b border-[#0f0f0f] pb-0.5 hover:opacity-70"
+                >
+                  India / Domestic (102)
+                </Link>
+                <Link
+                  href="/international"
+                  onClick={() => setFinderOpen(false)}
+                  className="text-[#0f0f0f] border-b border-[#0f0f0f] pb-0.5 hover:opacity-70"
+                >
+                  International (77)
+                </Link>
+              </div>
               <button
                 type="button"
                 onClick={() => {
@@ -637,6 +760,43 @@ export function Header() {
                 Reset Filters
               </button>
             </div>
+
+            {filteredCatalogHotels.length > 0 && (
+              <div className="pb-10">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-[#8e795e] mb-4">
+                  Partner Hotels &amp; Resorts Directory Matches
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {filteredCatalogHotels.map((hotel) => (
+                    <Link
+                      key={hotel.slug}
+                      href={getHotelDetailHref(hotel)}
+                      onClick={() => setFinderOpen(false)}
+                      className="group flex items-center gap-4 border border-[#ece9e4] bg-[#f8f7f5] p-3 hover:border-[#0f0f0f] transition-colors"
+                    >
+                      <div className="relative w-20 h-20 shrink-0 overflow-hidden bg-[#e5e2dc]">
+                        <img
+                          src={hotel.primaryImage}
+                          alt={hotel.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[9px] uppercase tracking-[0.18em] text-[#666666] truncate">
+                          {hotel.location}
+                        </p>
+                        <p className="font-serif text-lg text-[#0f0f0f] leading-snug line-clamp-1">
+                          {hotel.name}
+                        </p>
+                        <p className="text-[10px] uppercase tracking-[0.16em] text-[#8e795e] mt-1 inline-flex items-center gap-1">
+                          View Detail <ArrowRight className="w-3 h-3" />
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-12">
               {filteredFinder.map((prop) => (

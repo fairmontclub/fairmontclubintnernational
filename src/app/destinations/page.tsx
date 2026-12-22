@@ -32,12 +32,45 @@ export default async function DestinationsPage({
           Browse our illustrative domestic and international destination guides across heritage cities, coastal sanctuaries, mountain retreats, and island atolls.
         </p>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <Link href="/destinations/domestic" className="btn-luxury-outline py-3 px-6">
-            Domestic Destinations (India)
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+          <Link
+            href="/india"
+            className="group border border-[#e5e2dc] bg-[#f8f7f5] p-8 hover:border-[#0f0f0f] transition-colors flex flex-col justify-between"
+          >
+            <div>
+              <p className="eyebrow text-[#8e795e] mb-2">
+                102 Hotels · 46 Cities
+              </p>
+              <h2 className="font-serif text-3xl font-light text-[#0f0f0f] mb-2">
+                India / Domestic Hotels &amp; Resorts
+              </h2>
+              <p className="text-sm text-[#555555] leading-relaxed mb-6">
+                Explore all 102 partner properties city by city across 46 Indian destinations with interactive city filters, sorting, galleries, and dedicated detail pages.
+              </p>
+            </div>
+            <span className="btn-luxury-dark self-start">
+              Browse Domestic Portfolio
+            </span>
           </Link>
-          <Link href="/destinations/international" className="btn-luxury-dark py-3 px-6">
-            International Destinations
+
+          <Link
+            href="/international"
+            className="group border border-[#0f0f0f] bg-[#041126] text-white p-8 hover:bg-[#0b2447] transition-colors flex flex-col justify-between"
+          >
+            <div>
+              <p className="eyebrow text-white/70 mb-2">
+                77 Hotels · 27 Countries · 6 Continents
+              </p>
+              <h2 className="font-serif text-3xl font-light text-white mb-2">
+                International Hotels &amp; Resorts
+              </h2>
+              <p className="text-sm text-white/75 leading-relaxed mb-6">
+                Browse all 77 global resorts and city hotels filtered by continent and country across Asia, Europe, America, Africa, Oceania, and the Middle East.
+              </p>
+            </div>
+            <span className="btn-luxury-light self-start">
+              Browse International Portfolio
+            </span>
           </Link>
         </div>
       </div>

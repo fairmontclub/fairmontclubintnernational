@@ -45,7 +45,6 @@ export const SITE_BRAND = {
 };
 
 export const CURRENCIES = [
-  { code: "USD", symbol: "$", label: "USD — US Dollar" },
   { code: "INR", symbol: "₹", label: "INR — Indian Rupee" },
   { code: "EUR", symbol: "€", label: "EUR — Euro" },
   { code: "GBP", symbol: "£", label: "GBP — British Pound" },
@@ -66,32 +65,38 @@ export const PRIMARY_NAV: NavItem[] = [
     href: "/destinations",
     columns: [
       {
-        heading: "By Scope & Region",
+        heading: "Browse By Scope",
         links: [
-          { label: "Domestic Destinations (India)", href: "/destinations/domestic", description: "Heritage palaces, coastal Goa & Himalayan retreats" },
-          { label: "International Destinations", href: "/destinations/international", description: "Europe, Maldives, Kyoto, Africa & Americas" },
-          { label: "Europe & Mediterranean", href: "/destinations?region=Europe" },
-          { label: "Asia-Pacific", href: "/destinations?region=Asia-Pacific" },
+          {
+            label: "India / Domestic (102 Hotels · 46 Cities)",
+            href: "/india",
+            description: "Explore all 102 partner hotels & resorts across 46 Indian cities",
+          },
+          {
+            label: "International (77 Hotels · 27 Countries)",
+            href: "/international",
+            description: "Explore global resorts across Asia, Europe, America, Africa, Oceania & Middle East",
+          },
+          { label: "All Destinations Hub", href: "/destinations" },
         ],
       },
       {
-        heading: "Featured Sanctuaries",
+        heading: "Popular Cities & Gateways",
         links: [
-          { label: "Udaipur Lake Pichola, India", href: "/destinations/udaipur-lake-pichola" },
-          { label: "South Goa Coast, India", href: "/destinations/goa-south-coast" },
-          { label: "Ravello Cliffside, Italy", href: "/destinations/amalfi-ravello" },
-          { label: "Kyoto Higashiyama, Japan", href: "/destinations/kyoto-higashiyama" },
-          { label: "Noonu Atoll, Maldives", href: "/destinations/maldives-noonu" },
-          { label: "View All Destinations", href: "/destinations" },
+          { label: "Ahmedabad & Gujarat", href: "/india?city[]=Ahmedabad" },
+          { label: "Goa & Coastal Retreats", href: "/india?city[]=Goa" },
+          { label: "Jaipur & Udaipur, Rajasthan", href: "/india?city[]=Jaipur&city[]=Udaipur" },
+          { label: "Bali, Dubai & Thailand", href: "/international?continent=Asia" },
+          { label: "Paris, London & Amsterdam", href: "/international?continent=Europe" },
         ],
       },
     ],
     featured: {
-      eyebrow: "Featured Sanctuary",
-      title: "Fairmont Club Ravello Cliffside",
-      description: "Terraced limestone suites suspended above the Tyrrhenian Sea.",
-      image: "/images/dest-amalfi.jpg",
-      href: "/destinations/amalfi-ravello",
+      eyebrow: "Complete Portfolio",
+      title: "179 Partner Hotels Worldwide",
+      description: "Browse every domestic city and international resort with dedicated property detail pages.",
+      image: "/images/destinations/india-hero.jpg",
+      href: "/india",
     },
   },
   {
@@ -199,6 +204,11 @@ export const PRIMARY_NAV: NavItem[] = [
     },
   },
   {
+    id: "membership",
+    label: "Membership",
+    href: "/membership",
+  },
+  {
     id: "about",
     label: "About Us",
     href: "/about",
@@ -229,9 +239,9 @@ export const FOOTER_COLUMNS = [
   {
     title: "Destinations & Stays",
     links: [
-      { label: "All Destinations", href: "/destinations" },
-      { label: "Domestic Portfolio", href: "/destinations/domestic" },
-      { label: "International Portfolio", href: "/destinations/international" },
+      { label: "India / Domestic (46 Cities)", href: "/india" },
+      { label: "International (27 Countries)", href: "/international" },
+      { label: "All Destinations Hub", href: "/destinations" },
       { label: "Resorts & Properties", href: "/residences" },
     ],
   },
@@ -248,6 +258,7 @@ export const FOOTER_COLUMNS = [
   {
     title: "Client Services",
     links: [
+      { label: "Holiday Membership", href: "/membership" },
       { label: "Member Portal & Login", href: "/member/login" },
       { label: "Staff & CRM Login", href: "/admin-login" },
       { label: "Bespoke Travel Desk", href: "/stays" },
