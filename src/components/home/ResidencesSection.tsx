@@ -30,7 +30,7 @@ const COLLECTIONS: TabCollection[] = [
     description:
       "Floor-to-ceiling openings, cantilevered sea terraces, and residential proportions distinguish every suite across our global sanctuaries—with seamless connecting configurations for families and private gatherings.",
     primaryLink: { label: "Explore Suites", href: "/destinations" },
-    secondaryLink: { label: "Explore Offers", href: "/offers" },
+    secondaryLink: { label: "Explore Membership", href: "/membership" },
     slides: [
       {
         title: "Ravello Cliffside Sea Suite",

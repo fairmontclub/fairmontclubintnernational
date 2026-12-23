@@ -1,0 +1,319 @@
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
+@import "@fontsource/outfit/800.css";
+@import "@fontsource/outfit/900.css";
+@import "@fontsource/great-vibes/400.css";
+
+/* =============================================
+   EXPLORE THE WORLD BANNER
+   ============================================= */
+.fm-explore-banner {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  overflow: clip;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Outfit", var(--font-sans), sans-serif;
+  background: #041126;
+}
+
+.fm-explore-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.fm-explore-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
+
+.fm-explore-top-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.86) 20%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fm-explore-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 17, 38, 0.12) 0%,
+    rgba(4, 17, 38, 0.28) 45%,
+    rgba(4, 17, 38, 0.56) 100%
+  );
+  z-index: 1;
+}
+
+.fm-explore-content {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 130px 24px 120px;
+  width: 100%;
+  max-width: 860px;
+}
+
+.fm-explore-script {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(22px, 2.5vw, 30px);
+  color: rgba(255, 255, 255, 0.94);
+  display: block;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.fm-explore-heading {
+  font-size: clamp(28px, 4.5vw, 54px);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 30px;
+  line-height: 1.18;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.38);
+  letter-spacing: -0.5px;
+}
+
+.fm-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.2s, color 0.25s;
+}
+.fm-explore-btn:hover {
+  background: #ffffff;
+  color: #041126;
+  transform: translateY(-2px);
+}
+.fm-explore-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.fm-explore-watermark {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(38px, 9.2vw, 118px);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.24);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+  user-select: none;
+}
+
+/* =============================================
+   STATS COUNTER STRIP
+   ============================================= */
+.fm-counter-section {
+  width: 100%;
+  background: #ffffff;
+  padding: 56px 40px 60px;
+  font-family: "Outfit", var(--font-sans), sans-serif;
+  position: relative;
+  overflow: clip;
+}
+
+.fm-counter-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.fm-counter-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  position: relative;
+}
+
+.fm-counter-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.fm-counter-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 70px;
+  background: linear-gradient(to bottom, transparent, #e5e5e5, transparent);
+}
+
+.fm-counter-icon {
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease;
+}
+.fm-counter-item:hover .fm-counter-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+.fm-counter-icon svg {
+  width: 60px;
+  height: 60px;
+  color: #041126;
+}
+
+.fm-counter-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.fm-counter-watermark {
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #d4d8df;
+  letter-spacing: -1px;
+  line-height: 1;
+  display: block;
+  margin-bottom: -2px;
+  white-space: nowrap;
+  user-select: none;
+  transition: -webkit-text-stroke-color 0.3s;
+}
+.fm-counter-item:hover .fm-counter-watermark {
+  -webkit-text-stroke-color: #9ca3af;
+}
+
+.fm-counter-label {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1f2937;
+  display: block;
+  white-space: nowrap;
+}
+
+/* =============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================= */
+@media (max-width: 1120px) {
+  .fm-counter-inner {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 0;
+  }
+  .fm-counter-item:nth-child(3)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .fm-counter-section {
+    padding: 48px 24px 52px;
+  }
+  .fm-counter-inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 0;
+  }
+  .fm-counter-item:nth-child(3)::after {
+    display: block;
+  }
+  .fm-counter-item:nth-child(2n)::after {
+    display: none;
+  }
+  .fm-counter-item:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+  .fm-counter-item {
+    padding: 20px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .fm-explore-banner {
+    min-height: 440px;
+  }
+  .fm-explore-content {
+    padding: 96px 18px 84px;
+  }
+  .fm-explore-top-fade {
+    height: 150px;
+  }
+  .fm-explore-watermark {
+    font-size: clamp(28px, 8.2vw, 56px);
+    letter-spacing: 2px;
+    -webkit-text-stroke-width: 1px;
+  }
+}
+
+@media (max-width: 520px) {
+  .fm-counter-section {
+    padding: 36px 14px 40px;
+  }
+  .fm-counter-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fm-counter-item {
+    padding: 14px 10px;
+    gap: 10px;
+  }
+  .fm-counter-icon {
+    width: 46px;
+    height: 46px;
+  }
+  .fm-counter-icon svg {
+    width: 42px;
+    height: 42px;
+  }
+  .fm-counter-watermark {
+    font-size: 28px;
+  }
+  .fm-counter-label {
+    font-size: 12.5px;
+    white-space: normal;
+  }
+  .fm-counter-item::after {
+    display: none;
+  }
+}

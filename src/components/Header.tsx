@@ -21,9 +21,12 @@ import { CURRENCIES, PRIMARY_NAV, NavItem, SITE_BRAND } from "@/data/siteConfig"
 import { PROPERTIES, Region } from "@/data/properties";
 import {
   ALL_CATALOG_HOTELS,
+  DOMESTIC_CITY_COUNT,
+  DOMESTIC_HOTEL_COUNT,
   getHotelDetailHref,
+  INTL_COUNTRY_COUNT,
+  INTL_HOTEL_COUNT,
 } from "@/data/destinationsCatalog";
-import { JOURNAL_ARTICLES } from "@/data/editorial";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 
 export function Header() {
@@ -222,7 +225,9 @@ export function Header() {
                       <Building2 className="w-4 h-4 text-[#041126] shrink-0" />
                       <div>
                         <span className="block font-semibold">India / Domestic</span>
-                        <span className="text-[10px] text-[#6b6b6b]">102 Hotels · 46 Cities</span>
+                        <span className="text-[10px] text-[#6b6b6b]">
+                          {DOMESTIC_HOTEL_COUNT} Hotels · {DOMESTIC_CITY_COUNT} Cities
+                        </span>
                       </div>
                     </Link>
                     <Link
@@ -234,7 +239,9 @@ export function Header() {
                       <Globe className="w-4 h-4 text-[#041126] shrink-0" />
                       <div>
                         <span className="block font-semibold">International</span>
-                        <span className="text-[10px] text-[#6b6b6b]">77 Hotels · 27 Countries</span>
+                        <span className="text-[10px] text-[#6b6b6b]">
+                          {INTL_HOTEL_COUNT} Hotels · {INTL_COUNTRY_COUNT} Countries
+                        </span>
                       </div>
                     </Link>
                   </div>
@@ -483,20 +490,45 @@ export function Header() {
                 ) : (
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.22em] text-white/45 mb-3">
-                      Curated Dispatches
+                      Partner Collections
                     </p>
                     <ul className="space-y-2.5">
-                      {JOURNAL_ARTICLES.slice(0, 3).map((art) => (
-                        <li key={art.slug}>
-                          <Link
-                            href={`/journal/${art.slug}`}
-                            onClick={() => setMenuOpen(false)}
-                            className="text-sm text-white/80 hover:text-white transition-colors block"
-                          >
-                            {art.title}
-                          </Link>
-                        </li>
-                      ))}
+                      <li>
+                        <Link
+                          href="/india"
+                          onClick={() => setMenuOpen(false)}
+                          className="text-sm text-white/80 hover:text-white transition-colors block"
+                        >
+                          India / Domestic ({DOMESTIC_HOTEL_COUNT} Hotels)
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/international"
+                          onClick={() => setMenuOpen(false)}
+                          className="text-sm text-white/80 hover:text-white transition-colors block"
+                        >
+                          International ({INTL_HOTEL_COUNT} Hotels)
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/#partner-associates"
+                          onClick={() => setMenuOpen(false)}
+                          className="text-sm text-white/80 hover:text-white transition-colors block"
+                        >
+                          Partner Associates
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/membership"
+                          onClick={() => setMenuOpen(false)}
+                          className="text-sm text-white/80 hover:text-white transition-colors block"
+                        >
+                          Membership Plans
+                        </Link>
+                      </li>
                     </ul>
                   </div>
                 )}
@@ -739,14 +771,14 @@ export function Header() {
                   onClick={() => setFinderOpen(false)}
                   className="text-[#0f0f0f] border-b border-[#0f0f0f] pb-0.5 hover:opacity-70"
                 >
-                  India / Domestic (102)
+                  India / Domestic ({DOMESTIC_HOTEL_COUNT})
                 </Link>
                 <Link
                   href="/international"
                   onClick={() => setFinderOpen(false)}
                   className="text-[#0f0f0f] border-b border-[#0f0f0f] pb-0.5 hover:opacity-70"
                 >
-                  International (77)
+                  International ({INTL_HOTEL_COUNT})
                 </Link>
               </div>
               <button

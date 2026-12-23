@@ -2724,10 +2724,10 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
                   <Link href="/voyages">Cruises &amp; Private Air</Link>
                 </li>
                 <li>
-                  <Link href="/offers">Seasonal Privileges</Link>
+                  <Link href="/membership">Holiday Membership</Link>
                 </li>
                 <li>
-                  <Link href="/journal">Editorial Journal</Link>
+                  <Link href="/destinations">All Destinations</Link>
                 </li>
               </ul>
             </div>

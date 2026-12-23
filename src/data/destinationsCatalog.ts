@@ -47,6 +47,12 @@ export const INTL_COUNTRIES: string[] = CATALOG.intlCountries;
 export const INTL_CONTINENTS: IntlContinent[] = CATALOG.intlContinents;
 export const ALL_CATALOG_HOTELS: CatalogHotel[] = CATALOG.hotels;
 
+export const DOMESTIC_HOTEL_COUNT = ALL_CATALOG_HOTELS.filter((h) => h.scope === "domestic").length;
+export const DOMESTIC_CITY_COUNT = DOMESTIC_CITIES.length;
+export const INTL_HOTEL_COUNT = ALL_CATALOG_HOTELS.filter((h) => h.scope === "international").length;
+export const INTL_COUNTRY_COUNT = INTL_COUNTRIES.length;
+export const TOTAL_CATALOG_COUNT = ALL_CATALOG_HOTELS.length;
+
 export function getDomesticHotels(): CatalogHotel[] {
   return ALL_CATALOG_HOTELS.filter((h) => h.scope === "domestic");
 }
@@ -130,8 +136,11 @@ export type CatalogTheme =
   | "wellness";
 
 const COASTAL_LOCATIONS = new Set([
+  "alleppey",
   "goa",
   "alibaug",
+  "chennai",
+  "cochin",
   "daman",
   "dapoli",
   "mauritius",
@@ -143,6 +152,11 @@ const COASTAL_LOCATIONS = new Set([
 ]);
 
 const HILL_LOCATIONS = new Set([
+  "auli",
+  "bhimtal",
+  "dalhousie",
+  "darjeeling",
+  "dehradun",
   "shimla",
   "mussoorie",
   "nainital",
@@ -174,6 +188,9 @@ const WILDLIFE_LOCATIONS = new Set([
 
 const HERITAGE_LOCATIONS = new Set([
   "agra",
+  "ajmer",
+  "alwar",
+  "bhopal",
   "jaipur",
   "udaipur",
   "neemrana",

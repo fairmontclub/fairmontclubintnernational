@@ -159,7 +159,7 @@ export function DestinationExplorer() {
               href={allDestinationsHref}
               className="btn-luxury-outline w-full sm:w-auto px-7 py-3.5 text-center whitespace-nowrap"
             >
-              View All Destinations (179)
+              View All Destinations
             </Link>
           </div>
         </div>

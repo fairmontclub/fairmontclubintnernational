@@ -4,11 +4,10 @@ import { BentoShowcase } from "@/components/home/BentoShowcase";
 import { CommitmentSection } from "@/components/home/CommitmentSection";
 import { AboutSection } from "@/components/home/AboutSection";
 import { MembershipBannerSection } from "@/components/home/MembershipBannerSection";
-import { DestinationExplorer } from "@/components/home/DestinationExplorer";
+import { ExploreWorldSection } from "@/components/home/ExploreWorldSection";
+import { PartnerArrangementsSection } from "@/components/home/PartnerArrangementsSection";
 import { NewOpeningsSection } from "@/components/home/NewOpeningsSection";
-import { ResidencesSection } from "@/components/home/ResidencesSection";
 import { ExperiencesCarousel } from "@/components/home/ExperiencesCarousel";
-import { EditorialJournal } from "@/components/home/EditorialJournal";
 import { ConciergeBanner } from "@/components/home/ConciergeBanner";
 
 export default function HomePage() {
@@ -19,11 +18,10 @@ export default function HomePage() {
       <CommitmentSection />
       <AboutSection />
       <MembershipBannerSection />
-      <DestinationExplorer />
+      <ExploreWorldSection />
       <NewOpeningsSection />
-      <ResidencesSection />
       <ExperiencesCarousel />
-      <EditorialJournal />
+      <PartnerArrangementsSection />
       <ConciergeBanner />
     </>
   );

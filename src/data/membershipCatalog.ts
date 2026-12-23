@@ -454,7 +454,7 @@ export const MEMBERSHIP_FAQS: MembershipFaqItem[] = [
     id: "faq-5",
     question: "Can I travel to different destinations?",
     answer:
-      "Yes. Members can explore partner hotels and resorts across India (46 cities and 102 domestic hotels) as well as international destinations (27 countries and 77 global hotels) subject to plan season and availability.",
+      "Yes. Members can explore partner hotels and resorts across India (57+ cities and 395+ domestic hotels) as well as international destinations (27 countries and 77 global hotels) subject to plan season and availability.",
   },
   {
     id: "faq-6",

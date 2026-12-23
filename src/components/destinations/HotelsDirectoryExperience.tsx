@@ -22,11 +22,15 @@ import {
 import "./fern-destinations.css";
 import {
   DOMESTIC_CITIES,
+  DOMESTIC_CITY_COUNT,
+  DOMESTIC_HOTEL_COUNT,
   getDomesticHotels,
   getHotelDetailHref,
   getInternationalHotels,
   INTL_CONTINENTS,
   INTL_COUNTRIES,
+  INTL_COUNTRY_COUNT,
+  INTL_HOTEL_COUNT,
   type CatalogHotel,
   type HotelScope,
   type IntlContinent,
@@ -240,16 +244,16 @@ export function HotelsDirectoryExperience({
 
           <p className="fd-desc">
             {isDomestic
-              ? "Browse luxury hotels and partner resorts connected to your domestic destinations, city by city across 46 Indian destinations, with dedicated detail pages for every property."
-              : "Browse our global partner hotel portfolio across 27 international destinations and 6 continents, each opening into a dedicated gallery and concierge inquiry experience."}
+              ? `Browse luxury hotels and partner resorts connected to your domestic destinations, city by city across ${DOMESTIC_CITY_COUNT} Indian destinations, with dedicated detail pages for every property.`
+              : `Browse our global partner hotel portfolio across ${INTL_COUNTRY_COUNT} international destinations and 6 continents, each opening into a dedicated gallery and concierge inquiry experience.`}
           </p>
 
           <div className="fd-chips">
             <span className="fd-chip">
-              {isDomestic ? "102 Hotels" : "77 Hotels"}
+              {isDomestic ? `${DOMESTIC_HOTEL_COUNT} Hotels` : `${INTL_HOTEL_COUNT} Hotels`}
             </span>
             <span className="fd-chip">
-              {isDomestic ? "46 Cities" : "27 Countries"}
+              {isDomestic ? `${DOMESTIC_CITY_COUNT} Cities` : `${INTL_COUNTRY_COUNT} Countries`}
             </span>
             {!isDomestic && <span className="fd-chip">6 Continents</span>}
             <Link

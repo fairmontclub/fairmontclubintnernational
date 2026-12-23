@@ -232,7 +232,7 @@ export const SEASONAL_OFFERS: OfferItem[] = [
       "Tailored multi-night stay privileges and seasonal booking windows arranged in accordance with approved membership tier terms.",
     terms: "Terms, inclusions & validity pending client confirmation",
     image: "/images/dest-amalfi.jpg",
-    href: "/offers#extended-stay",
+    href: "/membership",
   },
   {
     id: "alpine-wellness",
@@ -243,7 +243,7 @@ export const SEASONAL_OFFERS: OfferItem[] = [
       "Curated wellness immersion, regional mountain guiding access, and seasonal culinary experiences arranged per confirmed itinerary.",
     terms: "Seasonal availability · Final inclusions pending client confirmation",
     image: "/images/dest-stmoritz.jpg",
-    href: "/offers#alpine-wellness",
+    href: "/membership",
   },
   {
     id: "island-seclusion",
@@ -254,7 +254,7 @@ export const SEASONAL_OFFERS: OfferItem[] = [
       "Bespoke seaside transfers and curated sunset maritime experiences prepared upon inquiry once seasonal calendars open.",
     terms: "Eligibility governed by membership tier & partner confirmation",
     image: "/images/dest-maldives.jpg",
-    href: "/offers#island-seclusion",
+    href: "/membership",
   },
 ];
 

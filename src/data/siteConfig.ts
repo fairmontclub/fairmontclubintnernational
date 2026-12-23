@@ -1,3 +1,11 @@
+import {
+  DOMESTIC_CITY_COUNT,
+  DOMESTIC_HOTEL_COUNT,
+  INTL_COUNTRY_COUNT,
+  INTL_HOTEL_COUNT,
+  TOTAL_CATALOG_COUNT,
+} from "./destinationsCatalog";
+
 export interface NavSubLink {
   label: string;
   href: string;
@@ -68,12 +76,12 @@ export const PRIMARY_NAV: NavItem[] = [
         heading: "Browse By Scope",
         links: [
           {
-            label: "India / Domestic (102 Hotels · 46 Cities)",
+            label: `India / Domestic (${DOMESTIC_HOTEL_COUNT} Hotels · ${DOMESTIC_CITY_COUNT} Cities)`,
             href: "/india",
-            description: "Explore all 102 partner hotels & resorts across 46 Indian cities",
+            description: `Explore all ${DOMESTIC_HOTEL_COUNT} partner hotels & resorts across ${DOMESTIC_CITY_COUNT} Indian cities`,
           },
           {
-            label: "International (77 Hotels · 27 Countries)",
+            label: `International (${INTL_HOTEL_COUNT} Hotels · ${INTL_COUNTRY_COUNT} Countries)`,
             href: "/international",
             description: "Explore global resorts across Asia, Europe, America, Africa, Oceania & Middle East",
           },
@@ -93,7 +101,7 @@ export const PRIMARY_NAV: NavItem[] = [
     ],
     featured: {
       eyebrow: "Complete Portfolio",
-      title: "179 Partner Hotels Worldwide",
+      title: `${TOTAL_CATALOG_COUNT} Partner Hotels Worldwide`,
       description: "Browse every domestic city and international resort with dedicated property detail pages.",
       image: "/images/destinations/india-hero.jpg",
       href: "/india",
@@ -161,7 +169,7 @@ export const PRIMARY_NAV: NavItem[] = [
           { label: "Culinary & Dining", href: "/experiences#culinary" },
           { label: "Wellness Sanctuaries", href: "/experiences#wellness" },
           { label: "Safari & Wildlife Expeditions", href: "/safari" },
-          { label: "Seasonal Offers & Privileges", href: "/offers" },
+          { label: "Holiday Membership Privileges", href: "/membership" },
         ],
       },
     ],
@@ -209,19 +217,19 @@ export const PRIMARY_NAV: NavItem[] = [
     href: "/membership",
   },
   {
+    id: "partner-associates",
+    label: "Partner Associates",
+    href: "/#partner-associates",
+  },
+  {
+    id: "airline-partners",
+    label: "Airline Partners",
+    href: "/#airline-partners",
+  },
+  {
     id: "about",
     label: "About Us",
     href: "/about",
-  },
-  {
-    id: "offers",
-    label: "Offers",
-    href: "/offers",
-  },
-  {
-    id: "journal",
-    label: "Journal",
-    href: "/journal",
   },
 ];
 
@@ -230,17 +238,16 @@ export const FOOTER_COLUMNS = [
     title: "Fairmont Club",
     links: [
       { label: "About Us", href: "/about" },
-      { label: "Editorial Journal", href: "/journal" },
-      { label: "New Openings", href: "/destinations" },
-      { label: "Architecture & Craft", href: "/journal/architecture-of-stillness" },
+      { label: "Partner Associates", href: "/#partner-associates" },
+      { label: "Membership Plans", href: "/membership" },
       { label: "Check Availability", href: "/stays" },
     ],
   },
   {
     title: "Destinations & Stays",
     links: [
-      { label: "India / Domestic (46 Cities)", href: "/india" },
-      { label: "International (27 Countries)", href: "/international" },
+      { label: `India / Domestic (${DOMESTIC_CITY_COUNT} Cities)`, href: "/india" },
+      { label: `International (${INTL_COUNTRY_COUNT} Countries)`, href: "/international" },
       { label: "All Destinations Hub", href: "/destinations" },
       { label: "Resorts & Properties", href: "/residences" },
     ],
@@ -263,7 +270,6 @@ export const FOOTER_COLUMNS = [
       { label: "Staff & CRM Login", href: "/admin-login" },
       { label: "Bespoke Travel Desk", href: "/stays" },
       { label: "Explore Portfolio", href: "/destinations" },
-      { label: "Seasonal Privileges", href: "/offers" },
     ],
   },
 ];
