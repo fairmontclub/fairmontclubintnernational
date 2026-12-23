@@ -2517,13 +2517,9 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
                       style={{ display: "contents" }}
                     >
                       {group.map((t, i) => (
-                        <a
+                        <article
                           key={`${dup}-${t.name}-${i}`}
                           className={`rv-card${i % 3 === 1 ? " dark" : ""}`}
-                          href={t.link || "https://share.google/KBZQv3YohAHCSkDyh"}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Read ${t.name}’s review on Google`}
                         >
                           <div className="rv-top">
                             <div className="rv-stars" aria-label={`Rated ${t.rating} out of 5`}>
@@ -2556,12 +2552,12 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
                             <span className="rv-name">
                               <b>{t.name}</b>
                               <small>
-                                <GoogleBadgeIcon /> Google review{t.when ? ` · ${t.when}` : ""}
+                                <GoogleBadgeIcon /> Verified Guest Review{t.when ? ` · ${t.when}` : ""}
                               </small>
                             </span>
                             <span className="rv-line" aria-hidden="true" />
                           </div>
-                        </a>
+                        </article>
                       ))}
                     </div>
                   ))}
@@ -2571,19 +2567,17 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
           </div>
 
           <div className="rv-more">
-            <a
-              href="https://share.google/KBZQv3YohAHCSkDyh"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/stays?safari=Wildlife+Safari"
               className="btn btn--accent mag"
               onPointerMove={applyMagEffect}
               onPointerLeave={resetMagEffect}
             >
-              Read all reviews on Google{" "}
+              Plan Your Safari With Our Concierge{" "}
               <span className="bi">
                 <ChevronRightIcon />
               </span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
