@@ -57,6 +57,7 @@ export const MEMBERSHIP_BANNER = {
   scriptLine1: "Let's Discover",
   scriptLine2: "The Whole World !",
   image: "/images/membership/discover-3.jpg",
+  video: "/videos/hero-alps.mp4",
 };
 
 export const MEMBERSHIP_HERO = {

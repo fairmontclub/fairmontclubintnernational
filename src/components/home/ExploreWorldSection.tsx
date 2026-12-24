@@ -1,10 +1,82 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import "./explore-world.css";
 
+interface CounterSpec {
+  id: string;
+  target: number;
+  decimals: number;
+  suffix: string;
+  label: string;
+}
+
+const STATS: CounterSpec[] = [
+  { id: "clients", target: 29, decimals: 0, suffix: "K", label: "Happy Clients" },
+  { id: "countries", target: 120, decimals: 0, suffix: "+", label: "Countries" },
+  { id: "destinations", target: 6, decimals: 0, suffix: "K", label: "Destinations" },
+  { id: "vacations", target: 1.2, decimals: 1, suffix: "K", label: "Vacation Options" },
+  { id: "airlines", target: 10, decimals: 0, suffix: "+", label: "Airlines" },
+];
+
+function formatCounter(value: number, decimals: number, suffix: string): string {
+  const num = decimals > 0 ? value.toFixed(decimals) : Math.round(value).toString();
+  return `${num}${suffix}`;
+}
+
 export function ExploreWorldSection() {
+  const counterSectionRef = useRef<HTMLElement | null>(null);
+  const [progress, setProgress] = useState(0);
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
+      setProgress(1);
+      setStarted(true);
+      return;
+    }
+
+    const node = counterSectionRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setStarted(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!started || progress >= 1) return;
+    let rafId = 0;
+    const duration = 1500;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Smooth ease-out cubic curve from 0 up to each target
+      const eased = 1 - Math.pow(1 - t, 3);
+      setProgress(eased);
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [started, progress]);
+
+  const values = STATS.map((s) => formatCounter(s.target * progress, s.decimals, s.suffix));
+
   return (
     <>
       {/* 1. EXPLORE THE WORLD MEMBERSHIP CTA BANNER */}
@@ -48,8 +120,12 @@ export function ExploreWorldSection() {
         </div>
       </section>
 
-      {/* 2. FOUR-COLUMN OUTLINED COUNTER STATS STRIP */}
-      <section className="fm-counter-section" aria-label="Fairmont Club International Reach">
+      {/* 2. FIVE-COLUMN OUTLINED COUNTER STATS STRIP */}
+      <section
+        ref={counterSectionRef}
+        className="fm-counter-section"
+        aria-label="Fairmont Club International Reach"
+      >
         <div className="fm-counter-inner">
           {/* 1. Happy Clients */}
           <div className="fm-counter-item">
@@ -83,8 +159,8 @@ export function ExploreWorldSection() {
               </svg>
             </div>
             <div className="fm-counter-text">
-              <span className="fm-counter-watermark">25K</span>
-              <span className="fm-counter-label">Happy Clients</span>
+              <span className="fm-counter-watermark">{values[0]}</span>
+              <span className="fm-counter-label">{STATS[0].label}</span>
             </div>
           </div>
 
@@ -112,8 +188,8 @@ export function ExploreWorldSection() {
               </svg>
             </div>
             <div className="fm-counter-text">
-              <span className="fm-counter-watermark">100+</span>
-              <span className="fm-counter-label">Countries</span>
+              <span className="fm-counter-watermark">{values[1]}</span>
+              <span className="fm-counter-label">{STATS[1].label}</span>
             </div>
           </div>
 
@@ -139,8 +215,8 @@ export function ExploreWorldSection() {
               </svg>
             </div>
             <div className="fm-counter-text">
-              <span className="fm-counter-watermark">5K</span>
-              <span className="fm-counter-label">Destinations</span>
+              <span className="fm-counter-watermark">{values[2]}</span>
+              <span className="fm-counter-label">{STATS[2].label}</span>
             </div>
           </div>
 
@@ -164,16 +240,16 @@ export function ExploreWorldSection() {
               </svg>
             </div>
             <div className="fm-counter-text">
-              <span className="fm-counter-watermark">1K</span>
-              <span className="fm-counter-label">Vacation Options</span>
+              <span className="fm-counter-watermark">{values[3]}</span>
+              <span className="fm-counter-label">{STATS[3].label}</span>
             </div>
           </div>
 
-          {/* 5. Airline Partners */}
+          {/* 5. Airlines */}
           <a
             href="#airline-partners"
             className="fm-counter-item fm-counter-link"
-            aria-label="13+ Airline Partners — view trusted airline arrangements"
+            aria-label="10+ Airlines — view trusted airline arrangements"
           >
             <div className="fm-counter-icon" aria-hidden="true">
               <svg
@@ -188,8 +264,8 @@ export function ExploreWorldSection() {
               </svg>
             </div>
             <div className="fm-counter-text">
-              <span className="fm-counter-watermark">13+</span>
-              <span className="fm-counter-label">Airline Partners</span>
+              <span className="fm-counter-watermark">{values[4]}</span>
+              <span className="fm-counter-label">{STATS[4].label}</span>
             </div>
           </a>
         </div>

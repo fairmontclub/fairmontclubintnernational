@@ -23,7 +23,7 @@ export function PartnerArrangementsSection() {
         <div className="fm-pm-dot fm-pm-dot-4" aria-hidden="true" />
 
         <div className="fm-pm-header">
-          <span className="fm-pm-script">Partner Associates · Trusted Worldwide</span>
+          <span className="fm-pm-script">Trusted Worldwide</span>
           <h2 className="fm-pm-heading">Our Properties Arrangements</h2>
         </div>
 
@@ -134,7 +134,7 @@ export function PartnerArrangementsSection() {
         </div>
 
         <div className="fm-am-header">
-          <span className="fm-am-script">Airline Partners · Fly With the Best</span>
+          <span className="fm-am-script">Fly With the Best</span>
           <h2 className="fm-am-heading">Our Trusted Airline Arrangements</h2>
         </div>
 
@@ -168,7 +168,7 @@ export function PartnerArrangementsSection() {
 
         <div className="fm-marquee-bottom">
           <p className="fm-marquee-bottom-text">
-            Flying with <strong>13+</strong> premier domestic &amp; international airlines
+            Flying with <strong>10+</strong> premier domestic &amp; international airlines
             <span className="fm-marquee-bottom-dot" aria-hidden="true" />
             Worldwide coverage
           </p>

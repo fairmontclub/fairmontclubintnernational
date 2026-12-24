@@ -7,8 +7,8 @@ const BENTO_TILES = [
     id: "regions",
     eyebrow: "Regions",
     title: "Unparalleled Access",
-    href: "/destinations",
-    image: "/images/dest-amalfi.jpg",
+    href: "/safari",
+    image: "/images/dest-serengeti.jpg",
     span: "lg:col-span-4 lg:row-span-2 min-h-[420px] lg:min-h-[600px]",
   },
   {

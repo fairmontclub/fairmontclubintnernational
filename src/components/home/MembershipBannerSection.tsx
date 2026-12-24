@@ -1,11 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { MEMBERSHIP_BANNER } from "@/data/membershipCatalog";
 import "@/components/membership/membership-fern.css";
 
 export function MembershipBannerSection() {
+  const [videoFailed, setVideoFailed] = useState(false);
+
   return (
     <section className="fm-home-banner" aria-label="Membership Plans Overview">
       <div className="fm-home-banner-wrap">
@@ -34,11 +36,25 @@ export function MembershipBannerSection() {
           </div>
 
           <div className="fm-deal-right">
-            <img
-              src={MEMBERSHIP_BANNER.image}
-              alt="Scenic horizon highlighting global holiday membership access"
-              loading="lazy"
-            />
+            {!videoFailed ? (
+              <video
+                src={MEMBERSHIP_BANNER.video}
+                poster={MEMBERSHIP_BANNER.image}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                onError={() => setVideoFailed(true)}
+                aria-label="Live travel destination video showcasing global holiday membership access"
+              />
+            ) : (
+              <img
+                src={MEMBERSHIP_BANNER.image}
+                alt="Scenic horizon highlighting global holiday membership access"
+                loading="lazy"
+              />
+            )}
             <div className="fm-deal-script-overlay">
               <div className="fm-deal-script-line">{MEMBERSHIP_BANNER.scriptLine1}</div>
               <div className="fm-deal-script-line">{MEMBERSHIP_BANNER.scriptLine2}</div>
