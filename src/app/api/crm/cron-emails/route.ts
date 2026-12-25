@@ -6,9 +6,11 @@ import {
   firestorePatchFields,
   firestoreQueryEquals,
   getGoogleAccessToken,
+  getMailReplyTo,
   getMailSender,
   getServiceAccount,
   isSmtpConfigured,
+  isStrictSingleEmail,
 } from "@/lib/crm-server";
 
 export const runtime = "nodejs";
@@ -65,9 +67,9 @@ async function runCronHandler(req: NextRequest) {
     const token = await getGoogleAccessToken(sa);
     const transporter = createSmtpTransport();
     const sender = getMailSender();
+    const replyTo = getMailReplyTo();
     const supportEmail =
-      process.env.NEXT_PUBLIC_CRM_SUPPORT_EMAIL?.trim() ||
-      "concierge@fairmontclub.com";
+      process.env.SMTP_FROM_EMAIL?.trim() || "sales@fairmontclub.com";
 
     const nowMs = Date.now();
     let processed = 0;
@@ -89,10 +91,10 @@ async function runCronHandler(req: NextRequest) {
       const html = extractFirestoreString(doc, "html");
       const sendAfterMs = extractFirestoreTimestampMs(doc, "send_after");
 
-      if (!to || (sendAfterMs && sendAfterMs > nowMs)) continue;
+      if (!isStrictSingleEmail(to) || (sendAfterMs && sendAfterMs > nowMs)) continue;
 
       try {
-        await transporter.sendMail({ from: sender, to, subject, html });
+        await transporter.sendMail({ from: sender, replyTo, to, subject, html });
         await firestorePatchFields(sa.project_id, token, `scheduled_emails/${id}`, {
           status: "sent",
           sentAt: "SERVER_TIMESTAMP",
@@ -122,7 +124,7 @@ async function runCronHandler(req: NextRequest) {
       const pdfUrl = extractFirestoreString(doc, "pdfUrl");
       const forwardMs = extractFirestoreTimestampMs(doc, "forwardTimestamp");
 
-      if (!to || (forwardMs && forwardMs > nowMs)) continue;
+      if (!isStrictSingleEmail(to) || (forwardMs && forwardMs > nowMs)) continue;
 
       const subject = `Fairmont Club International Membership Agreement — ${agrId}`;
       const html = `<div style="font-family:Inter,Arial,sans-serif;max-width:640px;margin:0 auto;color:#0f0f0f;background:#ffffff;border:1px solid #e5e2dc;">
@@ -178,6 +180,7 @@ async function runCronHandler(req: NextRequest) {
       try {
         await transporter.sendMail({
           from: sender,
+          replyTo,
           to,
           subject,
           html,

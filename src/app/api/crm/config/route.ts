@@ -27,10 +27,10 @@ export async function GET() {
 
   const supportEmail =
     process.env.NEXT_PUBLIC_CRM_SUPPORT_EMAIL?.trim() ||
-    SITE_BRAND.conciergeEmail;
+    "sales@fairmontclub.com";
   const reservationsEmail =
     process.env.NEXT_PUBLIC_CRM_RESERVATIONS_EMAIL?.trim() ||
-    "reservations@fairmontclub.com";
+    "sales@fairmontclub.com";
   const helpline =
     process.env.NEXT_PUBLIC_CRM_HELPLINE?.trim() || SITE_BRAND.conciergePhone;
   const whatsapp = process.env.NEXT_PUBLIC_CRM_WHATSAPP?.trim() || "";

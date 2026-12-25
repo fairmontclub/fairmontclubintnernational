@@ -684,7 +684,8 @@ export function HotelsDirectoryExperience({
                           <img
                             src={hotel.primaryImage}
                             alt={hotel.name}
-                            loading={idx < 9 ? "eager" : "lazy"}
+                            loading={idx < 3 ? "eager" : "lazy"}
+                            fetchPriority={idx < 3 ? "high" : "auto"}
                             decoding="async"
                             onError={(e) => {
                               const img = e.currentTarget;

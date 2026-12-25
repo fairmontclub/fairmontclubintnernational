@@ -23,7 +23,6 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
-  <script src="/crm/js/mock-firebase.js"></script>
 <script src="/crm/js/otp-service.js?v=1791191958"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -202,8 +201,8 @@ body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:ce
           Continue with Google
         </button>
 
-        <div class="auth-note">
-          New to Fairmont Club? <a onclick="switchTab('register')">Create an account →</a>
+        <div class="auth-note" style="color:#64748B;">
+          Member IDs &amp; login credentials are created by Fairmont Club Administration.<br>Need access or assistance? <a href="mailto:sales@fairmontclub.com">sales@fairmontclub.com</a>
         </div>
 
         <div style="margin-top:16px;padding:11px 14px;border-radius:10px;background:#f8f7f5;border:1px solid #e5e2dc;text-align:center;font-size:0.78rem;color:#555;">
@@ -481,60 +480,12 @@ async function handleLogin() {
 }
 
 /* ══════════════════════════════════════
-   REGISTER — matches your Firestore structure:
-   email, name, payment_status, phone, plans_days, role, start_date
+   REGISTER — disabled publicly; Member IDs are created by Admin CRM
 ══════════════════════════════════════ */
 async function handleRegister() {
   clearMsgs();
-  const name  = document.getElementById('regName').value.trim();
-  const email = document.getElementById('regEmail').value.trim();
-  const phone = document.getElementById('regPhone').value.trim();
-  const pass  = document.getElementById('regPass').value;
-
-  if (!name || !email || !pass) {
-    showMsg('registerMsg','⚠️ Name, email and password are required.','error'); return;
-  }
-  if (pass.length < 6) {
-    showMsg('registerMsg','❌ Password must be at least 6 characters.','error'); return;
-  }
-  if (!phone) {
-    showMsg('registerMsg','⚠️ Please enter your phone number.','error'); return;
-  }
-
-  setBusy('register', true);
-  try {
-    /* Create Firebase Auth user */
-    const cred = await auth.createUserWithEmailAndPassword(email, pass);
-    await cred.user.updateProfile({ displayName: name });
-
-    /* Save to Firestore — with pending_approval status */
-    const userData = {
-      email:          email,
-      name:           name,
-      phone:          phone,
-      payment_status: 'pending',
-      account_status: 'pending_approval',
-      is_activated:   false,
-      plans_days:     0,
-      role:           'user',
-      start_date:     '',
-      uid:            cred.user.uid,
-      createdAt:      firebase.firestore.FieldValue.serverTimestamp(),
-      lastLogin:      firebase.firestore.FieldValue.serverTimestamp(),
-    };
-
-    /* Save with email as doc ID (matches your DB pattern) */
-    await db.collection('users').doc(email).set(userData);
-
-    /* Sign out immediately until admin activates */
-    await auth.signOut();
-
-    showMsg('registerMsg','🎉 Account registered! Note: Your account is currently under verification. Our onboarding team will activate your profile within 24 hours.','success');
-    setBusy('register', false);
-  } catch(err) {
-    showMsg('registerMsg', errMsg(err.code), 'error');
-    setBusy('register', false);
-  }
+  showMsg('registerMsg','Member accounts are issued directly by Fairmont Club Administration. Please contact sales@fairmontclub.com for onboarding.','error');
+  return;
 }
 
 /* ══════════════════════════════════════

@@ -10,15 +10,16 @@ import {
   firestoreGetDoc,
   firestoreSetDoc,
   getGoogleAccessToken,
+  getMailReplyTo,
   getMailSender,
   getServiceAccount,
   isSmtpConfigured,
+  isStrictSingleEmail,
 } from "@/lib/crm-server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const OTP_EXPIRY_MS = 5 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
 
@@ -46,7 +47,7 @@ export async function POST(req: NextRequest) {
   const action = sanitizeText(body.action, 20);
   const email = sanitizeText(body.email, 200).toLowerCase();
 
-  if (!EMAIL_RE.test(email)) {
+  if (!isStrictSingleEmail(email)) {
     return NextResponse.json(
       { status: "error", message: "Please enter a valid email address." },
       { status: 400 }
@@ -108,6 +109,7 @@ export async function POST(req: NextRequest) {
         const transporter = createSmtpTransport();
         await transporter.sendMail({
           from: getMailSender(),
+          replyTo: getMailReplyTo(),
           to: email,
           subject: "Fairmont Club International — Your Verification OTP",
           html: `<div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:0 auto;padding:28px;background:#ffffff;border:1px solid #e5e2dc;"><h2 style="margin:0 0 12px;color:#0f0f0f;letter-spacing:0.06em;text-transform:uppercase;">Fairmont Club International</h2><p style="color:#555;font-size:14px;">Use this verification code within 5 minutes:</p><div style="margin:20px 0;padding:16px;background:#0f0f0f;color:#d4bc9c;font-size:26px;font-weight:700;letter-spacing:0.3em;text-align:center;">${code}</div></div>`,

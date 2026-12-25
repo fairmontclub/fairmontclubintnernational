@@ -325,6 +325,8 @@ export function HotelDetailExperience({
                     <img
                       src={failedImages[src] ? hotel.primaryImage : thumbSrc}
                       alt={`${hotel.name} thumbnail ${idx + 1}`}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </button>
                 );
@@ -397,6 +399,8 @@ export function HotelDetailExperience({
                 <img
                   src={slides[1] || heroPrimaryImage}
                   alt={hotel.name}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="fd-dc-body">

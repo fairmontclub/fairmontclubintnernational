@@ -193,11 +193,6 @@ const AdminAuth = (() => {
       throw new Error('Google sign-in was cancelled.');
     }
 
-    const isDemo = Boolean(window.FAIRMONT_CRM_CONFIG && window.FAIRMONT_CRM_CONFIG.isDemoMode);
-    if (isDemo) {
-      return login('FCI001', 'DemoAdmin@123', 'management');
-    }
-
     const idToken = await cred.user.getIdToken();
     const res = await fetch('/api/crm/admin-login', {
       method: 'POST',
@@ -253,21 +248,6 @@ const AdminAuth = (() => {
   /* ── Guard: redirect if not admin ── */
   function requireAdmin(redirectUrl) {
     if (!isLoggedIn()) {
-      var isDemo = Boolean(window.FAIRMONT_CRM_CONFIG && window.FAIRMONT_CRM_CONFIG.isDemoMode);
-      if (isDemo && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-        const localDevSession = {
-          employeeId: 'FCI001',
-          name: 'Super Admin',
-          email: 'admin@fairmontclub.com',
-          team: 'Management',
-          role: 'superadmin',
-          loginTime: Date.now(),
-          expiresAt: Date.now() + SESSION_TTL,
-          activeSessionId: 'local-dev-session'
-        };
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify(localDevSession));
-        return true;
-      }
       window.location.href = redirectUrl || '/admin-login';
       return false;
     }

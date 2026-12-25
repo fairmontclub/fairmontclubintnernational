@@ -1,15 +1,40 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MEMBERSHIP_BANNER } from "@/data/membershipCatalog";
 import "@/components/membership/membership-fern.css";
 
 export function MembershipBannerSection() {
   const [videoFailed, setVideoFailed] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "350px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!shouldLoadVideo || !videoRef.current) return;
+    videoRef.current.load();
+    videoRef.current.play().catch(() => {});
+  }, [shouldLoadVideo]);
 
   return (
-    <section className="fm-home-banner" aria-label="Membership Plans Overview">
+    <section ref={sectionRef} className="fm-home-banner" aria-label="Membership Plans Overview">
       <div className="fm-home-banner-wrap">
         <div className="fm-deal-banner">
           <div className="fm-deal-left">
@@ -38,13 +63,14 @@ export function MembershipBannerSection() {
           <div className="fm-deal-right">
             {!videoFailed ? (
               <video
-                src={MEMBERSHIP_BANNER.video}
+                ref={videoRef}
+                src={shouldLoadVideo ? MEMBERSHIP_BANNER.video : undefined}
                 poster={MEMBERSHIP_BANNER.image}
-                autoPlay
+                autoPlay={shouldLoadVideo}
                 muted
                 loop
                 playsInline
-                preload="auto"
+                preload="none"
                 onError={() => setVideoFailed(true)}
                 aria-label="Live travel destination video showcasing global holiday membership access"
               />

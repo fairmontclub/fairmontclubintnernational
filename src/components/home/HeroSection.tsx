@@ -13,6 +13,7 @@ export function HeroSection() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
   const [videoFailed, setVideoFailed] = useState<Record<string, boolean>>({});
+  const [activeCanPlay, setActiveCanPlay] = useState(false);
 
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const current = HERO_SLIDES[activeIndex];
@@ -102,10 +103,14 @@ export function HeroSection() {
                 loop
                 playsInline
                 preload={
-                  idx === activeIndex || idx === (activeIndex + 1) % HERO_SLIDES.length
+                  idx === activeIndex ||
+                  (activeCanPlay && idx === (activeIndex + 1) % HERO_SLIDES.length)
                     ? "auto"
                     : "none"
                 }
+                onCanPlay={() => {
+                  if (idx === activeIndex) setActiveCanPlay(true);
+                }}
                 onError={() =>
                   setVideoFailed((prev) => ({ ...prev, [slide.id]: true }))
                 }

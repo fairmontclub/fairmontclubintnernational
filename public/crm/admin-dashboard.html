@@ -444,7 +444,6 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
-  <script src="/crm/js/mock-firebase.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
@@ -2966,7 +2965,6 @@
 
             <h3 style="font-size:1.15rem;font-weight:800;color:var(--text-dark);margin:32px 0 14px;">Quick Actions</h3>
             <div style="display:flex;gap:12px;flex-wrap:wrap">
-              <button class="admin-btn admin-btn-ghost" onclick="seedDefaultAdmin()">Seed Default Admin</button>
               <button class="admin-btn" onclick="handleAdminLogout()" style="background:#FEE2E2;color:#991B1B;border:1px solid #FECACA;">Logout</button>
             </div>
           </div>
@@ -6362,18 +6360,6 @@
     }
 
     /* ══════════════════════════════════════
-       SEED DEFAULT ADMIN (for setup)
-    ══════════════════════════════════════ */
-    async function seedDefaultAdmin() {
-      try {
-        await AdminAuth.seedAdmin('EMP001', 'Admin User', 'admin@fairmontclub.com', 'admin123', 'management');
-        showToast('✅ Default admin seeded: EMP001 / admin123 / management');
-      } catch (e) {
-        showToast('❌ ' + e.message);
-      }
-    }
-
-    /* ══════════════════════════════════════
        LOGOUT
     ══════════════════════════════════════ */
     function handleAdminLogout() {
@@ -6843,14 +6829,14 @@
               </p>
               
               <div style="text-align: center; margin-top: 18px;">
-                <a href="https://fairmontclub.com/member/login" class="btn">Member Login Portal</a>
+                <a href="${(typeof getFairmontVerifyBaseUrl === 'function' ? getFairmontVerifyBaseUrl() : window.location.origin)}/member/login" class="btn">Member Login Portal</a>
               </div>
             </div>
             <div class="footer">
               <p>© 2026 Fairmont Club International. All rights reserved.</p>
               <p>Fairmont Club International — Member Concierge Desk</p>
               <p>Registered Jurisdiction: See Official Membership Terms</p>
-              <p>Support: <a href="mailto:support@fairmontclub.com">support@fairmontclub.com</a> | Helpline: Pending Official Helpline</p>
+              <p>Sales &amp; Support: <a href="mailto:sales@fairmontclub.com">sales@fairmontclub.com</a></p>
             </div>
           </div>
         </body>
@@ -8123,7 +8109,7 @@
               <p>© 2026 Fairmont Club International. All rights reserved.</p>
               <p>Fairmont Club International — Member Concierge Desk</p>
               <p>Registered Jurisdiction: See Official Membership Terms</p>
-              <p>Support: <a href="mailto:support@fairmontclub.com">support@fairmontclub.com</a> | Helpline: Pending Official Helpline</p>
+              <p>Sales &amp; Support: <a href="mailto:sales@fairmontclub.com">sales@fairmontclub.com</a></p>
             </div>
           </div>
         </body>

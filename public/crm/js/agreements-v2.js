@@ -1154,8 +1154,9 @@ async function forwardAgreementNow(agreementId) {
     const emailHtml = `<p>Dear <strong>${esc(agr.fullName)}</strong>,</p>
                <p>Please find attached your Fairmont Club International Membership Agreement (ID: <strong>${esc(agr.agreementId)}</strong>).</p>
                <p><a href="${agr.pdfUrl || '#'}" style="padding:10px 20px;background:#8e795e;color:#0f0f0f;text-decoration:none;border-radius:5px;font-weight:bold;">View & Download Agreement PDF</a></p>
+               <p>For queries, write to us at <a href="mailto:sales@fairmontclub.com">sales@fairmontclub.com</a>.</p>
                <br>
-               <p>Best Regards,<br><strong>Fairmont Club International Management</strong></p>`;
+               <p>Best Regards,<br><strong>Fairmont Club International</strong><br>sales@fairmontclub.com</p>`;
 
     // Backup to Firestore
     try {

@@ -9,6 +9,7 @@ export function NewOpeningsSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
   const [failed, setFailed] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -36,10 +37,11 @@ export function NewOpeningsSection() {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting && playing) {
+          setShouldLoadVideo(true);
           el.play().catch(() => {});
         }
       },
-      { threshold: 0.2 }
+      { rootMargin: "350px", threshold: 0.05 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -90,13 +92,13 @@ export function NewOpeningsSection() {
         {!failed ? (
           <video
             ref={videoRef}
-            src="/videos/design-architectural.mp4"
+            src={shouldLoadVideo ? "/videos/design-architectural.mp4" : undefined}
             poster="/images/residence-villa.jpg"
-            autoPlay
+            autoPlay={shouldLoadVideo}
             muted
             loop
             playsInline
-            preload="auto"
+            preload="none"
             onError={() => setFailed(true)}
             className="h-full w-full object-cover object-center"
           />

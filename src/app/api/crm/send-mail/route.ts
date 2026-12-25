@@ -3,14 +3,14 @@ import { checkRateLimit } from "@/lib/rate-limit";
 import { sanitizeText } from "@/lib/validation";
 import {
   createSmtpTransport,
+  getMailReplyTo,
   getMailSender,
   isSmtpConfigured,
+  isStrictSingleEmail,
 } from "@/lib/crm-server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function POST(req: NextRequest) {
   const ip =
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
   const imageBase64 =
     typeof body.image_base64 === "string" ? body.image_base64.trim() : "";
 
-  if (!EMAIL_RE.test(to)) {
+  if (!isStrictSingleEmail(to)) {
     return NextResponse.json(
       { status: "error", message: "A valid recipient email address is required." },
       { status: 400 }
@@ -113,6 +113,7 @@ export async function POST(req: NextRequest) {
     const transporter = createSmtpTransport();
     await transporter.sendMail({
       from: getMailSender(),
+      replyTo: getMailReplyTo(),
       to,
       subject,
       html,

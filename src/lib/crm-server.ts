@@ -407,12 +407,23 @@ export function createSmtpTransport() {
   });
 }
 
+export function isStrictSingleEmail(raw: string): boolean {
+  const s = (raw || "").trim();
+  if (!s || s.length > 200) return false;
+  if (/[\s<>()\[\]\\,;:]/.test(s)) return false;
+  const atParts = s.split("@");
+  if (atParts.length !== 2) return false;
+  return /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/.test(s);
+}
+
+export function getMailReplyTo(): string {
+  return process.env.SMTP_FROM_EMAIL?.trim() || "sales@fairmontclub.com";
+}
+
 export function getMailSender() {
   const fromName =
     process.env.SMTP_FROM_NAME?.trim() || "Fairmont Club International";
   const fromEmail =
-    process.env.SMTP_FROM_EMAIL?.trim() ||
-    process.env.SMTP_USER?.trim() ||
-    "concierge@fairmontclub.com";
+    process.env.SMTP_FROM_EMAIL?.trim() || "sales@fairmontclub.com";
   return `"${fromName.replace(/"/g, "")}" <${fromEmail}>`;
 }
