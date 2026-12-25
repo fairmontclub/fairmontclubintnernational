@@ -60,9 +60,19 @@ export function HotelDetailExperience({
     ? "Domestic Hotels & Resorts"
     : "International Hotels & Resorts";
 
-  const slides = hotel.galleryImages.length
+  const fallbackSlides = hotel.galleryImages.length
     ? hotel.galleryImages
     : [hotel.primaryImage];
+
+  const [officialPhotos, setOfficialPhotos] = useState<
+    Array<{ url: string; thumbUrl?: string; attribution: string }>
+  >([]);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  const slides = officialPhotos.length
+    ? officialPhotos.map((p) => (failedImages[p.url] ? hotel.primaryImage : p.url))
+    : fallbackSlides;
+  const heroPrimaryImage = slides[0] || hotel.primaryImage;
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -70,6 +80,35 @@ export function HotelDetailExperience({
   const lightboxRef = useRef<HTMLDivElement>(null);
 
   useFocusTrap(lightboxRef, lightboxOpen);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(
+      `/api/places/hotel-photos?scope=${encodeURIComponent(
+        hotel.scope
+      )}&slug=${encodeURIComponent(hotel.slug)}`
+    )
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (
+          cancelled ||
+          !data?.ok ||
+          data.source !== "google-places-official" ||
+          !Array.isArray(data.photos) ||
+          data.photos.length === 0
+        ) {
+          return;
+        }
+        setOfficialPhotos(data.photos);
+        setActiveSlide(0);
+      })
+      .catch(() => {
+        // Keep curated catalog images seamlessly on network failure
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [hotel.scope, hotel.slug]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -115,7 +154,7 @@ export function HotelDetailExperience({
       <section className="fd-detail-hero">
         <div
           className="fd-hero-bg"
-          style={{ backgroundImage: `url('${hotel.primaryImage}')` }}
+          style={{ backgroundImage: `url('${heroPrimaryImage}')` }}
         />
         <div className="fd-hero-ov" />
         <div className="fd-ring fd-ring-1" />
@@ -191,8 +230,14 @@ export function HotelDetailExperience({
       <section aria-label="Hotel photo gallery" className="fd-slider-section">
         <div className="fd-slide">
           <img
-            src={slides[activeSlide] || hotel.primaryImage}
+            src={slides[activeSlide] || heroPrimaryImage}
             alt={`${hotel.name} photograph ${activeSlide + 1}`}
+            onError={() => {
+              const bad = slides[activeSlide];
+              if (bad && bad !== hotel.primaryImage) {
+                setFailedImages((prev) => ({ ...prev, [bad]: true }));
+              }
+            }}
           />
 
           <div className="fd-sl-count">
@@ -259,18 +304,31 @@ export function HotelDetailExperience({
 
           {slides.length > 1 && (
             <div className="flex items-center justify-center gap-2 flex-wrap">
-              {slides.map((src, idx) => (
-                <button
-                  key={src + idx}
-                  type="button"
-                  onClick={() => setActiveSlide(idx)}
-                  aria-label={`View photo ${idx + 1}`}
-                  className={`fd-sl-thumb ${idx === activeSlide ? "on" : ""}`}
-                >
-                  <img src={src} alt={`${hotel.name} thumbnail ${idx + 1}`} />
-                </button>
-              ))}
+              {slides.map((src, idx) => {
+                const thumbSrc = officialPhotos[idx]?.thumbUrl || src;
+                return (
+                  <button
+                    key={src + idx}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`View photo ${idx + 1}`}
+                    className={`fd-sl-thumb ${idx === activeSlide ? "on" : ""}`}
+                  >
+                    <img
+                      src={failedImages[src] ? hotel.primaryImage : thumbSrc}
+                      alt={`${hotel.name} thumbnail ${idx + 1}`}
+                    />
+                  </button>
+                );
+              })}
             </div>
+          )}
+
+          {officialPhotos.length > 0 && (
+            <p className="text-[11px] text-white/65 tracking-wide text-center mt-2">
+              Official Property Photos via Google · Credit:{" "}
+              {officialPhotos[activeSlide]?.attribution || officialPhotos[0].attribution}
+            </p>
           )}
         </div>
       </section>
@@ -329,7 +387,7 @@ export function HotelDetailExperience({
             <div className="fd-dest-card">
               <div className="fd-dc-img">
                 <img
-                  src={slides[1] || hotel.primaryImage}
+                  src={slides[1] || heroPrimaryImage}
                   alt={hotel.name}
                 />
               </div>
