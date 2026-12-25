@@ -25,7 +25,7 @@ export interface PlacePhotosCacheResult {
 const CACHE_COLLECTION = "place_photos_cache";
 const OK_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 const NONE_TTL_MS = 14 * 24 * 60 * 60 * 1000; // 14 days
-const MAX_OFFICIAL_PHOTOS = 6;
+const MAX_OFFICIAL_PHOTOS = 8;
 
 const memoryCache = new Map<string, { expiresAt: number; data: PlacePhotosCacheResult }>();
 
@@ -149,7 +149,7 @@ export async function getOfficialHotelPhotos(
     return { status: "unconfigured", placeId: "", placeName: "", photos: [] };
   }
 
-  const cacheKey = `${hotel.scope}__${hotel.slug}`;
+  const cacheKey = `${hotel.scope}__${hotel.slug}__v2`;
   const now = Date.now();
   const memHit = memoryCache.get(cacheKey);
   if (memHit && memHit.expiresAt > now) {
@@ -222,8 +222,9 @@ export async function getOfficialHotelPhotos(
     const placeName = place?.displayName?.text || hotel.name;
     const rawPhotos = Array.isArray(place?.photos) ? place.photos : [];
 
-    // Filter strictly for property-uploaded photos with crisp landscape/square framing
-    const officialPhotos: OfficialPlacePhotoRef[] = [];
+    // Collect all crisp high-res Google Places photos (both official property and user-uploaded),
+    // prioritizing landscape HD frames and owner uploads first.
+    const candidates: Array<OfficialPlacePhotoRef & { isOwner: boolean }> = [];
     for (const p of rawPhotos) {
       if (!p.name) continue;
       const w = Number(p.widthPx || 0);
@@ -234,28 +235,42 @@ export async function getOfficialHotelPhotos(
         .map((a) => a.displayName?.trim() || "")
         .filter(Boolean);
 
-      const matchingAuthor = authors.find((author) =>
+      const ownerAuthor = authors.find((author) =>
         isOfficialPropertyAttribution(author, placeName, hotel.name)
       );
-      if (!matchingAuthor) continue;
+      const attribution = ownerAuthor || authors[0] || "Google Maps Contributor";
 
-      officialPhotos.push({
+      candidates.push({
         name: p.name,
         widthPx: w,
         heightPx: h,
-        attribution: matchingAuthor,
+        attribution,
+        isOwner: Boolean(ownerAuthor),
       });
     }
 
-    // Prefer horizontal/landscape frames first, then highest resolution
-    officialPhotos.sort((a, b) => {
+    // Prefer horizontal/landscape frames first, then HD width (>=1000px), then owner uploads, then resolution
+    candidates.sort((a, b) => {
       const aLand = a.widthPx >= a.heightPx ? 1 : 0;
       const bLand = b.widthPx >= b.heightPx ? 1 : 0;
       if (aLand !== bLand) return bLand - aLand;
+
+      const aHd = a.widthPx >= 1000 ? 1 : 0;
+      const bHd = b.widthPx >= 1000 ? 1 : 0;
+      if (aHd !== bHd) return bHd - aHd;
+
+      if (a.isOwner !== b.isOwner) return a.isOwner ? -1 : 1;
       return b.widthPx - a.widthPx;
     });
 
-    const trimmed = officialPhotos.slice(0, MAX_OFFICIAL_PHOTOS);
+    const trimmed: OfficialPlacePhotoRef[] = candidates
+      .slice(0, MAX_OFFICIAL_PHOTOS)
+      .map(({ name, widthPx, heightPx, attribution }) => ({
+        name,
+        widthPx,
+        heightPx,
+        attribution,
+      }));
     const result: PlacePhotosCacheResult = {
       status: trimmed.length > 0 ? "ok" : "none",
       placeId,

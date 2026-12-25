@@ -326,7 +326,7 @@ export function HotelDetailExperience({
 
           {officialPhotos.length > 0 && (
             <p className="text-[11px] text-white/65 tracking-wide text-center mt-2">
-              Official Property Photos via Google · Credit:{" "}
+              Photos via Google Places · Credit:{" "}
               {officialPhotos[activeSlide]?.attribution || officialPhotos[0].attribution}
             </p>
           )}
