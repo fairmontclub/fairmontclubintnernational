@@ -685,6 +685,12 @@ export function HotelsDirectoryExperience({
                             src={hotel.primaryImage}
                             alt={hotel.name}
                             loading="lazy"
+                            onError={(e) => {
+                              const img = e.currentTarget;
+                              if (img.dataset.fallbackApplied) return;
+                              img.dataset.fallbackApplied = "1";
+                              img.src = "/images/dest-udaipur.jpg";
+                            }}
                           />
                           {!isDomestic && (
                             <span className="fd-card-cont">

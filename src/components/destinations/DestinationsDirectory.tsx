@@ -704,6 +704,12 @@ export function DestinationsDirectory({
                       src={hotel.primaryImage}
                       alt={hotel.name}
                       loading="lazy"
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (img.dataset.fallbackApplied) return;
+                        img.dataset.fallbackApplied = "1";
+                        img.src = "/images/dest-udaipur.jpg";
+                      }}
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                     />
                     <span className="absolute top-4 left-4 rounded-full bg-white/95 text-[#0f0f0f] px-3.5 py-1 text-[9px] uppercase tracking-[0.2em] font-medium">
