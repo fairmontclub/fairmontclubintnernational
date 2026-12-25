@@ -689,7 +689,7 @@ export function DestinationsDirectory({
       ) : (
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-            {paginated.map((hotel) => {
+            {paginated.map((hotel, idx) => {
               const detailHref = getHotelDetailHref(hotel);
               return (
                 <article
@@ -703,7 +703,8 @@ export function DestinationsDirectory({
                     <img
                       src={hotel.primaryImage}
                       alt={hotel.name}
-                      loading="lazy"
+                      loading={idx < 9 ? "eager" : "lazy"}
+                      decoding="async"
                       onError={(e) => {
                         const img = e.currentTarget;
                         if (img.dataset.fallbackApplied) return;

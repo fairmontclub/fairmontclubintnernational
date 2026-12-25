@@ -670,7 +670,7 @@ export function HotelsDirectoryExperience({
                 </div>
               ) : (
                 <div className="fd-grid" id="cardsGrid">
-                  {pagedHotels.map((hotel: CatalogHotel) => {
+                  {pagedHotels.map((hotel: CatalogHotel, idx: number) => {
                     const detailHref = getHotelDetailHref(hotel);
                     const previewAmenities = (
                       hotel.cardAmenities.length
@@ -684,7 +684,8 @@ export function HotelsDirectoryExperience({
                           <img
                             src={hotel.primaryImage}
                             alt={hotel.name}
-                            loading="lazy"
+                            loading={idx < 9 ? "eager" : "lazy"}
+                            decoding="async"
                             onError={(e) => {
                               const img = e.currentTarget;
                               if (img.dataset.fallbackApplied) return;

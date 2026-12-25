@@ -31,6 +31,10 @@ export interface CatalogHotel {
   cardAmenities: string[];
   primaryImage: string;
   galleryImages: string[];
+  googlePlaceId?: string;
+  lat?: number;
+  lng?: number;
+  verifiedAddress?: string;
 }
 
 interface RawCatalogShape {

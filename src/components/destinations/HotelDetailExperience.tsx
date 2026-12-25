@@ -82,6 +82,10 @@ export function HotelDetailExperience({
   useFocusTrap(lightboxRef, lightboxOpen);
 
   useEffect(() => {
+    // Catalog already stores verified Google Places photos when primaryImage starts with /api/places/photo
+    if (hotel.primaryImage.startsWith("/api/places/photo")) {
+      return;
+    }
     let cancelled = false;
     fetch(
       `/api/places/hotel-photos?scope=${encodeURIComponent(
@@ -108,7 +112,7 @@ export function HotelDetailExperience({
     return () => {
       cancelled = true;
     };
-  }, [hotel.scope, hotel.slug]);
+  }, [hotel.scope, hotel.slug, hotel.primaryImage]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -305,7 +309,11 @@ export function HotelDetailExperience({
           {slides.length > 1 && (
             <div className="flex items-center justify-center gap-2 flex-wrap">
               {slides.map((src, idx) => {
-                const thumbSrc = officialPhotos[idx]?.thumbUrl || src;
+                const thumbSrc =
+                  officialPhotos[idx]?.thumbUrl ||
+                  (src.includes("/api/places/photo")
+                    ? src.replace(/&w=\d+/, "&w=400")
+                    : src);
                 return (
                   <button
                     key={src + idx}

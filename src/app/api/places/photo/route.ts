@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getGooglePlacesApiKey } from "@/lib/places-photos";
+import hotelPlacesIndex from "@/data/hotelPlacesIndex.json";
 
 export const runtime = "nodejs";
 
 const VALID_PHOTO_REF = /^places\/[A-Za-z0-9_=-]+\/photos\/[A-Za-z0-9_=-]+$/;
+const PLACES_INDEX = hotelPlacesIndex as Record<string, string[]>;
 
 export async function GET(request: NextRequest) {
   const apiKey = getGooglePlacesApiKey();
@@ -12,7 +14,16 @@ export async function GET(request: NextRequest) {
   }
 
   const { searchParams } = new URL(request.url);
-  const ref = searchParams.get("ref")?.trim() || "";
+  const hotelKey = searchParams.get("h")?.trim() || "";
+  const idxParam = Number(searchParams.get("i") || "0");
+  let ref = searchParams.get("ref")?.trim() || "";
+
+  if (!ref && hotelKey) {
+    const list = PLACES_INDEX[hotelKey];
+    const safeIdx = Number.isInteger(idxParam) && idxParam >= 0 ? idxParam : 0;
+    ref = list?.[safeIdx] || list?.[0] || "";
+  }
+
   const rawWidth = Number(searchParams.get("w") || "1200");
   const width = Math.min(1600, Math.max(400, Number.isFinite(rawWidth) ? Math.round(rawWidth) : 1200));
 
@@ -44,7 +55,7 @@ export async function GET(request: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": contentType,
-        "Cache-Control": "public, s-maxage=86400, max-age=86400, stale-while-revalidate=604800",
+        "Cache-Control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000",
       },
     });
   } catch {

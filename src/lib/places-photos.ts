@@ -128,6 +128,7 @@ interface PlacesTextSearchResponse {
   places?: Array<{
     id?: string;
     displayName?: { text?: string };
+    formattedAddress?: string;
     photos?: Array<{
       name?: string;
       widthPx?: number;
@@ -194,20 +195,26 @@ export async function getOfficialHotelPhotos(
     // Non-fatal: continue to live Google Places lookup
   }
 
-  // 2. Cache miss/expired -> query Google Places API (New) once
+  // 2. Cache miss/expired -> query Google Places API (New) once with city + state + country verification
   try {
-    const query = `${hotel.name}, ${hotel.city}, ${hotel.country}`;
+    const cityClean = (hotel.city || "").split("(")[0].trim();
+    const stateClean =
+      hotel.scope === "domestic" && hotel.state && hotel.state !== hotel.city
+        ? hotel.state
+        : "";
+    const countryClean = hotel.country === "UAE" ? "United Arab Emirates" : hotel.country;
+    const query = [hotel.name, cityClean, stateClean, countryClean].filter(Boolean).join(", ");
     const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "X-Goog-Api-Key": apiKey,
         "X-Goog-FieldMask":
-          "places.id,places.displayName,places.photos.name,places.photos.widthPx,places.photos.heightPx,places.photos.authorAttributions.displayName",
+          "places.id,places.displayName,places.formattedAddress,places.photos.name,places.photos.widthPx,places.photos.heightPx,places.photos.authorAttributions.displayName",
       },
       body: JSON.stringify({
         textQuery: query,
-        maxResultCount: 1,
+        maxResultCount: 5,
       }),
       cache: "no-store",
     });
@@ -216,8 +223,24 @@ export async function getOfficialHotelPhotos(
       return { status: "none", placeId: "", placeName: "", photos: [] };
     }
 
-    const payload = (await res.json()) as PlacesTextSearchResponse;
-    const place = payload.places?.[0];
+    const payload = (await res.json()) as PlacesTextSearchResponse & {
+      places?: Array<{ formattedAddress?: string }>;
+    };
+    const cityToken = normalizeLabel(cityClean).split(" ")[0];
+    const countryToken = normalizeLabel(countryClean);
+    const place =
+      (payload.places || []).find((cand) => {
+        const addr = normalizeLabel(cand.formattedAddress || "");
+        const hasPhotos = Array.isArray(cand.photos) && cand.photos.length > 0;
+        if (!hasPhotos) return false;
+        if (hotel.scope === "domestic") {
+          return (
+            (addr.includes("india") || /\b\d{6}\b/.test(addr)) &&
+            (!cityToken || addr.includes(cityToken) || (stateClean && addr.includes(normalizeLabel(stateClean))))
+          );
+        }
+        return !countryToken || addr.includes(countryToken);
+      }) || payload.places?.[0];
     const placeId = place?.id || "";
     const placeName = place?.displayName?.text || hotel.name;
     const rawPhotos = Array.isArray(place?.photos) ? place.photos : [];
