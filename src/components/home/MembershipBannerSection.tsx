@@ -44,7 +44,7 @@ export function MembershipBannerSection() {
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="auto"
                 onError={() => setVideoFailed(true)}
                 aria-label="Live travel destination video showcasing global holiday membership access"
               />

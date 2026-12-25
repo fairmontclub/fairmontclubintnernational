@@ -4,8 +4,8 @@ import Image from "next/image";
 
 const BENTO_TILES = [
   {
-    id: "regions",
-    eyebrow: "Regions",
+    id: "safari",
+    eyebrow: "Safari",
     title: "Unparalleled Access",
     href: "/safari",
     image: "/images/dest-serengeti.jpg",
@@ -36,11 +36,11 @@ const BENTO_TILES = [
     span: "lg:col-span-5 min-h-[280px] lg:min-h-[288px]",
   },
   {
-    id: "residences",
-    eyebrow: "Private Residences",
-    title: "Sanctuaries of Pure Connection",
-    href: "/residences",
-    image: "/images/hero-kyoto.jpg",
+    id: "adventures",
+    eyebrow: "Outdoor & Leisure",
+    title: "Adventures & Activities",
+    href: "/experiences",
+    image: "/images/dest-rishikesh.jpg",
     span: "lg:col-span-3 min-h-[280px] lg:min-h-[288px]",
   },
 ];

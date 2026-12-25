@@ -41,6 +41,17 @@ export function ExploreWorldSection() {
     const node = counterSectionRef.current;
     if (!node) return;
 
+    const triggerIfVisible = () => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
+        setStarted(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (triggerIfVisible()) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
@@ -48,32 +59,34 @@ export function ExploreWorldSection() {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.1 }
     );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!started || progress >= 1) return;
+    if (!started) return;
     let rafId = 0;
-    const duration = 1500;
+    const duration = 1200;
     const startTime = performance.now();
 
     const tick = (now: number) => {
       const elapsed = now - startTime;
       const t = Math.min(1, elapsed / duration);
-      // Smooth ease-out cubic curve from 0 up to each target
+      // Smooth ease-out cubic curve from 0 up to each target without resetting startTime
       const eased = 1 - Math.pow(1 - t, 3);
       setProgress(eased);
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
+      } else {
+        setProgress(1);
       }
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [started, progress]);
+  }, [started]);
 
   const values = STATS.map((s) => formatCounter(s.target * progress, s.decimals, s.suffix));
 
@@ -83,8 +96,8 @@ export function ExploreWorldSection() {
       <section className="fm-explore-banner" aria-label="Explore the World Membership">
         <div className="fm-explore-bg">
           <img
-            src="/images/home/explore-world-surfers.jpg"
-            alt="Ocean surfers riding turquoise swells across global coastal destinations"
+            src="/images/dest-udaipur.jpg"
+            alt="Luxury heritage lake palace resort shimmering across tranquil waters in Udaipur"
             loading="eager"
           />
         </div>

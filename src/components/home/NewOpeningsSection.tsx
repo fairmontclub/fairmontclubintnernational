@@ -96,6 +96,7 @@ export function NewOpeningsSection() {
             muted
             loop
             playsInline
+            preload="auto"
             onError={() => setFailed(true)}
             className="h-full w-full object-cover object-center"
           />

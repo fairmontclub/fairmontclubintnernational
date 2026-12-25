@@ -1699,11 +1699,11 @@
 }
 .fm-deal-deco {
   position: absolute;
-  right: -40px;
+  right: 20px;
   top: 50%;
   transform: translateY(-50%);
-  width: 200px;
-  height: 200px;
+  width: 156px;
+  height: 156px;
   opacity: 0.08;
   pointer-events: none;
 }

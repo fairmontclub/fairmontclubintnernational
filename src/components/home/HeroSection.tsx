@@ -101,7 +101,11 @@ export function HeroSection() {
                 muted
                 loop
                 playsInline
-                preload={idx === 0 ? "auto" : "metadata"}
+                preload={
+                  idx === activeIndex || idx === (activeIndex + 1) % HERO_SLIDES.length
+                    ? "auto"
+                    : "none"
+                }
                 onError={() =>
                   setVideoFailed((prev) => ({ ...prev, [slide.id]: true }))
                 }
