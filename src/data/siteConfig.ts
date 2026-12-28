@@ -45,10 +45,13 @@ export const SITE_BRAND = {
   legalName: "Fairmont Club International (A Unit of Accor Club and Fivestar Alliance Private Limited)",
   tagline:
     "Curated global holidays, private club privileges, resort arrangements, and bespoke voyages.",
-  // Client-supplied corporate contact details remain pending confirmation.
-  conciergeEmail: "concierge@fairmontclub-placeholder.com",
+  // Official registered office & corporate contact configuration.
+  conciergeEmail: "sales@fairmontclub.com",
   conciergePhone: "Client Helpline — Pending Confirmation",
-  headquartersPlaceholder: "Client Corporate Address — Pending Confirmation",
+  registeredOffice:
+    "LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301",
+  headquartersPlaceholder:
+    "LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301",
   copyrightYear: 2026,
 };
 

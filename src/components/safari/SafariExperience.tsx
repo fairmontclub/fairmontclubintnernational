@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link";
 import Lenis from "lenis";
 import { animate, inView, scroll, stagger } from "motion";
+import { SITE_BRAND } from "@/data/siteConfig";
 import "./safari.css";
 import { SafariNavbar } from "./SafariNavbar";
 import { SafariDetailModal } from "./SafariDetailModal";
@@ -2671,6 +2672,9 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
               </a>
               <p>
                 Fairmont Club International brings you handpicked safari lodges and guided wildlife holidays across India and Africa, with travel-desk support from first call to final game drive.
+              </p>
+              <p style={{ marginTop: "10px", fontSize: "0.78rem", opacity: 0.78, lineHeight: 1.5 }}>
+                Regd. Office: {SITE_BRAND.registeredOffice}
               </p>
             </div>
 

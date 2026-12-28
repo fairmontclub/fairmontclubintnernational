@@ -275,10 +275,11 @@ async function generateInvoicePDF() {
 
   // Header Data
   const companyName = "Fairmont Club International";
-  const corpAddress = (window.FAIRMONT_CRM_CONFIG?.brand?.officeAddress ? 'Corporate Office: ' + window.FAIRMONT_CRM_CONFIG.brand.officeAddress : ''), _legacyCorp = "Corporate Concierge Desk — Fairmont Club International";
-  const hqAddress = "Headquarters: Official Address Pending Final Confirmation";
+  const unitName = "(A Unit of Accor Club and Fivestar Alliance Private Limited)";
+  const corpAddress = "Regd. Office: LG01, Lower Ground Floor, Triangles Business Park,";
+  const hqAddress = "Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301";
   const companyPhone = 'Concierge: ' + (window.FAIRMONT_CRM_CONFIG?.brand?.helpline || 'Official Concierge Desk'), _legacyPhone = "Phone: Pending Official Helpline";
-  const companyEmail = 'Email: ' + (window.FAIRMONT_CRM_CONFIG?.brand?.supportEmail || 'concierge@fairmontclub.com'), _legacyEmail = "Email: support@fairmontclub.com";
+  const companyEmail = 'Email: ' + (window.FAIRMONT_CRM_CONFIG?.brand?.supportEmail || 'sales@fairmontclub.com'), _legacyEmail = "Email: sales@fairmontclub.com";
   const companyWebsite = "Website: www.fairmontclub.com";
 
   // Load Logo
@@ -302,18 +303,20 @@ async function generateInvoicePDF() {
   doc.setTextColor(fairmontInk);
   doc.setFontSize(16);
   doc.setFont("helvetica", "bold");
-  doc.text(companyName, 200 - margin, 18, { align: 'right' });
+  doc.text(companyName, 200 - margin, 17.5, { align: 'right' });
 
   doc.setTextColor(textColor);
-  doc.setFontSize(8);
+  doc.setFontSize(7.5);
   doc.setFont("helvetica", "normal");
-  doc.text(corpAddress, 200 - margin, 24, { align: 'right' });
-  doc.text(hqAddress, 200 - margin, 29, { align: 'right' });
+  doc.text(unitName, 200 - margin, 22, { align: 'right' });
+  doc.setFontSize(8);
+  doc.text(corpAddress, 200 - margin, 26.5, { align: 'right' });
+  doc.text(hqAddress, 200 - margin, 30.5, { align: 'right' });
   
   doc.setFont("helvetica", "bold");
-  doc.text(companyPhone, 200 - margin, 34, { align: 'right' });
-  doc.text(companyEmail, 200 - margin, 39, { align: 'right' });
-  doc.text(companyWebsite, 200 - margin, 44, { align: 'right' });
+  doc.text(companyPhone, 200 - margin, 35.5, { align: 'right' });
+  doc.text(companyEmail, 200 - margin, 40, { align: 'right' });
+  doc.text(companyWebsite, 200 - margin, 44.5, { align: 'right' });
 
   // Add a line below header
   doc.setDrawColor(230, 230, 230);

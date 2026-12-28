@@ -61,15 +61,18 @@ window.PDFGenerator = (() => {
     
     // Company Title & Address
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(18);
+    doc.setFontSize(17);
     doc.setTextColor(15, 15, 15); // Navy #0f0f0f
-    doc.text('FAIRMONT CLUB INTERNATIONAL', margin + 54, 17);
+    doc.text('FAIRMONT CLUB INTERNATIONAL', margin + 54, 16.5);
     
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
+    doc.setFontSize(7.5);
     doc.setTextColor(71, 85, 105);
-    doc.text('Premium Vacation Club & Resorts', margin + 54, 21);
-    doc.text('Email: info@fairmontclub.com | Website: www.fairmontclub.com', margin + 54, 25);
+    doc.text('(A Unit of Accor Club and Fivestar Alliance Private Limited)', margin + 54, 21);
+    doc.setFontSize(8);
+    doc.text('Email: sales@fairmontclub.com | Website: www.fairmontclub.com', margin + 54, 25);
+    doc.setFontSize(7);
+    doc.text('Regd. Office: LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301', margin + 54, 29.5);
 
     // Document Title (Right Aligned)
     doc.setFont('helvetica', 'bold');
@@ -86,7 +89,7 @@ window.PDFGenerator = (() => {
     // Gold separator line
     doc.setDrawColor(142, 121, 94); // Gold #8e795e
     doc.setLineWidth(0.8);
-    doc.line(margin, 32, 210 - margin, 32);
+    doc.line(margin, 34.5, 210 - margin, 34.5);
 
     // Reusable field drawing helper
     function drawField(label, value, x, y, width) {
@@ -116,7 +119,7 @@ window.PDFGenerator = (() => {
     }
 
     // --- Section 1: Member Personal Details ---
-    let yPos = 40;
+    let yPos = 41.5;
     drawSectionHeader('1. MEMBER PERSONAL DETAILS', yPos);
     
     yPos += 8;
@@ -235,7 +238,12 @@ window.PDFGenerator = (() => {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
     doc.setTextColor(15, 15, 15);
-    doc.text('FAIRMONT CLUB INTERNATIONAL', margin + 13, 18);
+    doc.text('FAIRMONT CLUB INTERNATIONAL', margin + 13, 16);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(71, 85, 105);
+    doc.text('(A Unit of Accor Club and Fivestar Alliance Private Limited)', margin + 13, 20.5);
     
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
@@ -297,7 +305,7 @@ window.PDFGenerator = (() => {
       },
       {
             "title": "",
-            "text": "1. Cooling-Off: Within ten (10) days from the earlier of: i. Signup Date ii. Realization of Down Payment. The Client may request withdrawal by a signed written notice received at the registered office. Administrative charges of 30% of Package Tariff, banking/ processing charges (e.g.,2%), and Taxes are deductible."
+            "text": "1. Cooling-Off: Within ten (10) days from the earlier of: i. Signup Date ii. Realization of Down Payment. The Client may request withdrawal by a signed written notice received at the registered office (LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301). Administrative charges of 30% of Package Tariff, banking/ processing charges (e.g.,2%), and Taxes are deductible."
       },
       {
             "title": "",
@@ -312,12 +320,16 @@ window.PDFGenerator = (() => {
             "text": "Note: The remaining amount after the aforesaid deductions will be credited to the Second Party in 90 working days directly."
       },
       {
+            "title": "REFUND POLICY",
+            "text": "Kindly note that in case of any valid point of dissatisfaction, the member can cancel their ownership within 7 days of availing their 1st holiday by writing to us at sales@fairmontclub.com, refund will be processed after deducting administration charges, ASF & GST."
+      },
+      {
             "title": "TERMS & CONDITIONS",
             "text": ""
       },
       {
             "title": "",
-            "text": "1. The First Party agrees to give the vacation package of its Company to the Second Party on the request of Second Party, subject to the terms and conditions of this Agreement"
+            "text": "1. The First Party, Fairmont Club International (A Unit of Accor Club and Fivestar Alliance Private Limited), agrees to give the vacation package of its Company to the Second Party on the request of Second Party, subject to the terms and conditions of this Agreement."
       },
       {
             "title": "",
@@ -361,7 +373,7 @@ window.PDFGenerator = (() => {
       },
       {
             "title": "",
-            "text": "12. The written intimation of cancellation of the package will be entertained only at support@fairmontclub.com with a valid justifiable reason or excuse."
+            "text": "12. The written intimation of cancellation of the package will be entertained only at sales@fairmontclub.com with a valid justifiable reason or excuse."
       },
       {
             "title": "",
@@ -397,7 +409,7 @@ window.PDFGenerator = (() => {
       },
       {
             "title": "",
-            "text": "21. The Second Party understands that he/she should furnish their change of address; telephone numbers etc.to Fairmont Club International Customer Care Department's official email support@fairmontclub.com to keep the Second Party's record up to date."
+            "text": "21. The Second Party understands that he/she should furnish their change of address; telephone numbers etc.to Fairmont Club International Customer Care Department's official email sales@fairmontclub.com to keep the Second Party's record up to date."
       },
       {
             "title": "",
@@ -533,7 +545,7 @@ window.PDFGenerator = (() => {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7);
         doc.setTextColor(148, 163, 184);
-        doc.text(`Agreement ID: ${data.agreementId} | Fairmont Club International — Digital Member Copy`, margin, 285);
+        doc.text(`Agreement ID: ${data.agreementId} | Fairmont Club International (A Unit of Accor Club and Fivestar Alliance Private Limited) — Digital Member Copy`, margin, 285);
         
         doc.addPage();
         termsY = 20;
@@ -576,7 +588,7 @@ window.PDFGenerator = (() => {
     doc.setFontSize(7.5);
     doc.setTextColor(71, 85, 105);
     
-    const certificationText = `This document was compiled and digitally signed by the customer (${data.fullName || '—'}) and nominee (${data.nomineeName || '—'}) in the presence of Fairmont Club International admin officials. Both signatures were drawn securely on the web application. Time of submission: ${data.createdTimestampStr || '—'}. Unique Hash identifier: ${data.agreementId}-${Date.now().toString().slice(-6)}`;
+    const certificationText = `This document was compiled and digitally signed by the customer (${data.fullName || '—'}) and nominee (${data.nomineeName || '—'}) in the presence of Fairmont Club International (A Unit of Accor Club and Fivestar Alliance Private Limited) admin officials. Both signatures were drawn securely on the web application. Time of submission: ${data.createdTimestampStr || '—'}. Unique Hash identifier: ${data.agreementId}-${Date.now().toString().slice(-6)}`;
     const certLines = doc.splitTextToSize(certificationText, contentWidth - 10);
     doc.text(certLines, margin + 5, 251);
 
@@ -584,7 +596,7 @@ window.PDFGenerator = (() => {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7);
     doc.setTextColor(148, 163, 184);
-    doc.text('Page 2 of 2 | Fairmont Club International — Digital Member Copy', margin, 282);
+    doc.text('Fairmont Club International (A Unit of Accor Club and Fivestar Alliance Private Limited) — Digital Member Copy', margin, 282);
 
     // --- Save & Download ---
     const filename = `Fairmont_Agreement_${data.memberId || 'Form'}_${data.agreementId}.pdf`;

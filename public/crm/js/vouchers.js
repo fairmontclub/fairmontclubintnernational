@@ -551,7 +551,7 @@
         '<p style="font-size: 11px; color: #94a3b8; margin-top: 20px; line-height: 1.5;">Terms and conditions apply. To redeem these vouchers, active membership with Fairmont Club International is a prerequisite as per our terms and conditions.</p>' +
       '</div>' +
       '<div style="background: #f8fafc; padding: 16px 24px; text-align: center; border-top: 1px solid #e2e8f0;">' +
-        '<p style="font-size: 12px; color: #94a3b8; margin: 0;">Thanks & Regards,<br><strong>Fairmont Club International</strong><br>sales@fairmontclub.com</p>' +
+        '<p style="font-size: 12px; color: #94a3b8; margin: 0;">Thanks & Regards,<br><strong>Fairmont Club International</strong><br>(A Unit of Accor Club and Fivestar Alliance Private Limited)<br>LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301<br>sales@fairmontclub.com</p>' +
       '</div>' +
     '</div>';
   }

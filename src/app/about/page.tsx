@@ -2,8 +2,9 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, MapPin } from "lucide-react";
 import { ABOUT_FAIRMONT, BRAND_COMMITMENT } from "@/data/editorial";
+import { SITE_BRAND } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
   title: "About Fairmont Club International",
@@ -20,8 +21,15 @@ export default function AboutPage() {
         <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#0f0f0f] max-w-4xl leading-[1.08] mb-4">
           {ABOUT_FAIRMONT.title}
         </h1>
-        <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#666666] mb-6">
+        <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#666666] mb-3">
           {ABOUT_FAIRMONT.unitLine}
+        </p>
+        <p className="inline-flex items-start gap-2 text-xs sm:text-sm text-[#555555] mb-6">
+          <MapPin className="w-4 h-4 text-[#8e795e] shrink-0 mt-0.5" />
+          <span>
+            <strong className="font-medium text-[#0f0f0f]">Registered Office:</strong>{" "}
+            {SITE_BRAND.registeredOffice}
+          </span>
         </p>
         <p className="text-base sm:text-lg text-[#4a4a4a] max-w-3xl leading-relaxed font-light">
           {ABOUT_FAIRMONT.paragraphs[0]}

@@ -115,8 +115,8 @@ export function Footer() {
             )}
           </div>
 
-          <div className="flex items-center gap-4 text-[10px] uppercase tracking-[0.18em] text-white/65">
-            <span>{SITE_BRAND.headquartersPlaceholder}</span>
+          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4 text-[10px] uppercase tracking-[0.16em] text-white/65 max-w-2xl">
+            <span>{SITE_BRAND.registeredOffice}</span>
             <select
               aria-label="Language"
               value={language}

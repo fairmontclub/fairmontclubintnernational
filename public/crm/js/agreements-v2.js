@@ -597,12 +597,13 @@ function blobToBase64(blob) {
 function buildAgreementEmailBodyHTML(data) {
   return '<div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #333; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">' +
     '<div style="background: linear-gradient(135deg, #0f0f0f, #1c1c1c); padding: 30px 24px; text-align: center;">' +
-      '<h1 style="color: #ffffff; margin: 0 0 8px 0; font-size: 22px;">Fairmont Club International</h1>' +
+      '<h1 style="color: #ffffff; margin: 0 0 4px 0; font-size: 22px;">Fairmont Club International</h1>' +
+      '<p style="color: #d4af37; margin: 0 0 6px 0; font-size: 11px;">(A Unit of Accor Club and Fivestar Alliance Private Limited)</p>' +
       '<p style="color: #93c5fd; margin: 0; font-size: 13px;">Membership Agreement Details</p>' +
     '</div>' +
     '<div style="padding: 28px 24px;">' +
       '<h2 style="color: #0f0f0f; margin: 0 0 16px 0; font-size: 18px;">Dear ' + data.fullName + ',</h2>' +
-      '<p style="line-height: 1.6; font-size: 14px; color: #475569;">Thank you for choosing <strong>Fairmont Club International</strong>. We are delighted to welcome you as a member!</p>' +
+      '<p style="line-height: 1.6; font-size: 14px; color: #475569;">Thank you for choosing <strong>Fairmont Club International</strong> (A Unit of Accor Club and Fivestar Alliance Private Limited). We are delighted to welcome you as a member!</p>' +
       '<p style="line-height: 1.6; font-size: 14px; color: #475569;">Your digital membership agreement has been successfully created and registered with Agreement ID: <strong>' + data.agreementId + '</strong>.</p>' +
       '<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin: 20px 0; padding: 16px;">' +
         '<table style="width: 100%; border-collapse: collapse;">' +
@@ -616,7 +617,7 @@ function buildAgreementEmailBodyHTML(data) {
       '<p style="font-size: 12px; color: #64748b; line-height: 1.6; margin-top: 16px;">For any queries or assistance, please contact us at <a href="mailto:sales@fairmontclub.com" style="color: #2563eb;">sales@fairmontclub.com</a>.</p>' +
     '</div>' +
     '<div style="background: #f8fafc; padding: 16px 24px; text-align: center; border-top: 1px solid #e2e8f0;">' +
-      '<p style="font-size: 12px; color: #94a3b8; margin: 0;">Thanks & Regards,<br><strong>Fairmont Club International</strong><br>sales@fairmontclub.com</p>' +
+      '<p style="font-size: 12px; color: #94a3b8; margin: 0;">Thanks & Regards,<br><strong>Fairmont Club International</strong><br>(A Unit of Accor Club and Fivestar Alliance Private Limited)<br>LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301<br>sales@fairmontclub.com</p>' +
     '</div>' +
   '</div>';
 }
@@ -673,6 +674,10 @@ function showAgreementPreview(data) {
         <div style="font-size: 0.72rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 6px;">Nominee Signature</div>
         <img src="${data.nomineeSignatureUrl}" alt="Nominee Signature" style="max-height: 100px; width: auto; max-width: 100%; border-radius: 4px;">
       </div>
+    </div>
+
+    <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-family: Arial, sans-serif; font-size: 0.78rem; color: #78350f; line-height: 1.5; text-align: left;">
+      <strong>Fairmont Club International</strong> (A Unit of Accor Club and Fivestar Alliance Private Limited) — <strong>Refund Policy:</strong> Kindly note that in case of any valid point of dissatisfaction, the member can cancel their ownership within 7 days of availing their 1st holiday by writing to us at <a href="mailto:sales@fairmontclub.com" style="color: #92400e; font-weight: 700;">sales@fairmontclub.com</a>, refund will be processed after deducting administration charges, ASF &amp; GST.
     </div>
 
     <div style="display: flex; gap: 12px; margin-top: 20px; border-top: 1.5px solid #e2e8f0; padding-top: 16px;">
@@ -1156,7 +1161,7 @@ async function forwardAgreementNow(agreementId) {
                <p><a href="${agr.pdfUrl || '#'}" style="padding:10px 20px;background:#8e795e;color:#0f0f0f;text-decoration:none;border-radius:5px;font-weight:bold;">View & Download Agreement PDF</a></p>
                <p>For queries, write to us at <a href="mailto:sales@fairmontclub.com">sales@fairmontclub.com</a>.</p>
                <br>
-               <p>Best Regards,<br><strong>Fairmont Club International</strong><br>sales@fairmontclub.com</p>`;
+               <p>Best Regards,<br><strong>Fairmont Club International</strong><br><span style="font-size:12px;color:#64748b;">(A Unit of Accor Club and Fivestar Alliance Private Limited)<br>LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301</span><br>sales@fairmontclub.com</p>`;
 
     // Backup to Firestore
     try {
@@ -1237,7 +1242,7 @@ async function checkAndAutoForwardAgreements() {
                    <p>Please find attached your Fairmont Club International Membership Agreement (ID: <strong>${esc(agr.agreementId)}</strong>).</p>
                    <p><a href="${agr.pdfUrl || '#'}" style="padding:10px 20px;background:#8e795e;color:#0f0f0f;text-decoration:none;border-radius:5px;font-weight:bold;">View & Download Agreement PDF</a></p>
                    <br>
-                   <p>Best Regards,<br><strong>Fairmont Club International Management</strong></p>`;
+                   <p>Best Regards,<br><strong>Fairmont Club International</strong><br><span style="font-size:12px;color:#64748b;">(A Unit of Accor Club and Fivestar Alliance Private Limited)<br>LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301</span><br>sales@fairmontclub.com</p>`;
 
         // Backup to Firestore
         try {
