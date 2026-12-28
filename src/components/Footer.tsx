@@ -115,8 +115,11 @@ export function Footer() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4 text-[10px] uppercase tracking-[0.16em] text-white/65 max-w-2xl">
-            <span>{SITE_BRAND.registeredOffice}</span>
+          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4 text-[11px] tracking-[0.08em] text-white/85 max-w-2xl">
+            <span>
+              <strong className="font-medium uppercase tracking-[0.16em] text-white">Registered Office:</strong>{" "}
+              {SITE_BRAND.registeredOffice}
+            </span>
             <select
               aria-label="Language"
               value={language}
@@ -136,15 +139,15 @@ export function Footer() {
         <div className="border-t border-white/20 pt-7 flex flex-col gap-4 text-[11px] text-white/75">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <Link href="/stays" className="hover:text-white transition-colors">
-              Privacy Notice (Placeholder)
+              Privacy Policy
             </Link>
             <span>•</span>
             <Link href="/stays" className="hover:text-white transition-colors">
-              Cookie Policy (Placeholder)
+              Cookie Policy
             </Link>
             <span>•</span>
-            <Link href="/stays" className="hover:text-white transition-colors">
-              Terms of Use (Placeholder)
+            <Link href="/membership" className="hover:text-white transition-colors">
+              Terms &amp; Conditions
             </Link>
             <span>•</span>
             <Link href="/stays" className="hover:text-white transition-colors">
@@ -152,8 +155,9 @@ export function Footer() {
             </Link>
           </div>
 
-          <p className="text-white/50 text-[11px]">
-            &copy; {SITE_BRAND.copyrightYear} {SITE_BRAND.legalName}. Client Demonstration Build.
+          <p className="text-white/65 text-[11px]">
+            &copy; {SITE_BRAND.copyrightYear} {SITE_BRAND.legalName} &middot;{" "}
+            {SITE_BRAND.registeredOffice}
           </p>
         </div>
       </div>

@@ -224,7 +224,8 @@ window.PDFGenerator = (() => {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7);
     doc.setTextColor(148, 163, 184);
-    doc.text(`Digital Agreement ID: ${data.agreementId} | Created By: Admin | IP Verified`, margin, 282);
+    doc.text(`Digital Agreement ID: ${data.agreementId} | Created By: Admin | IP Verified`, margin, 281);
+    doc.text('Regd. Office: LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301', margin, 285.5);
 
     // ==========================================
     // PAGE 2: TERMS AND CONDITIONS
@@ -300,6 +301,10 @@ window.PDFGenerator = (() => {
             "text": "7. If the Second Party gives written intimation after the expiry of 90 days from the date of purchase of the said Agreement then the amount will be non-refundable under any circumstances."
       },
       {
+            "title": "REFUND POLICY",
+            "text": "Kindly note that in case of any valid point of dissatisfaction, the member can cancel their ownership within 7 days of availing their 1st holiday by writing to us at sales@fairmontclub.com, refund will be processed after deducting administration charges, ASF & GST."
+      },
+      {
             "title": "COOLING-OFF PERIOD",
             "text": ""
       },
@@ -318,10 +323,6 @@ window.PDFGenerator = (() => {
       {
             "title": "",
             "text": "Note: The remaining amount after the aforesaid deductions will be credited to the Second Party in 90 working days directly."
-      },
-      {
-            "title": "REFUND POLICY",
-            "text": "Kindly note that in case of any valid point of dissatisfaction, the member can cancel their ownership within 7 days of availing their 1st holiday by writing to us at sales@fairmontclub.com, refund will be processed after deducting administration charges, ASF & GST."
       },
       {
             "title": "TERMS & CONDITIONS",
@@ -545,7 +546,8 @@ window.PDFGenerator = (() => {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7);
         doc.setTextColor(148, 163, 184);
-        doc.text(`Agreement ID: ${data.agreementId} | Fairmont Club International (A Unit of Accor Club and Fivestar Alliance Private Limited) — Digital Member Copy`, margin, 285);
+        doc.text(`Agreement ID: ${data.agreementId} | Fairmont Club International (A Unit of Accor Club and Fivestar Alliance Private Limited) — Digital Member Copy`, margin, 283);
+        doc.text('Regd. Office: LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301', margin, 287.5);
         
         doc.addPage();
         termsY = 20;
@@ -596,7 +598,8 @@ window.PDFGenerator = (() => {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7);
     doc.setTextColor(148, 163, 184);
-    doc.text('Fairmont Club International (A Unit of Accor Club and Fivestar Alliance Private Limited) — Digital Member Copy', margin, 282);
+    doc.text('Fairmont Club International (A Unit of Accor Club and Fivestar Alliance Private Limited) — Digital Member Copy', margin, 281);
+    doc.text('Regd. Office: LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301', margin, 285.5);
 
     // --- Save & Download ---
     const filename = `Fairmont_Agreement_${data.memberId || 'Form'}_${data.agreementId}.pdf`;

@@ -310,7 +310,7 @@ export const PAYMENT_AND_NOTES = {
     "All packages include dedicated concierge support, complimentary upgrades wherever available, early access to new resort additions, and exclusive member-only events throughout the year at no additional charge.",
   noteTitle: "Note",
   noteBody:
-    "In addition to the prices mentioned above, the member would have to pay an Annual Subscription Fee every year (irrespective of the usage). The Annual Subscription Fee T2 Apartment is Rs. 27,700/- and T1 Apartment is Rs. 18,800/-.",
+    "In addition to the prices mentioned above, the member would have to pay an Annual Subscription Fee every year (irrespective of the usage). The Annual Subscription Fee T2 Apartment is Rs. 27,700/- and T1 Apartment is Rs. 18,800/-. Refund Policy: Kindly note that in case of any valid point of dissatisfaction, the member can cancel their ownership within 7 days of availing their 1st holiday by writing to us at sales@fairmontclub.com, refund will be processed after deducting administration charges, ASF & GST.",
   noteFine: "* Terms and Conditions apply.",
 };
 

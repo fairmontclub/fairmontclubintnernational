@@ -1063,7 +1063,8 @@ function viewAgreementDetails(agreementId) {
       ${agr.aadhaarUrl ? `<a href="${agr.aadhaarUrl}" target="_blank" class="admin-btn admin-btn-ghost" style="font-size:0.75rem;padding:8px 16px;">📂 View Aadhaar Attachment</a>` : '<span style="font-size:0.75rem;color:var(--text-muted);">No Aadhaar file attachment</span>'}
       ${agr.panUrl ? `<a href="${agr.panUrl}" target="_blank" class="admin-btn admin-btn-ghost" style="font-size:0.75rem;padding:8px 16px;">📂 View Aadhaar Back Attachment</a>` : '<span style="font-size:0.75rem;color:var(--text-muted);">No Aadhaar Back file attachment</span>'}
       ${agr.photoUrl ? `<a href="${agr.photoUrl}" target="_blank" class="admin-btn admin-btn-ghost" style="font-size:0.75rem;padding:8px 16px;">📂 View Passport Photo File</a>` : ''}
-      ${agr.pdfUrl ? `<a href="${agr.pdfUrl}" target="_blank" class="admin-btn admin-btn-primary" style="font-size:0.75rem;padding:8px 16px;color:var(--navy);">📂 Open Generated PDF Copy</a>` : ''}
+      ${agr.pdfUrl ? `<a href="${agr.pdfUrl}" target="_blank" class="admin-btn admin-btn-ghost" style="font-size:0.75rem;padding:8px 16px;">📂 Open Stored PDF</a>` : ''}
+      <button type="button" class="admin-btn admin-btn-primary" style="font-size:0.75rem;padding:8px 16px;color:var(--navy);" onclick="recreatePDF('${esc(agr.agreementId)}')">📄 Download Latest Agreement PDF</button>
     </div>
   `;
 
