@@ -1,9 +1,6 @@
 import {
   DOMESTIC_CITY_COUNT,
-  DOMESTIC_HOTEL_COUNT,
   INTL_COUNTRY_COUNT,
-  INTL_HOTEL_COUNT,
-  TOTAL_CATALOG_COUNT,
 } from "./destinationsCatalog";
 
 export interface NavSubLink {
@@ -79,12 +76,12 @@ export const PRIMARY_NAV: NavItem[] = [
         heading: "Browse By Scope",
         links: [
           {
-            label: `India / Domestic (${DOMESTIC_HOTEL_COUNT} Hotels · ${DOMESTIC_CITY_COUNT} Cities)`,
+            label: "India / Domestic",
             href: "/india",
-            description: `Explore all ${DOMESTIC_HOTEL_COUNT} partner hotels & resorts across ${DOMESTIC_CITY_COUNT} Indian cities`,
+            description: `Explore partner hotels & resorts across Indian cities`,
           },
           {
-            label: `International (${INTL_HOTEL_COUNT} Hotels · ${INTL_COUNTRY_COUNT} Countries)`,
+            label: "International",
             href: "/international",
             description: "Explore global resorts across Asia, Europe, America, Africa, Oceania & Middle East",
           },
@@ -104,7 +101,7 @@ export const PRIMARY_NAV: NavItem[] = [
     ],
     featured: {
       eyebrow: "Complete Portfolio",
-      title: `${TOTAL_CATALOG_COUNT} Partner Hotels Worldwide`,
+      title: "Partner Hotels Worldwide",
       description: "Browse every domestic city and international resort with dedicated property detail pages.",
       image: "/images/destinations/india-hero.jpg",
       href: "/india",

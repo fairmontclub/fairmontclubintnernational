@@ -21,11 +21,7 @@ import { CURRENCIES, PRIMARY_NAV, NavItem, SITE_BRAND } from "@/data/siteConfig"
 import { PROPERTIES, Region } from "@/data/properties";
 import {
   ALL_CATALOG_HOTELS,
-  DOMESTIC_CITY_COUNT,
-  DOMESTIC_HOTEL_COUNT,
   getHotelDetailHref,
-  INTL_COUNTRY_COUNT,
-  INTL_HOTEL_COUNT,
 } from "@/data/destinationsCatalog";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 
@@ -226,7 +222,7 @@ export function Header() {
                       <div>
                         <span className="block font-semibold">India / Domestic</span>
                         <span className="text-[10px] text-[#6b6b6b]">
-                          {DOMESTIC_HOTEL_COUNT} Hotels · {DOMESTIC_CITY_COUNT} Cities
+                          Hotels &amp; Resorts Across India
                         </span>
                       </div>
                     </Link>
@@ -240,7 +236,7 @@ export function Header() {
                       <div>
                         <span className="block font-semibold">International</span>
                         <span className="text-[10px] text-[#6b6b6b]">
-                          {INTL_HOTEL_COUNT} Hotels · {INTL_COUNTRY_COUNT} Countries
+                          Global Resorts &amp; City Stays
                         </span>
                       </div>
                     </Link>
@@ -499,7 +495,7 @@ export function Header() {
                           onClick={() => setMenuOpen(false)}
                           className="text-sm text-white/80 hover:text-white transition-colors block"
                         >
-                          India / Domestic ({DOMESTIC_HOTEL_COUNT} Hotels)
+                          India / Domestic
                         </Link>
                       </li>
                       <li>
@@ -508,7 +504,7 @@ export function Header() {
                           onClick={() => setMenuOpen(false)}
                           className="text-sm text-white/80 hover:text-white transition-colors block"
                         >
-                          International ({INTL_HOTEL_COUNT} Hotels)
+                          International
                         </Link>
                       </li>
                       <li>
@@ -764,21 +760,21 @@ export function Header() {
             <div className="py-6 flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-[#666666]">
               <div className="flex flex-wrap items-center gap-4">
                 <span>
-                  {filteredFinder.length} Sanctuaries &amp; {ALL_CATALOG_HOTELS.length} Partner Hotels
+                  {filteredFinder.length} Curated Sanctuaries
                 </span>
                 <Link
                   href="/india"
                   onClick={() => setFinderOpen(false)}
                   className="text-[#0f0f0f] border-b border-[#0f0f0f] pb-0.5 hover:opacity-70"
                 >
-                  India / Domestic ({DOMESTIC_HOTEL_COUNT})
+                  India / Domestic
                 </Link>
                 <Link
                   href="/international"
                   onClick={() => setFinderOpen(false)}
                   className="text-[#0f0f0f] border-b border-[#0f0f0f] pb-0.5 hover:opacity-70"
                 >
-                  International ({INTL_HOTEL_COUNT})
+                  International
                 </Link>
               </div>
               <button

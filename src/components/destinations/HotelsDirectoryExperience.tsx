@@ -23,14 +23,12 @@ import "./fern-destinations.css";
 import {
   DOMESTIC_CITIES,
   DOMESTIC_CITY_COUNT,
-  DOMESTIC_HOTEL_COUNT,
   getDomesticHotels,
   getHotelDetailHref,
   getInternationalHotels,
   INTL_CONTINENTS,
   INTL_COUNTRIES,
   INTL_COUNTRY_COUNT,
-  INTL_HOTEL_COUNT,
   type CatalogHotel,
   type HotelScope,
   type IntlContinent,
@@ -250,9 +248,6 @@ export function HotelsDirectoryExperience({
 
           <div className="fd-chips">
             <span className="fd-chip">
-              {isDomestic ? `${DOMESTIC_HOTEL_COUNT} Hotels` : `${INTL_HOTEL_COUNT} Hotels`}
-            </span>
-            <span className="fd-chip">
               {isDomestic ? `${DOMESTIC_CITY_COUNT} Cities` : `${INTL_COUNTRY_COUNT} Countries`}
             </span>
             {!isDomestic && <span className="fd-chip">6 Continents</span>}
@@ -273,11 +268,6 @@ export function HotelsDirectoryExperience({
       {/* Navy Stats Bar */}
       <div className="fd-sbar">
         <div className="fd-sbar-in">
-          <div className="fd-sp">
-            <span className="fd-sp-n">{allHotels.length}</span>
-            <span className="fd-sp-l">Hotels</span>
-          </div>
-          <div className="fd-sp-d" />
           {!isDomestic ? (
             <>
               <div className="fd-sp">
@@ -341,8 +331,8 @@ export function HotelsDirectoryExperience({
           )}
         </button>
         <span className="text-xs font-semibold text-gray-600">
-          <strong className="text-[#041126]">{filteredHotels.length}</strong> of{" "}
-          {allHotels.length} hotels
+          {isDomestic ? "Domestic Stays" : "Global Stays"} · Page{" "}
+          <strong className="text-[#041126]">{safePage}</strong> of {totalPages}
         </span>
       </div>
 
@@ -571,9 +561,11 @@ export function HotelsDirectoryExperience({
               {/* Top Count & Sort Strip */}
               <div className="fd-ct">
                 <div className="fd-ct-info">
-                  Showing <strong>{pagedHotels.length}</strong> of{" "}
-                  <strong>{filteredHotels.length}</strong> hotels &nbsp;·&nbsp;{" "}
-                  <span>{PER_PAGE} per page</span>
+                  Page <strong>{safePage}</strong> of{" "}
+                  <strong>{totalPages}</strong> &nbsp;·&nbsp;{" "}
+                  <span>
+                    {isDomestic ? "Domestic Collection" : "Global Collection"}
+                  </span>
                 </div>
 
                 <div className="fd-ct-sort">
