@@ -49,7 +49,8 @@
     btnText.style.display = 'none';
     spinner.style.display = 'block';
 
-    // Generate unique voucher codes
+    // Generate unique voucher codes & persistent voucherId
+    const voucherId = generateVoucherRecordId();
     const codes = {
       movie: generateVoucherCode('MOV'),
       holiday: generateVoucherCode('HOL'),
@@ -61,7 +62,14 @@
     expiryDate.setFullYear(expiryDate.getFullYear() + 1);
 
     currentVoucherData = { 
-      name, email, phone, customerType, codes, 
+      voucherId,
+      name,
+      email: email.toLowerCase(),
+      phone,
+      phoneNormalized: normalizePhone10(phone),
+      customerType,
+      codes,
+      savedToDb: false,
       issueDate: issueDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
       expiryDate: expiryDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
     };
@@ -461,7 +469,12 @@
       }
 
       if (response && response.ok && resData && resData.status === 'success') {
-        showSendMsg('✅ ' + selectedTypes.length + ' voucher(s) PDF sent to ' + currentVoucherData.email + '!', 'success');
+        await saveIssuedVoucherToFirestore(selectedTypes, 'email_and_pdf');
+        showSendMsg('✅ ' + selectedTypes.length + ' voucher(s) PDF sent to ' + currentVoucherData.email + ' & saved to registry!', 'success');
+
+        if (typeof window.loadIssuedVouchers === 'function') {
+          window.loadIssuedVouchers();
+        }
 
         setTimeout(function() {
           document.getElementById('generateCouponForm').reset();
@@ -469,7 +482,7 @@
           if (typeof goBackToCoupons === 'function') {
             goBackToCoupons();
           }
-        }, 3500);
+        }, 3000);
       } else {
         throw new Error((resData && resData.message) || 'Unknown error from mail server');
       }
@@ -508,7 +521,14 @@
       var filename = 'Fairmont_Holiday_Voucher_' + currentVoucherData.name.replace(/\s+/g, '_') + '.pdf';
       pdf.save(filename);
 
-      showSendMsg('✅ PDF downloaded successfully!', 'success');
+      var selectedTypesDl = [];
+      selectedEls.forEach(function(el) { selectedTypesDl.push(el.value); });
+      await saveIssuedVoucherToFirestore(selectedTypesDl, 'local_pdf');
+      if (typeof window.loadIssuedVouchers === 'function') {
+        window.loadIssuedVouchers();
+      }
+
+      showSendMsg('✅ PDF downloaded & voucher saved for phone/code lookup!', 'success');
       setTimeout(function() {
         document.getElementById('sendVoucherMsg').style.display = 'none';
       }, 3000);
@@ -529,29 +549,29 @@
   function buildEmailBodyHTML(data, labels, codes) {
     var codeRows = '';
     for (var i = 0; i < labels.length; i++) {
-      codeRows += '<tr><td style="padding:8px 16px; font-size:14px; color:#475569; border-bottom:1px solid #e2e8f0;">' + labels[i] + '</td><td style="padding:8px 16px; font-size:16px; font-weight:700; color:#16a34a; letter-spacing:2px; border-bottom:1px solid #e2e8f0;">' + codes[i] + '</td></tr>';
+      codeRows += '<tr><td style="padding:10px 16px; font-size:14px; color:#334155; border-bottom:1px solid #e6dfd3;">' + labels[i] + '</td><td style="padding:10px 16px; font-size:16px; font-weight:700; color:#0f6b5e; letter-spacing:2px; border-bottom:1px solid #e6dfd3;">' + codes[i] + '</td></tr>';
     }
 
-    return '<div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #333; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">' +
-      '<div style="background: linear-gradient(135deg, #0f0f0f, #1c1c1c); padding: 30px 24px; text-align: center;">' +
-        '<h1 style="color: #ffffff; margin: 0 0 8px 0; font-size: 22px;">Fairmont Club International</h1>' +
-        '<p style="color: #93c5fd; margin: 0; font-size: 13px;">Your Premium Voucher' + (labels.length > 1 ? 's' : '') + '</p>' +
+    return '<div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #141b2d; background: #ffffff; border: 1px solid #e6dfd3; border-radius: 12px; overflow: hidden;">' +
+      '<div style="background: linear-gradient(135deg, #141b2d, #1e2942); padding: 30px 24px; text-align: center; border-bottom: 2px solid #b08d57;">' +
+        '<h1 style="color: #ffffff; margin: 0 0 8px 0; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase;">Fairmont Club International</h1>' +
+        '<p style="color: #d6b884; margin: 0; font-size: 13px; letter-spacing: 1px;">Your Luxury Privilege Voucher' + (labels.length > 1 ? 's' : '') + '</p>' +
       '</div>' +
       '<div style="padding: 28px 24px;">' +
-        '<h2 style="color: #0f0f0f; margin: 0 0 16px 0; font-size: 18px;">Dear ' + data.name + ',</h2>' +
+        '<h2 style="color: #141b2d; margin: 0 0 16px 0; font-size: 18px;">Dear ' + data.name + ',</h2>' +
         '<p style="line-height: 1.6; font-size: 14px; color: #475569;">We are delighted to present you with your exclusive <strong>Fairmont Club International</strong> voucher' + (labels.length > 1 ? 's' : '') + '. Please find your digital voucher PDF attached to this email.</p>' +
-        '<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin: 20px 0; overflow: hidden;">' +
+        '<div style="background: #faf8f4; border: 1px solid #e6dfd3; border-radius: 8px; margin: 20px 0; overflow: hidden;">' +
           '<table style="width: 100%; border-collapse: collapse;">' +
-            '<tr style="background: #0f0f0f;"><th style="padding:10px 16px; color:#fff; font-size:12px; text-align:left; text-transform:uppercase; letter-spacing:1px;">Voucher Type</th><th style="padding:10px 16px; color:#fff; font-size:12px; text-align:left; text-transform:uppercase; letter-spacing:1px;">Code</th></tr>' +
+            '<tr style="background: #141b2d;"><th style="padding:10px 16px; color:#f0dfc2; font-size:12px; text-align:left; text-transform:uppercase; letter-spacing:1px;">Voucher Type</th><th style="padding:10px 16px; color:#f0dfc2; font-size:12px; text-align:left; text-transform:uppercase; letter-spacing:1px;">Code</th></tr>' +
             codeRows +
           '</table>' +
         '</div>' +
         '<p style="font-size: 13px; color: #475569; line-height: 1.6;">📎 <strong>Please download the attached PDF</strong> to view and save your voucher' + (labels.length > 1 ? 's' : '') + '.</p>' +
-        '<p style="font-size: 12px; color: #64748b; line-height: 1.6; margin-top: 16px;">To redeem, please visit <a href="https://fairmontclub.com/vouchers" style="color: #2563eb;">fairmontclub.com/vouchers</a> or email us at <a href="mailto:sales@fairmontclub.com" style="color: #2563eb;">sales@fairmontclub.com</a>.</p>' +
+        '<p style="font-size: 12px; color: #64748b; line-height: 1.6; margin-top: 16px;">To verify or redeem online, visit <a href="https://fairmontclub.com/vouchers" style="color: #0f6b5e; font-weight: 600;">fairmontclub.com/vouchers</a> or email us at <a href="mailto:sales@fairmontclub.com" style="color: #0f6b5e; font-weight: 600;">sales@fairmontclub.com</a>.</p>' +
         '<p style="font-size: 11px; color: #94a3b8; margin-top: 20px; line-height: 1.5;">Terms and conditions apply. To redeem these vouchers, active membership with Fairmont Club International is a prerequisite as per our terms and conditions.</p>' +
       '</div>' +
-      '<div style="background: #f8fafc; padding: 16px 24px; text-align: center; border-top: 1px solid #e2e8f0;">' +
-        '<p style="font-size: 12px; color: #94a3b8; margin: 0;">Thanks & Regards,<br><strong>Fairmont Club International</strong><br>(A Unit of Accor Club and Fivestar Alliance Private Limited)<br>LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301<br>sales@fairmontclub.com</p>' +
+      '<div style="background: #faf8f4; padding: 16px 24px; text-align: center; border-top: 1px solid #e6dfd3;">' +
+        '<p style="font-size: 12px; color: #64748b; margin: 0;">Thanks &amp; Regards,<br><strong style="color:#141b2d;">Fairmont Club International</strong><br>(A Unit of Accor Club and Fivestar Alliance Private Limited)<br>LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301<br>sales@fairmontclub.com</p>' +
       '</div>' +
     '</div>';
   }
@@ -598,6 +618,126 @@
       msgEl.style.border = '1px solid #bfdbfe';
     }
   }
+
+  function normalizePhone10(rawPhone) {
+    var digits = String(rawPhone || '').replace(/\D/g, '');
+    return digits.length >= 10 ? digits.slice(-10) : digits;
+  }
+
+  function generateVoucherRecordId() {
+    var now = new Date();
+    var y = now.getFullYear();
+    var m = String(now.getMonth() + 1).padStart(2, '0');
+    var d = String(now.getDate()).padStart(2, '0');
+    var rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+    return 'VCH-' + y + m + d + '-' + rand;
+  }
+
+  async function saveIssuedVoucherToFirestore(selectedTypes, actionType) {
+    try {
+      if (!currentVoucherData || currentVoucherData.savedToDb) return true;
+      if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) return false;
+      var db = firebase.firestore();
+      var selectedCodesMap = {};
+      var codeList = [];
+      selectedTypes.forEach(function (t) {
+        if (currentVoucherData.codes && currentVoucherData.codes[t]) {
+          selectedCodesMap[t] = currentVoucherData.codes[t];
+          codeList.push(currentVoucherData.codes[t]);
+        }
+      });
+      if (!codeList.length) return false;
+
+      var staffEmpId = (window.currentAdminEmpId || sessionStorage.getItem('fci_admin_empId') || '').toString().slice(0, 80);
+      var staffName = (window.currentAdminName || sessionStorage.getItem('fci_admin_name') || '').toString().slice(0, 120);
+
+      var payload = {
+        voucherId: currentVoucherData.voucherId,
+        name: currentVoucherData.name.slice(0, 150),
+        email: currentVoucherData.email.toLowerCase(),
+        phone: currentVoucherData.phone.slice(0, 30),
+        phoneNormalized: currentVoucherData.phoneNormalized || normalizePhone10(currentVoucherData.phone),
+        customerType: currentVoucherData.customerType === 'Member' ? 'Member' : 'Non-Member',
+        selectedTypes: selectedTypes,
+        codes: selectedCodesMap,
+        codeList: codeList,
+        issueDate: currentVoucherData.issueDate,
+        expiryDate: currentVoucherData.expiryDate,
+        status: 'active',
+        actionType: actionType || 'email_and_pdf',
+        createdBy: staffEmpId,
+        createdByName: staffName,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      await db.collection('vouchers').doc(currentVoucherData.voucherId).set(payload);
+      currentVoucherData.savedToDb = true;
+      return true;
+    } catch (saveErr) {
+      console.warn('Could not persist voucher to Firestore:', saveErr);
+      return false;
+    }
+  }
+
+  var allIssuedVouchersCache = [];
+
+  window.filterIssuedVouchersTable = function () {
+    renderIssuedVouchersRows(allIssuedVouchersCache);
+  };
+
+  function renderIssuedVouchersRows(list) {
+    var tbody = document.getElementById('issuedVouchersTableBody');
+    if (!tbody) return;
+    var q = (document.getElementById('voucherRegistrySearch')?.value || '').trim().toLowerCase();
+    var filtered = list.filter(function (v) {
+      if (!q) return true;
+      var hay = [
+        v.voucherId, v.name, v.phone, v.phoneNormalized, v.email, v.customerType,
+        Array.isArray(v.codeList) ? v.codeList.join(' ') : ''
+      ].join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:28px; color:#64748b;">No matching issued vouchers found yet.</td></tr>';
+      return;
+    }
+
+    var escHtml = function (s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    };
+
+    tbody.innerHTML = filtered.map(function (v) {
+      var badgeBg = v.customerType === 'Member' ? 'background:#fef3c7;color:#92400e;border:1px solid #fde68a;' : 'background:#e2e8f0;color:#334155;border:1px solid #cbd5e1;';
+      var codesHtml = (v.codeList || []).map(function (c) {
+        return '<span style="display:inline-block;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:2px 6px;font-family:monospace;font-size:0.74rem;font-weight:700;margin:2px 4px 2px 0;">' + escHtml(c) + '</span>';
+      }).join('');
+      var statusCls = v.status === 'active' ? 'active' : 'pending';
+      return '<tr>' +
+        '<td><strong>' + escHtml(v.name) + '</strong><br><span style="display:inline-block;font-size:0.65rem;font-weight:700;padding:2px 6px;border-radius:4px;margin-top:3px;' + badgeBg + '">' + escHtml(v.customerType) + '</span></td>' +
+        '<td><div>' + escHtml(v.phone) + '</div><div style="font-size:0.75rem;color:#64748b;">' + escHtml(v.email) + '</div></td>' +
+        '<td>' + codesHtml + '</td>' +
+        '<td style="font-size:0.78rem;color:#475569;"><div>Issued: ' + escHtml(v.issueDate) + '</div><div>Valid: ' + escHtml(v.expiryDate) + '</div></td>' +
+        '<td><span class="status-pill ' + statusCls + '">' + escHtml((v.status || 'active').toUpperCase()) + '</span></td>' +
+        '<td style="font-size:0.76rem;color:#64748b;">' + escHtml(v.voucherId) + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  window.loadIssuedVouchers = async function () {
+    var tbody = document.getElementById('issuedVouchersTableBody');
+    if (!tbody) return;
+    if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) return;
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:#64748b;">Loading issued vouchers...</td></tr>';
+    try {
+      var snap = await firebase.firestore().collection('vouchers').orderBy('createdAt', 'desc').limit(100).get();
+      allIssuedVouchersCache = snap.docs.map(function (d) { return Object.assign({ voucherId: d.id }, d.data()); });
+      renderIssuedVouchersRows(allIssuedVouchersCache);
+    } catch (err) {
+      console.warn('Could not load issued vouchers:', err);
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:#991b1b;">Unable to load vouchers registry (' + (err.message || 'error') + ').</td></tr>';
+    }
+  };
 
   function generateVoucherCode(prefix) {
     var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';

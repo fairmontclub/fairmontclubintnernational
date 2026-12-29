@@ -246,6 +246,52 @@ rules_version = '2';
 //   - Locked down to server-only (Admin SDK / Service Account) to prevent
 //     unauthenticated OTP reading or tampering.
 //
+// Collection: vouchers
+// Document ID: voucherId (4..64 chars; public lookup/redemption via Admin API)
+// Fields:
+//   - voucherId: string (required, 4..64, matches doc ID, immutable)
+//   - name: string (required, 1..150)
+//   - email: string (required, valid email, <= 200)
+//   - phone: string (required, 5..30)
+//   - phoneNormalized: string (required, 5..20)
+//   - customerType: string (required, enum: Member|Non-Member)
+//   - selectedTypes: list (required, 1..10 strings, each 1..40)
+//   - codeList: list (required, 1..10 strings, each 1..80)
+//   - codes: map (required, 1..10 entries, keys 1..40, string values 1..80)
+//   - issueDate: string (required, 1..40)
+//   - expiryDate: string (required, 1..40)
+//   - status: string (required, enum: active|redeemed|expired|cancelled)
+//   - createdAt: timestamp (required, == request.time on create, immutable)
+//   - memberId: string (optional, <= 50)
+//   - createdBy: string (optional, <= 80)
+//   - createdByName: string (optional, <= 120)
+//   - actionType: string (optional, <= 40)
+//   - notes: string (optional, <= 500)
+//   - redeemedAt: timestamp|null (optional)
+//   - updatedAt: timestamp|null (optional)
+//
+// Collection: payment_requests
+// Document ID: paymentId (4..64 chars; created server-side via POST /api/pay-now)
+// Fields:
+//   - paymentId: string (required, 4..64, matches doc ID, immutable)
+//   - name: string (required, 1..150)
+//   - email: string (required, valid email, <= 200)
+//   - phone: string (required, 5..30)
+//   - phoneNormalized: string (required, 5..20)
+//   - purpose: string (required, 1..100)
+//   - paymentMode: string (required, 1..80)
+//   - amount: number (required, 1..10000000)
+//   - currency: string (required, 1..10)
+//   - status: string (required, enum: pending_verification|verified|failed|refunded)
+//   - createdAt: timestamp (required, immutable)
+//   - memberId: string (optional, <= 60)
+//   - transactionRef: string (optional, <= 120)
+//   - notes: string (optional, <= 1000)
+//   - adminRemarks: string (optional, <= 1000)
+//   - verifiedBy: string (optional, <= 80)
+//   - verifiedAt: timestamp|null (optional)
+//   - updatedAt: timestamp|null (optional)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -415,6 +461,53 @@ service cloud.firestore {
 
     function isValidMap(mapData, allowedKeys) {
       return mapData is map && mapData.keys().hasOnly(allowedKeys);
+    }
+
+    function isValidStringListItem(listVal, idx, maxItemLen) {
+      return listVal.size() <= idx ||
+        (listVal[idx] is string && listVal[idx].size() >= 1 && listVal[idx].size() <= maxItemLen);
+    }
+
+    function isValidStringList10(listVal, minSize, maxSize, maxItemLen) {
+      return listVal is list &&
+        listVal.size() >= minSize &&
+        listVal.size() <= maxSize &&
+        isValidStringListItem(listVal, 0, maxItemLen) &&
+        isValidStringListItem(listVal, 1, maxItemLen) &&
+        isValidStringListItem(listVal, 2, maxItemLen) &&
+        isValidStringListItem(listVal, 3, maxItemLen) &&
+        isValidStringListItem(listVal, 4, maxItemLen) &&
+        isValidStringListItem(listVal, 5, maxItemLen) &&
+        isValidStringListItem(listVal, 6, maxItemLen) &&
+        isValidStringListItem(listVal, 7, maxItemLen) &&
+        isValidStringListItem(listVal, 8, maxItemLen) &&
+        isValidStringListItem(listVal, 9, maxItemLen);
+    }
+
+    function isValidMapEntryString(mapVal, keysList, idx, maxKeyLen, maxValLen) {
+      return keysList.size() <= idx ||
+        (keysList[idx] is string &&
+         keysList[idx].size() >= 1 &&
+         keysList[idx].size() <= maxKeyLen &&
+         mapVal[keysList[idx]] is string &&
+         mapVal[keysList[idx]].size() >= 1 &&
+         mapVal[keysList[idx]].size() <= maxValLen);
+    }
+
+    function isValidCodesMap(codes) {
+      return codes is map &&
+        codes.size() >= 1 &&
+        codes.size() <= 10 &&
+        isValidMapEntryString(codes, codes.keys(), 0, 40, 80) &&
+        isValidMapEntryString(codes, codes.keys(), 1, 40, 80) &&
+        isValidMapEntryString(codes, codes.keys(), 2, 40, 80) &&
+        isValidMapEntryString(codes, codes.keys(), 3, 40, 80) &&
+        isValidMapEntryString(codes, codes.keys(), 4, 40, 80) &&
+        isValidMapEntryString(codes, codes.keys(), 5, 40, 80) &&
+        isValidMapEntryString(codes, codes.keys(), 6, 40, 80) &&
+        isValidMapEntryString(codes, codes.keys(), 7, 40, 80) &&
+        isValidMapEntryString(codes, codes.keys(), 8, 40, 80) &&
+        isValidMapEntryString(codes, codes.keys(), 9, 40, 80);
     }
 
     // ===============================================================
@@ -839,6 +932,77 @@ service cloud.firestore {
         docId.matches("^" + request.auth.token.employeeId.upper() + "_\\d{4}-\\d{2}-\\d{2}$");
     }
 
+    function isValidVoucher(data, voucherId) {
+      let allowed = [
+        'voucherId', 'name', 'email', 'phone', 'phoneNormalized',
+        'customerType', 'selectedTypes', 'codeList', 'codes',
+        'issueDate', 'expiryDate', 'status', 'createdAt',
+        'memberId', 'createdBy', 'createdByName', 'actionType',
+        'notes', 'redeemedAt', 'updatedAt'
+      ];
+      return hasRequiredFields([
+          'voucherId', 'name', 'email', 'phone', 'phoneNormalized',
+          'customerType', 'selectedTypes', 'codeList', 'codes',
+          'issueDate', 'expiryDate', 'status', 'createdAt'
+        ]) &&
+        hasOnlyAllowedFields(allowed) &&
+        isValidString(data.voucherId, 4, 64) &&
+        data.voucherId == voucherId &&
+        isValidString(data.name, 1, 150) &&
+        isValidEmail(data.email) &&
+        isValidString(data.phone, 5, 30) &&
+        isValidString(data.phoneNormalized, 5, 20) &&
+        data.customerType in ['Member', 'Non-Member'] &&
+        isValidStringList10(data.selectedTypes, 1, 10, 40) &&
+        isValidStringList10(data.codeList, 1, 10, 80) &&
+        isValidCodesMap(data.codes) &&
+        isValidString(data.issueDate, 1, 40) &&
+        isValidString(data.expiryDate, 1, 40) &&
+        data.status in ['active', 'redeemed', 'expired', 'cancelled'] &&
+        data.createdAt is timestamp &&
+        isValidOptionalString(data, 'memberId', 0, 50) &&
+        isValidOptionalString(data, 'createdBy', 0, 80) &&
+        isValidOptionalString(data, 'createdByName', 0, 120) &&
+        isValidOptionalString(data, 'actionType', 0, 40) &&
+        isValidOptionalString(data, 'notes', 0, 500) &&
+        isValidOptionalTimestampOrNull(data, 'redeemedAt') &&
+        isValidOptionalTimestampOrNull(data, 'updatedAt');
+    }
+
+    function isValidPaymentRequest(data, paymentId) {
+      let allowed = [
+        'paymentId', 'name', 'email', 'phone', 'phoneNormalized',
+        'purpose', 'paymentMode', 'amount', 'currency', 'status',
+        'createdAt', 'memberId', 'transactionRef', 'notes',
+        'adminRemarks', 'verifiedBy', 'verifiedAt', 'updatedAt'
+      ];
+      return hasRequiredFields([
+          'paymentId', 'name', 'email', 'phone', 'phoneNormalized',
+          'purpose', 'paymentMode', 'amount', 'currency', 'status',
+          'createdAt'
+        ]) &&
+        hasOnlyAllowedFields(allowed) &&
+        isValidString(data.paymentId, 4, 64) &&
+        data.paymentId == paymentId &&
+        isValidString(data.name, 1, 150) &&
+        isValidEmail(data.email) &&
+        isValidString(data.phone, 5, 30) &&
+        isValidString(data.phoneNormalized, 5, 20) &&
+        isValidString(data.purpose, 1, 100) &&
+        isValidString(data.paymentMode, 1, 80) &&
+        data.amount is number && data.amount >= 1 && data.amount <= 10000000 &&
+        isValidString(data.currency, 1, 10) &&
+        data.status in ['pending_verification', 'verified', 'failed', 'refunded'] &&
+        data.createdAt is timestamp &&
+        isValidOptionalString(data, 'memberId', 0, 60) &&
+        isValidOptionalString(data, 'transactionRef', 0, 120) &&
+        isValidOptionalString(data, 'notes', 0, 1000) &&
+        isValidOptionalString(data, 'adminRemarks', 0, 1000) &&
+        isValidOptionalString(data, 'verifiedBy', 0, 80) &&
+        isValidOptionalTimestampOrNull(data, 'verifiedAt') &&
+        isValidOptionalTimestampOrNull(data, 'updatedAt');
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -1081,6 +1245,31 @@ service cloud.firestore {
     // 12. otp_tokens (Server-managed only; prevents unauthenticated OTP theft)
     match /otp_tokens/{email} {
       allow read, write: if false;
+    }
+
+    // 13. vouchers (Promotional vouchers; CRM staff access, public lookup/redemption via Admin API)
+    match /vouchers/{voucherId} {
+      allow read: if isAnyStaff();
+
+      allow create: if isSalesStaff() &&
+        isValidVoucher(request.resource.data, voucherId) &&
+        request.resource.data.createdAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidVoucher(request.resource.data, voucherId) &&
+        areImmutableFieldsUnchanged(['voucherId', 'createdAt']);
+
+      allow delete: if isSuperAdmin();
+    }
+
+    // 14. payment_requests (Customer payment submissions; created exclusively server-side via POST /api/pay-now)
+    match /payment_requests/{paymentId} {
+      allow read: if isAdmin();
+      allow create: if false;
+      allow update: if isAdmin() &&
+        isValidPaymentRequest(request.resource.data, paymentId) &&
+        areImmutableFieldsUnchanged(['paymentId', 'createdAt']);
+      allow delete: if isSuperAdmin();
     }
   }
 }

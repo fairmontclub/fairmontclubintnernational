@@ -11,10 +11,19 @@ import {
   ChevronDown,
   ChevronRight,
   Compass,
+  CreditCard,
   Globe,
+  Home,
+  Info,
+  Mail,
+  MapPin,
   Menu,
   Phone,
+  Plane,
   Search,
+  Sparkles,
+  Ticket,
+  User,
   X,
 } from "lucide-react";
 import { BrandMark } from "./BrandMark";
@@ -313,7 +322,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* Full-Screen Atmospheric Navigation Overlay */}
+      {/* Redesigned Luxury Split Menu Drawer (Midnight Slate + Warm Ivory + Emerald Teal Palette) */}
       {menuOpen && (
         <div
           ref={menuDialogRef}
@@ -322,122 +331,192 @@ export function Header() {
           aria-modal="true"
           aria-label="Site navigation"
           data-lenis-prevent
-          className="fixed inset-0 z-[600] bg-[#0d100f]/96 backdrop-blur-xl text-white overflow-y-auto overscroll-contain animate-overlay-in flex flex-col justify-between focus:outline-none"
+          className="fixed inset-0 z-[600] bg-[#141b2d]/70 backdrop-blur-md animate-overlay-in flex justify-end lg:justify-stretch focus:outline-none"
         >
-          {/* Overlay Top Bar */}
-          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-10 lg:px-14 pt-5 sm:pt-7 pb-4 sm:pb-6 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
-            <button
-              type="button"
-              onClick={() => setMenuOpen(false)}
-              aria-label="Close navigation menu"
-              className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center text-white/85 hover:text-white transition-colors cursor-pointer"
-            >
-              <X className="w-6 h-6 stroke-[1.25]" />
-            </button>
+          {/* Backdrop click-to-close on mobile/tablet left sliver */}
+          <button
+            type="button"
+            aria-label="Close navigation backdrop"
+            onClick={() => setMenuOpen(false)}
+            className="flex-1 lg:hidden cursor-pointer bg-transparent"
+          />
 
-            <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-3 min-w-0">
-              <a
-                href="/admin-login"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-full border border-white/30 px-2.5 sm:px-5 py-2 sm:py-2.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.18em] text-white/90 hover:bg-white/15 transition-colors whitespace-nowrap"
-              >
-                Office CRM
-              </a>
-              <a
-                href="/member/login"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-full border border-[#8e795e]/70 px-2.5 sm:px-5 py-2 sm:py-2.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.2em] text-[#e4d5bd] hover:bg-[#8e795e] hover:text-white transition-colors whitespace-nowrap"
-              >
-                Member Login
-              </a>
-              <Link
-                href="/stays"
-                onClick={() => setMenuOpen(false)}
-                className="hidden sm:inline-flex rounded-full border border-white/45 px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white hover:bg-white hover:text-black transition-colors whitespace-nowrap"
-              >
-                Inquire Now
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setFinderOpen(true);
-                }}
-                className="rounded-full bg-white text-[#0d100f] px-3 sm:px-6 py-2 sm:py-2.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.22em] hover:bg-[#e5e2dc] transition-colors cursor-pointer whitespace-nowrap"
-              >
-                Stay Finder
-              </button>
-            </div>
-          </div>
-
-          {/* Overlay Center 2-Column Content */}
-          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-10 lg:px-14 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center flex-1">
-            {/* Left Primary Navigation List */}
-            <nav
-              aria-label="Full screen menu"
-              className="lg:col-span-5 space-y-3 sm:space-y-4"
-            >
+          {/* Primary Menu Drawer Column (Warm Ivory Pearl surface) */}
+          <div className="w-[90vw] max-w-[430px] lg:w-[440px] lg:max-w-none h-full bg-[#faf8f4] text-[#141b2d] flex flex-col shadow-2xl border-l lg:border-l-0 lg:border-r border-[#e6dfd3] overflow-hidden">
+            {/* Drawer Header Band */}
+            <div className="bg-[#141b2d] text-white px-5 py-4 flex items-center justify-between gap-3 border-b border-[#b08d57]/35 shrink-0">
               <Link
                 href="/"
                 onClick={() => setMenuOpen(false)}
-                className={`group flex items-center gap-3 text-xl sm:text-2xl font-light uppercase tracking-[0.12em] transition-opacity ${
-                  isHome ? "text-white" : "text-white/70 hover:text-white"
+                className="flex items-center gap-2.5 min-w-0"
+              >
+                <div className="w-8 h-8 rounded-lg bg-[#b08d57]/20 border border-[#d6b884]/50 flex items-center justify-center font-serif text-base text-[#f0dfc2] shrink-0">
+                  F
+                </div>
+                <div className="min-w-0">
+                  <span className="block font-serif text-sm tracking-[0.14em] uppercase text-white truncate">
+                    Fairmont Club
+                  </span>
+                  <span className="block text-[9px] uppercase tracking-[0.26em] text-[#d6b884]">
+                    International
+                  </span>
+                </div>
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-4.5 h-4.5" />
+              </button>
+            </div>
+
+            {/* Welcome / Traveller Strip */}
+            <div className="bg-white px-5 py-4 border-b border-[#e6dfd3] flex items-center justify-between gap-3 shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-full bg-[#141b2d] text-[#f0dfc2] flex items-center justify-center shrink-0">
+                  <User className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[#141b2d] leading-tight">
+                    Welcome, Traveller
+                  </p>
+                  <p className="text-[11px] text-[#64748b] truncate">
+                    Access your trips &amp; club privileges
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col items-end gap-1 shrink-0">
+                <a
+                  href="/member/login"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#141b2d] hover:bg-[#1e2942] text-white px-3.5 py-2 text-[11px] font-semibold tracking-wide transition-colors whitespace-nowrap"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 text-[#d6b884]" />
+                  <span>Member Login</span>
+                </a>
+                <a
+                  href="/admin-login"
+                  onClick={() => setMenuOpen(false)}
+                  className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0f6b5e] hover:underline"
+                >
+                  Office CRM Login
+                </a>
+              </div>
+            </div>
+
+            {/* Scrollable Navigation Links */}
+            <nav
+              aria-label="Primary drawer menu"
+              className="flex-1 overflow-y-auto overscroll-contain px-5 py-5 space-y-1.5"
+            >
+              <div className="flex items-center justify-between px-1 mb-2">
+                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#94a3b8]">
+                  Main Navigation
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setFinderOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0f6b5e] hover:underline cursor-pointer"
+                >
+                  <Search className="w-3 h-3" />
+                  <span>Stay Finder</span>
+                </button>
+              </div>
+
+              <Link
+                href="/"
+                onClick={() => setMenuOpen(false)}
+                className={`flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl transition-colors ${
+                  isHome
+                    ? "bg-[#eef6f4] text-[#0f6b5e] font-semibold"
+                    : "text-[#141b2d] hover:bg-white"
                 }`}
               >
-                <span
-                  className={`w-1.5 h-1.5 rounded-full bg-white transition-opacity ${
-                    isHome ? "opacity-100" : "opacity-0 group-hover:opacity-60"
-                  }`}
-                />
-                <span>Home</span>
+                <span className="w-9 h-9 rounded-lg bg-[#f1ede5] border border-[#e6dfd3] flex items-center justify-center text-[#141b2d] shrink-0">
+                  <Home className="w-4 h-4" />
+                </span>
+                <span className="text-sm font-medium">Home</span>
               </Link>
 
               {PRIMARY_NAV.map((item) => {
                 const isActive = expandedNavId === item.id;
                 const isRouteActive = pathname.startsWith(item.href) && item.href !== "/";
-                return (
-                  <div key={item.id} className="space-y-2">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full bg-white transition-opacity ${
-                          isRouteActive || isActive ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-                      {item.columns ? (
-                        <button
-                          type="button"
-                          onMouseEnter={() => setExpandedNavId(item.id)}
-                          onClick={() =>
-                            setExpandedNavId(isActive ? null : item.id)
-                          }
-                          className={`flex items-center gap-2.5 text-xl sm:text-2xl font-light uppercase tracking-[0.12em] transition-colors cursor-pointer ${
-                            isActive ? "text-white" : "text-white/75 hover:text-white"
-                          }`}
-                        >
-                          <span>{item.label}</span>
-                          <ChevronRight
-                            className={`w-4 h-4 transition-transform duration-300 ${
-                              isActive ? "translate-x-1 text-white" : "text-white/50"
-                            }`}
-                          />
-                        </button>
-                      ) : (
-                        <Link
-                          href={item.href}
-                          onClick={() => setMenuOpen(false)}
-                          className="text-xl sm:text-2xl font-light uppercase tracking-[0.12em] text-white/75 hover:text-white transition-colors"
-                        >
-                          {item.label}
-                        </Link>
-                      )}
-                    </div>
 
-                    {/* Mobile / Accordion Sublinks */}
+                const iconMap: Record<string, React.ReactNode> = {
+                  destinations: <MapPin className="w-4 h-4" />,
+                  experiences: <Compass className="w-4 h-4" />,
+                  residences: <Building2 className="w-4 h-4" />,
+                  voyages: <Plane className="w-4 h-4" />,
+                  membership: <Sparkles className="w-4 h-4" />,
+                  about: <Info className="w-4 h-4" />,
+                };
+
+                return (
+                  <div key={item.id} className="space-y-1">
+                    {item.columns ? (
+                      <button
+                        type="button"
+                        onMouseEnter={() => setExpandedNavId(item.id)}
+                        onClick={() => setExpandedNavId(isActive ? null : item.id)}
+                        className={`w-full flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-xl transition-colors cursor-pointer ${
+                          isActive || isRouteActive
+                            ? "bg-[#eef6f4] text-[#0f6b5e] font-semibold"
+                            : "text-[#141b2d] hover:bg-white"
+                        }`}
+                      >
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <span className="w-9 h-9 rounded-lg bg-[#f1ede5] border border-[#e6dfd3] flex items-center justify-center text-[#141b2d] shrink-0">
+                            {iconMap[item.id] || <Globe className="w-4 h-4" />}
+                          </span>
+                          <span className="text-sm font-medium truncate">
+                            {item.label}
+                          </span>
+                        </div>
+                        <ChevronRight
+                          className={`w-4 h-4 shrink-0 transition-transform ${
+                            isActive ? "rotate-90 text-[#0f6b5e]" : "text-[#94a3b8]"
+                          }`}
+                        />
+                      </button>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        onClick={() => setMenuOpen(false)}
+                        className={`flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-xl transition-colors ${
+                          isRouteActive
+                            ? "bg-[#eef6f4] text-[#0f6b5e] font-semibold"
+                            : "text-[#141b2d] hover:bg-white"
+                        }`}
+                      >
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <span className="w-9 h-9 rounded-lg bg-[#f1ede5] border border-[#e6dfd3] flex items-center justify-center text-[#141b2d] shrink-0">
+                            {iconMap[item.id] || <Sparkles className="w-4 h-4" />}
+                          </span>
+                          <span className="text-sm font-medium truncate">
+                            {item.label}
+                          </span>
+                        </div>
+                        {item.id === "membership" && (
+                          <span className="rounded-full bg-[#141b2d] text-[#f0dfc2] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                            VIP
+                          </span>
+                        )}
+                      </Link>
+                    )}
+
+                    {/* Accordion Sublinks for expandable sections */}
                     {item.columns && isActive && (
-                      <div className="lg:hidden pl-6 py-2 space-y-3 border-l border-white/15 ml-0.5">
+                      <div className="lg:hidden ml-11 pl-3 py-1.5 space-y-2 border-l border-[#d6cfc2]">
                         {item.columns.map((col) => (
-                          <div key={col.heading} className="space-y-1.5">
-                            <p className="text-[10px] uppercase tracking-[0.2em] text-white/45">
+                          <div key={col.heading} className="space-y-1">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#94a3b8]">
                               {col.heading}
                             </p>
                             {col.links.map((link) => (
@@ -445,7 +524,7 @@ export function Header() {
                                 key={link.label}
                                 href={link.href}
                                 onClick={() => setMenuOpen(false)}
-                                className="block text-sm text-white/80 hover:text-white py-0.5"
+                                className="block text-xs font-medium text-[#334155] hover:text-[#0f6b5e] py-1"
                               >
                                 {link.label}
                               </Link>
@@ -457,16 +536,106 @@ export function Header() {
                   </div>
                 );
               })}
+
+              {/* Direct Quick Links matching screenshot flow */}
+              <Link
+                href="/safari"
+                onClick={() => setMenuOpen(false)}
+                className={`flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl transition-colors ${
+                  isSafari
+                    ? "bg-[#eef6f4] text-[#0f6b5e] font-semibold"
+                    : "text-[#141b2d] hover:bg-white"
+                }`}
+              >
+                <span className="w-9 h-9 rounded-lg bg-[#f8f3ec] border border-[#d6b884]/60 flex items-center justify-center text-[#8e6426] shrink-0">
+                  <Compass className="w-4 h-4" />
+                </span>
+                <span className="text-sm font-medium">Wildlife Safari</span>
+              </Link>
+
+              <Link
+                href="/stays"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl text-[#141b2d] hover:bg-white transition-colors"
+              >
+                <span className="w-9 h-9 rounded-lg bg-[#f1ede5] border border-[#e6dfd3] flex items-center justify-center text-[#141b2d] shrink-0">
+                  <Plane className="w-4 h-4" />
+                </span>
+                <span className="text-sm font-medium">Travel Desk</span>
+              </Link>
             </nav>
 
-            {/* Right Desktop Subcategory + Featured Editorial Cards */}
-            <div className="hidden lg:grid lg:col-span-7 grid-cols-12 gap-8 items-start">
-              {/* Subcategory Links */}
-              <div className="col-span-5 space-y-6 border-l border-white/12 pl-8">
+            {/* Drawer Footer: Concierge Contact + Voucher & Pay Now Buttons */}
+            <div className="bg-white border-t border-[#e6dfd3] px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] space-y-3.5 shrink-0">
+              <div className="space-y-1.5 text-xs text-[#475569]">
+                <a
+                  href={`mailto:${SITE_BRAND.conciergeEmail}`}
+                  className="flex items-center gap-2.5 hover:text-[#0f6b5e] transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-[#0f6b5e] shrink-0" />
+                  <span className="font-medium truncate">
+                    {SITE_BRAND.conciergeEmail}
+                  </span>
+                </a>
+                <div className="flex items-center gap-2.5 text-[11px] text-[#64748b]">
+                  <MapPin className="w-4 h-4 text-[#b08d57] shrink-0" />
+                  <span className="truncate">
+                    LG01, Triangles Business Park, Sector-63, Noida
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <Link
+                  href="/vouchers"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#141b2d] hover:bg-[#1e2942] text-white py-3 px-4 text-xs font-semibold tracking-wide transition-colors shadow-sm"
+                >
+                  <Ticket className="w-4 h-4 text-[#d6b884]" />
+                  <span>Voucher</span>
+                </Link>
+                <Link
+                  href="/pay-now"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f6b5e] hover:bg-[#0b5248] text-white py-3 px-4 text-xs font-semibold tracking-wide transition-colors shadow-sm"
+                >
+                  <CreditCard className="w-4 h-4 text-[#8be0d2]" />
+                  <span>Pay Now</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop Right Showcase Panel (Deep Midnight Slate) */}
+          <div className="hidden lg:flex flex-1 flex-col justify-between bg-[#141b2d]/97 text-white px-12 xl:px-16 py-10 overflow-y-auto">
+            <div className="flex items-center justify-between gap-4 border-b border-white/12 pb-6">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.26em] text-[#d6b884] font-semibold">
+                  Curated Privileges &amp; Direct Settlement
+                </p>
+                <p className="font-serif text-2xl text-white mt-1">
+                  Explore Resorts, Safaris, Vouchers &amp; Member Benefits
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setFinderOpen(true);
+                }}
+                className="rounded-full bg-[#0f6b5e] hover:bg-[#0b5248] text-white px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer"
+              >
+                Open Stay Finder
+              </button>
+            </div>
+
+            {/* Subcategory + Visual Cards */}
+            <div className="grid grid-cols-12 gap-8 items-start my-auto py-8">
+              <div className="col-span-5 space-y-6 border-r border-white/12 pr-8">
                 {activeCategory?.columns ? (
                   activeCategory.columns.map((col) => (
                     <div key={col.heading}>
-                      <p className="text-[10px] uppercase tracking-[0.22em] text-white/45 mb-3">
+                      <p className="text-[10px] uppercase tracking-[0.22em] text-[#d6b884] mb-3">
                         {col.heading}
                       </p>
                       <ul className="space-y-2.5">
@@ -475,7 +644,7 @@ export function Header() {
                             <Link
                               href={sub.href}
                               onClick={() => setMenuOpen(false)}
-                              className="text-sm text-white/80 hover:text-white transition-colors block"
+                              className="text-sm text-white/85 hover:text-[#8be0d2] transition-colors block"
                             >
                               {sub.label}
                             </Link>
@@ -486,44 +655,44 @@ export function Header() {
                   ))
                 ) : (
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-white/45 mb-3">
-                      Partner Collections
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-[#d6b884] mb-3">
+                      Quick Guest Services
                     </p>
-                    <ul className="space-y-2.5">
+                    <ul className="space-y-3">
+                      <li>
+                        <Link
+                          href="/vouchers"
+                          onClick={() => setMenuOpen(false)}
+                          className="text-sm text-white/85 hover:text-[#8be0d2] transition-colors block"
+                        >
+                          Check Issued Voucher by Phone or Code →
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/pay-now"
+                          onClick={() => setMenuOpen(false)}
+                          className="text-sm text-white/85 hover:text-[#8be0d2] transition-colors block"
+                        >
+                          Pay Membership / ASF / Holiday Balance →
+                        </Link>
+                      </li>
                       <li>
                         <Link
                           href="/india"
                           onClick={() => setMenuOpen(false)}
-                          className="text-sm text-white/80 hover:text-white transition-colors block"
+                          className="text-sm text-white/85 hover:text-[#8be0d2] transition-colors block"
                         >
-                          India / Domestic
+                          India / Domestic Collection →
                         </Link>
                       </li>
                       <li>
                         <Link
                           href="/international"
                           onClick={() => setMenuOpen(false)}
-                          className="text-sm text-white/80 hover:text-white transition-colors block"
+                          className="text-sm text-white/85 hover:text-[#8be0d2] transition-colors block"
                         >
-                          International
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/#partner-associates"
-                          onClick={() => setMenuOpen(false)}
-                          className="text-sm text-white/80 hover:text-white transition-colors block"
-                        >
-                          Partner Associates
-                        </Link>
-                      </li>
-                      <li>
-                        <Link
-                          href="/membership"
-                          onClick={() => setMenuOpen(false)}
-                          className="text-sm text-white/80 hover:text-white transition-colors block"
-                        >
-                          Membership Plans
+                          International Resorts →
                         </Link>
                       </li>
                     </ul>
@@ -531,14 +700,13 @@ export function Header() {
                 )}
               </div>
 
-              {/* Two Featured Visual Cards */}
-              <div className="col-span-7 grid grid-cols-2 gap-5">
+              <div className="col-span-7 grid grid-cols-2 gap-6">
                 <Link
                   href="/destinations/amalfi-ravello"
                   onClick={() => setMenuOpen(false)}
                   className="group block"
                 >
-                  <div className="relative aspect-square w-full overflow-hidden bg-white/5 mb-3">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-white/5 mb-3">
                     <ResilientImage
                       slot="header-featured-1"
                       alt="Fairmont Club Ravello Cliffside"
@@ -547,10 +715,10 @@ export function Header() {
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/55 mb-1">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#d6b884] mb-1">
                     Featured Sanctuary
                   </p>
-                  <p className="font-serif text-lg text-white group-hover:text-[#dff3fb] transition-colors">
+                  <p className="font-serif text-lg text-white group-hover:text-[#8be0d2] transition-colors">
                     Fairmont Club Ravello Cliffside
                   </p>
                 </Link>
@@ -560,7 +728,7 @@ export function Header() {
                   onClick={() => setMenuOpen(false)}
                   className="group block"
                 >
-                  <div className="relative aspect-square w-full overflow-hidden bg-white/5 mb-3">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-white/5 mb-3">
                     <ResilientImage
                       slot="header-featured-2"
                       alt="Fairmont Club Cruises & Private Air"
@@ -569,73 +737,67 @@ export function Header() {
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/55 mb-1">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#d6b884] mb-1">
                     2027 Horizons
                   </p>
-                  <p className="font-serif text-lg text-white group-hover:text-[#dff3fb] transition-colors">
+                  <p className="font-serif text-lg text-white group-hover:text-[#8be0d2] transition-colors">
                     Cruises &amp; Private Air
                   </p>
                 </Link>
               </div>
             </div>
-          </div>
 
-          {/* Overlay Bottom Utility Strip */}
-          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-10 lg:px-14 pb-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.2em] text-white/80">
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setFinderOpen(true);
-                }}
-                className="inline-flex items-center gap-2 hover:text-white transition-colors cursor-pointer"
-              >
-                <Search className="w-3.5 h-3.5" />
-                <span>Search Portfolio</span>
-              </button>
+            {/* Bottom Utility Strip */}
+            <div className="border-t border-white/15 pt-5 flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.18em] text-white/80">
+              <div className="flex items-center gap-6">
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setCurrencyOpen((prev) => !prev)}
+                    className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <Globe className="w-3.5 h-3.5 text-[#8be0d2]" />
+                    <span>{selectedCurrency}</span>
+                  </button>
+                  {currencyOpen && (
+                    <div className="absolute left-0 bottom-full mb-2 w-48 bg-[#1e2942] border border-white/20 rounded-xl py-1.5 shadow-xl">
+                      {CURRENCIES.map((c) => (
+                        <button
+                          key={c.code}
+                          type="button"
+                          onClick={() => {
+                            setSelectedCurrency(c.code);
+                            setCurrencyOpen(false);
+                          }}
+                          className="w-full text-left px-4 py-2 text-[11px] hover:bg-white/10 flex justify-between cursor-pointer"
+                        >
+                          <span>{c.code}</span>
+                          <span className="text-white/60">{c.symbol}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
 
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setCurrencyOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
+                <Link
+                  href="/vouchers"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:text-[#d6b884] transition-colors"
                 >
-                  <Globe className="w-3.5 h-3.5" />
-                  <span>{selectedCurrency}</span>
-                </button>
-                {currencyOpen && (
-                  <div className="absolute left-0 bottom-full mb-2 w-48 bg-[#161818] border border-white/20 py-1.5">
-                    {CURRENCIES.map((c) => (
-                      <button
-                        key={c.code}
-                        type="button"
-                        onClick={() => {
-                          setSelectedCurrency(c.code);
-                          setCurrencyOpen(false);
-                        }}
-                        className="w-full text-left px-4 py-2 text-[11px] hover:bg-white/10 flex justify-between cursor-pointer"
-                      >
-                        <span>{c.code}</span>
-                        <span className="text-white/55">{c.symbol}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
+                  Voucher Desk
+                </Link>
+                <Link
+                  href="/pay-now"
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:text-[#8be0d2] transition-colors"
+                >
+                  Pay Now
+                </Link>
               </div>
-            </div>
 
-            <div className="flex items-center gap-6">
-              <Link
-                href="/stays"
-                onClick={() => setMenuOpen(false)}
-                className="border-b border-white/50 pb-0.5 hover:text-white transition-colors"
-              >
-                Contact Us
-              </Link>
               <span className="inline-flex items-center gap-2 text-white/85">
-                <Phone className="w-3.5 h-3.5" />
-                <span>{SITE_BRAND.conciergePhone}</span>
+                <Phone className="w-3.5 h-3.5 text-[#d6b884]" />
+                <span>{SITE_BRAND.conciergeEmail}</span>
               </span>
             </div>
           </div>

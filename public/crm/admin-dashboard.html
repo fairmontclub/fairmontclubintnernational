@@ -1988,55 +1988,89 @@
         <h1 class="admin-page-title">Generate Vouchers</h1>
         <p class="admin-page-sub">Create and send premium holiday & movie vouchers to customers instantly.</p>
 
-        <div class="admin-table-wrap"
-          style="max-width:600px; margin-top: 24px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 12px 32px rgba(0,0,0,0.06); border-radius: 16px;">
-          <div style="padding: 32px 40px;">
-            <h3
-              style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:#0f0f0f; margin-bottom:6px; text-align: center;">
-              New Coupon Form</h3>
-            <p style="font-size: 0.85rem; color: #475569; text-align: center; margin-bottom: 24px;">Fill the details
-              below to automatically generate and email the voucher PDF.</p>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; margin-top: 24px; align-items: start;">
+          <div class="admin-table-wrap"
+            style="background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 12px 32px rgba(0,0,0,0.06); border-radius: 16px;">
+            <div style="padding: 28px 32px;">
+              <h3
+                style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:#0f0f0f; margin-bottom:6px; text-align: center;">
+                New Coupon Form</h3>
+              <p style="font-size: 0.85rem; color: #475569; text-align: center; margin-bottom: 24px;">Fill the details
+                below to automatically generate, save &amp; email the voucher PDF (searchable on fairmontclub.com/vouchers by phone or code).</p>
 
-            <div class="admin-msg" id="couponMsg"
-              style="display:none; padding:12px; border-radius:8px; font-size:0.85rem; font-weight:600; margin-bottom:20px; line-height:1.5; text-align:center;">
-            </div>
-
-            <form id="generateCouponForm" onsubmit="handleGenerateCoupon(event)">
-              <div class="admin-fg" style="margin-bottom: 20px;">
-                <label style="font-weight: 600; color: #1e293b;">Customer Type *</label>
-                <select id="couponCustomerType" required
-                  style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; margin-top: 6px;">
-                  <option value="Member">Member</option>
-                  <option value="Non-Member">Non-Member</option>
-                </select>
+              <div class="admin-msg" id="couponMsg"
+                style="display:none; padding:12px; border-radius:8px; font-size:0.85rem; font-weight:600; margin-bottom:20px; line-height:1.5; text-align:center;">
               </div>
 
-              <div class="admin-fg" style="margin-bottom: 20px;">
-                <label style="font-weight: 600; color: #1e293b;">Customer Name *</label>
-                <input type="text" id="couponName" placeholder="Enter Full Name" required
-                  style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; margin-top: 6px;">
-              </div>
-
-              <div class="admin-fg" style="margin-bottom: 20px;">
-                <label style="font-weight: 600; color: #1e293b;">Customer Email *</label>
-                <input type="email" id="couponEmail" placeholder="customer@example.com" required
-                  style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; margin-top: 6px;">
-              </div>
-
-              <div class="admin-fg" style="margin-bottom: 32px;">
-                <label style="font-weight: 600; color: #1e293b;">Phone Number *</label>
-                <input type="tel" id="couponPhone" placeholder="10-digit Mobile Number" required pattern="[0-9]{10}"
-                  style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; margin-top: 6px;">
-              </div>
-
-              <button type="submit" class="admin-btn admin-btn-primary" id="btnGenerateCoupon"
-                style="width: 100%; padding: 14px; font-size: 1rem; border-radius: 8px; background: linear-gradient(135deg, #0f0f0f, #1a365d); border: none; box-shadow: 0 4px 12px rgba(10, 33, 74, 0.2); transition: transform 0.2s, box-shadow 0.2s; color: #ffffff !important; font-weight: 600;">
-                <span id="couponBtnText" style="color: #ffffff !important;">✨ Generate Vouchers</span>
-                <div class="spinner" id="couponSpin"
-                  style="display:none; width:20px; height:20px; border:2.5px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.7s linear infinite; margin:0 auto;">
+              <form id="generateCouponForm" onsubmit="handleGenerateCoupon(event)">
+                <div class="admin-fg" style="margin-bottom: 20px;">
+                  <label style="font-weight: 600; color: #1e293b;">Customer Type *</label>
+                  <select id="couponCustomerType" required
+                    style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; margin-top: 6px;">
+                    <option value="Member">Member</option>
+                    <option value="Non-Member">Non-Member</option>
+                  </select>
                 </div>
-              </button>
-            </form>
+
+                <div class="admin-fg" style="margin-bottom: 20px;">
+                  <label style="font-weight: 600; color: #1e293b;">Customer Name *</label>
+                  <input type="text" id="couponName" placeholder="Enter Full Name" required
+                    style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; margin-top: 6px;">
+                </div>
+
+                <div class="admin-fg" style="margin-bottom: 20px;">
+                  <label style="font-weight: 600; color: #1e293b;">Customer Email *</label>
+                  <input type="email" id="couponEmail" placeholder="customer@example.com" required
+                    style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; margin-top: 6px;">
+                </div>
+
+                <div class="admin-fg" style="margin-bottom: 28px;">
+                  <label style="font-weight: 600; color: #1e293b;">Phone Number *</label>
+                  <input type="tel" id="couponPhone" placeholder="10-digit Mobile Number" required pattern="[0-9]{10}"
+                    style="width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; margin-top: 6px;">
+                </div>
+
+                <button type="submit" class="admin-btn admin-btn-primary" id="btnGenerateCoupon"
+                  style="width: 100%; padding: 14px; font-size: 1rem; border-radius: 8px; background: linear-gradient(135deg, #0f0f0f, #1a365d); border: none; box-shadow: 0 4px 12px rgba(10, 33, 74, 0.2); transition: transform 0.2s, box-shadow 0.2s; color: #ffffff !important; font-weight: 600;">
+                  <span id="couponBtnText" style="color: #ffffff !important;">✨ Generate Vouchers</span>
+                  <div class="spinner" id="couponSpin"
+                    style="display:none; width:20px; height:20px; border:2.5px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.7s linear infinite; margin:0 auto;">
+                  </div>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap"
+            style="background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 12px 32px rgba(0,0,0,0.04); padding: 24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+              <div>
+                <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.35rem; color:#0f0f0f; margin:0;">Issued Vouchers Registry</h3>
+                <p style="font-size:0.8rem; color:#64748b; margin:4px 0 0;">Member &amp; Non-Member vouchers searchable publicly by phone or code</p>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <input type="text" id="voucherRegistrySearch" oninput="window.filterIssuedVouchersTable && window.filterIssuedVouchersTable()" placeholder="Search name, phone, code..."
+                  style="padding:8px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.82rem; min-width:200px;">
+                <button type="button" class="admin-btn admin-btn-ghost" onclick="window.loadIssuedVouchers && window.loadIssuedVouchers()" style="padding:8px 12px; font-size:0.8rem;">↻ Refresh</button>
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="admin-table" style="width:100%;">
+                <thead>
+                  <tr>
+                    <th>Recipient</th>
+                    <th>Contact</th>
+                    <th>Voucher Codes</th>
+                    <th>Validity</th>
+                    <th>Status</th>
+                    <th>Record ID</th>
+                  </tr>
+                </thead>
+                <tbody id="issuedVouchersTableBody">
+                  <tr><td colspan="6" style="text-align:center; padding:24px; color:#64748b;">Open Coupons tab or click Refresh to view issued vouchers.</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -3265,7 +3299,7 @@
   <script src="/crm/js/invoice-generator.js?v=2026122901"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-  <script src="/crm/js/vouchers.js?v=2026122802"></script>
+  <script src="/crm/js/vouchers.js?v=2026122903"></script>
   <script>
     /* ══════════════════════════════════════
        FIREBASE INIT
@@ -5352,6 +5386,8 @@
       /* Initialize modules when switching panes */
       if (paneId === 'agreements' && typeof initAgreementsModule === 'function') {
         initAgreementsModule();
+      } else if (paneId === 'coupons') {
+        if (typeof window.loadIssuedVouchers === 'function') window.loadIssuedVouchers();
       } else if (paneId === 'bookings') {
         loadBookingsData();
       } else if (paneId === 'bookingBills') {

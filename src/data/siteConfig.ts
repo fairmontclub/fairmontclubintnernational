@@ -266,11 +266,12 @@ export const FOOTER_COLUMNS = [
   {
     title: "Client Services",
     links: [
+      { label: "Voucher Lookup & Redeem", href: "/vouchers" },
+      { label: "Pay Now Desk", href: "/pay-now" },
       { label: "Holiday Membership", href: "/membership" },
       { label: "Member Portal & Login", href: "/member/login" },
       { label: "Staff & CRM Login", href: "/admin-login" },
       { label: "Bespoke Travel Desk", href: "/stays" },
-      { label: "Explore Portfolio", href: "/destinations" },
     ],
   },
 ];
