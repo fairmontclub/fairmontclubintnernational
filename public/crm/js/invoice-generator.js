@@ -46,6 +46,7 @@ async function fetchMemberForInvoice() {
           phone:           d.mobileNumber || d.phone || '',
           email:           d.email || '',
           address:         d.fullAddress || d.address || '',
+          state:           d.state || '',
           totalValue:      d.totalCost || '',
           amountReceived:  d.initialPayment || '',
           source:          'Agreement'
@@ -68,6 +69,7 @@ async function fetchMemberForInvoice() {
             phone:           d.mobileNumber || d.phone || '',
             email:           d.email || '',
             address:         d.fullAddress || d.address || '',
+            state:           d.state || '',
             totalValue:      d.totalCost || '',
             amountReceived:  d.initialPayment || '',
             source:          'Agreement'
@@ -95,6 +97,7 @@ async function fetchMemberForInvoice() {
         phone:          matched.phone || '',
         email:          matched.email || '',
         address:        matched.address || (matched.city ? matched.city : ''),
+        state:          matched.state || '',
         totalValue:     matched.membership_amount || '',
         amountReceived: matched.advance_amount || '',
         source:         'Member'
@@ -124,6 +127,7 @@ async function fetchMemberForInvoice() {
               phone:          d.phone || '',
               email:          d.email || lowerId,
               address:        d.address || (d.city ? d.city : ''),
+              state:          d.state || '',
               totalValue:     d.membership_amount || '',
               amountReceived: d.advance_amount || '',
               source:         'Member'
@@ -136,6 +140,7 @@ async function fetchMemberForInvoice() {
               phone:          d.phone || '',
               email:          d.email || '',
               address:        d.address || (d.city ? d.city : ''),
+              state:          d.state || '',
               totalValue:     d.membership_amount || '',
               amountReceived: d.advance_amount || '',
               source:         'Member'
@@ -170,6 +175,7 @@ async function fetchMemberForInvoice() {
           phone:           d.mobileNumber || d.phone || '',
           email:           d.email || '',
           address:         d.fullAddress || d.address || '',
+          state:           d.state || '',
           totalValue:      d.totalCost || '',
           amountReceived:  d.initialPayment || '',
           source:          'Agreement'
@@ -186,6 +192,8 @@ async function fetchMemberForInvoice() {
     document.getElementById('invClientPhone').value   = '';
     document.getElementById('invClientEmail').value   = '';
     document.getElementById('invClientAddress').value = '';
+    const stateEl = document.getElementById('invClientState');
+    if (stateEl) stateEl.value = '';
     alert(`❌ Member ID "${rawId}" not found in database.\nTry entering Agreement ID (FCI-AGR-...) or email, or fill client details manually.`);
     return;
   }
@@ -195,6 +203,8 @@ async function fetchMemberForInvoice() {
   document.getElementById('invClientPhone').value   = userData.phone;
   document.getElementById('invClientEmail').value   = userData.email;
   document.getElementById('invClientAddress').value = userData.address;
+  const stateEl = document.getElementById('invClientState');
+  if (stateEl) stateEl.value = userData.state || '';
 
   if (userData.totalValue && !document.getElementById('invTotalValue').value) {
     document.getElementById('invTotalValue').value = userData.totalValue;
@@ -222,43 +232,82 @@ function formatCurrency(amount) {
 
 function generateInvoiceNumber() {
   const date = new Date();
-  const year = date.getFullYear().toString().slice(-2);
-  const month = ('0' + (date.getMonth() + 1)).slice(-2);
-  const day = ('0' + date.getDate()).slice(-2);
-  const random = Math.floor(1000 + Math.random() * 9000);
-  return `INV-${year}${month}${day}-${random}`;
+  const y = date.getFullYear();
+  const m = date.getMonth() + 1;
+  // Indian financial year format e.g. FCI/26-27/XXXX
+  const startYr = m >= 4 ? y : y - 1;
+  const endYr = startYr + 1;
+  const fy = `${startYr.toString().slice(-2)}-${endYr.toString().slice(-2)}`;
+  const random = Math.floor(100 + Math.random() * 900);
+  return `FCI/${fy}/${random}`;
 }
 
-function formatDateToDDMMYYYY(dateString) {
-  if (!dateString) return '';
-  const parts = dateString.split('-');
-  if (parts.length === 3) {
-    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+function formatINRDecimal(amount) {
+  const num = Number(amount) || 0;
+  return num.toFixed(2);
+}
+
+function drawLabelValueLine(doc, label, value, x, y, maxValWidth, lineHeight = 4.6) {
+  doc.setFont('times', 'bold');
+  const labelText = `${label} `;
+  const labelWidth = doc.getTextWidth(labelText);
+  doc.text(labelText, x, y);
+
+  doc.setFont('times', 'normal');
+  const valStr = String(value || '—').trim();
+  const firstSplit = doc.splitTextToSize(valStr, Math.max(25, maxValWidth - labelWidth));
+  doc.text(firstSplit[0] || '', x + labelWidth, y);
+
+  if (firstSplit.length === 1) {
+    return y + lineHeight;
   }
-  return dateString;
+  const consumedLen = firstSplit[0].length;
+  const remainder = valStr.slice(consumedLen).trim();
+  const restLines = doc.splitTextToSize(remainder, maxValWidth);
+  restLines.forEach((line, idx) => {
+    doc.text(line, x, y + (idx + 1) * lineHeight);
+  });
+  return y + (restLines.length + 1) * lineHeight;
+}
+
+function drawRightAlignedLabelValue(doc, label, value, rightX, y) {
+  doc.setFont('times', 'normal');
+  const valW = doc.getTextWidth(value);
+  doc.text(value, rightX, y, { align: 'right' });
+  doc.setFont('times', 'bold');
+  doc.text(`${label} `, rightX - valW, y, { align: 'right' });
 }
 
 async function generateInvoicePDF() {
-  // Check inputs
   const memberId = document.getElementById('invMemberId').value.trim();
   const clientName = document.getElementById('invClientName').value.trim();
   const clientPhone = document.getElementById('invClientPhone').value.trim();
   const clientEmail = document.getElementById('invClientEmail').value.trim();
+  const clientState = document.getElementById('invClientState')?.value.trim() || '';
   const clientAddress = document.getElementById('invClientAddress').value.trim();
   const invoiceDate = document.getElementById('invDate').value;
-  const serviceDesc = document.getElementById('invServiceDesc').value.trim();
+  const serviceDesc = document.getElementById('invServiceDesc').value.trim() || 'Holiday Package (Sheet Attached For Details)';
   const totalValue = parseFloat(document.getElementById('invTotalValue').value) || 0;
   const amountReceived = parseFloat(document.getElementById('invAmountReceived').value) || 0;
-  const paymentMethod = document.getElementById('invPaymentMethod').value;
+  const gstRate = parseFloat(document.getElementById('invGstRate')?.value ?? '5');
+  const paymentMethod = document.getElementById('invPaymentMethod').value || 'Transfer';
+  const paymentType = document.getElementById('invPaymentType')?.value.trim() || (paymentMethod === 'Transfer' ? 'NEFT' : paymentMethod);
+  const transactionId = document.getElementById('invTransactionId')?.value.trim() || 'NONE';
+  const bankName = document.getElementById('invBankName')?.value.trim() || '—';
+  const chequeCardNo = document.getElementById('invChequeCardNo')?.value.trim() || 'NONE';
 
-  if (!clientName || !serviceDesc || !totalValue || !amountReceived) {
-    alert("Please fill in the client name, service description, total value, and amount received.");
+  if (!clientName || !amountReceived) {
+    alert("Please fill in Client Name and Amount Received.");
     return;
   }
 
   const invoiceNo = generateInvoiceNumber();
-  const dueAmount = totalValue - amountReceived;
-  const formattedDate = formatDateToDDMMYYYY(invoiceDate);
+  const billedAmount = amountReceived;
+  const packageTotal = totalValue || billedAmount;
+  const dueAmount = Math.max(0, packageTotal - billedAmount);
+  const baseAmount = gstRate > 0 ? billedAmount / (1 + gstRate / 100) : billedAmount;
+  const gstAmount = billedAmount - baseAmount;
+  const dateDisplay = invoiceDate || new Date().toISOString().split('T')[0];
 
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({
@@ -267,22 +316,16 @@ async function generateInvoicePDF() {
     format: 'a4'
   });
 
-  // Fonts & Colors
-  const textColor = '#333333';
-  const primaryColor = '#0f0f0f'; // Adjust to Fairmont Club theme if needed (e.g., #0f0f0f)
-  const fairmontInk = '#8e795e'; 
   const margin = 14;
+  const pageWidth = 210;
+  const rightEdge = pageWidth - margin;
+  const inkBlack = '#0f0f0f';
+  const supportEmail = window.FAIRMONT_CRM_CONFIG?.brand?.supportEmail || 'sales@fairmontclub.com';
+  const helpline = window.FAIRMONT_CRM_CONFIG?.brand?.helpline;
+  const phoneDisplay = (helpline && !helpline.includes('Pending')) ? helpline : 'Concierge Desk (sales@fairmontclub.com)';
+  const regdAddress = 'LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301';
 
-  // Header Data
-  const companyName = "Fairmont Club International";
-  const unitName = "(A Unit of Accor Club and Fivestar Alliance Private Limited)";
-  const corpAddress = "Regd. Office: LG01, Lower Ground Floor, Triangles Business Park,";
-  const hqAddress = "Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301";
-  const companyPhone = 'Concierge: ' + (window.FAIRMONT_CRM_CONFIG?.brand?.helpline || 'Official Concierge Desk'), _legacyPhone = "Phone: Pending Official Helpline";
-  const companyEmail = 'Email: ' + (window.FAIRMONT_CRM_CONFIG?.brand?.supportEmail || 'sales@fairmontclub.com'), _legacyEmail = "Email: sales@fairmontclub.com";
-  const companyWebsite = "Website: www.fairmontclub.com";
-
-  // Load Logo
+  // Load Fairmont Dark Logo
   let logoImg = null;
   try {
     logoImg = await loadImage('/crm/logo-dark.png');
@@ -290,213 +333,151 @@ async function generateInvoicePDF() {
     console.log("Logo could not be loaded.");
   }
 
-  // Draw Logo
+  // ── TOP HEADER (Matches sample layout cleanly with Fairmont branding) ──
   if (logoImg) {
-    doc.addImage(logoImg, 'PNG', margin, 14, 52, 13);
+    doc.addImage(logoImg, 'PNG', margin, 14, 54, 13.5);
   } else {
-    doc.setFontSize(22);
-    doc.setTextColor(fairmontInk);
-    doc.text("FAIRMONT CLUB INTERNATIONAL", margin, 25);
+    doc.setFont('times', 'bold');
+    doc.setFontSize(18);
+    doc.setTextColor(inkBlack);
+    doc.text('Fairmont Club International', margin, 22);
   }
 
-  // Header Texts
-  doc.setTextColor(fairmontInk);
-  doc.setFontSize(16);
-  doc.setFont("helvetica", "bold");
-  doc.text(companyName, 200 - margin, 17.5, { align: 'right' });
-
-  doc.setTextColor(textColor);
-  doc.setFontSize(7.5);
-  doc.setFont("helvetica", "normal");
-  doc.text(unitName, 200 - margin, 22, { align: 'right' });
-  doc.setFontSize(8);
-  doc.text(corpAddress, 200 - margin, 26.5, { align: 'right' });
-  doc.text(hqAddress, 200 - margin, 30.5, { align: 'right' });
-  
-  doc.setFont("helvetica", "bold");
-  doc.text(companyPhone, 200 - margin, 35.5, { align: 'right' });
-  doc.text(companyEmail, 200 - margin, 40, { align: 'right' });
-  doc.text(companyWebsite, 200 - margin, 44.5, { align: 'right' });
-
-  // Add a line below header
-  doc.setDrawColor(230, 230, 230);
-  doc.line(margin, 50, 200 - margin, 50);
-
-  // Invoice Meta
+  // Invoice No & Date Top-Right
   doc.setFontSize(10);
-  doc.setFont("helvetica", "bold");
-  doc.text(`Member ID: ${memberId || 'N/A'}`, margin, 60);
-  doc.text(`Invoice No: ${invoiceNo}`, margin, 65);
-  doc.text(`Date of Issue: ${formattedDate}`, margin, 70);
+  doc.setTextColor(inkBlack);
+  drawRightAlignedLabelValue(doc, 'Invoice No:', invoiceNo, rightEdge, 18);
+  drawRightAlignedLabelValue(doc, 'Date:', dateDisplay, rightEdge, 23);
 
-  // Billed To
-  doc.setFontSize(12);
-  doc.setTextColor(fairmontInk);
-  doc.text("Billed To:", margin, 82);
-  
-  doc.setDrawColor(200, 220, 240);
-  doc.line(margin, 85, 200 - margin, 85);
+  // Company Title, Unit, Address & Contact Block
+  let y = 39;
+  doc.setFont('times', 'bold');
+  doc.setFontSize(11);
+  doc.setTextColor(inkBlack);
+  doc.text('Fairmont Club International', margin, y);
 
+  doc.setFont('times', 'normal');
+  doc.setFontSize(9);
+  doc.text('(A Unit of Accor Club and Fivestar Alliance Private Limited)', margin, y + 4.5);
+
+  y += 10;
+  doc.setFontSize(9.5);
+  let leftY = y;
+  leftY = drawLabelValueLine(doc, 'Regd. Office:', regdAddress, margin, leftY, 108, 4.4);
+  leftY = drawLabelValueLine(doc, 'Phone:', phoneDisplay, margin, leftY + 0.5, 108, 4.4);
+  leftY = drawLabelValueLine(doc, 'Complaint Mail:', supportEmail, margin, leftY, 108, 4.4);
+  leftY = drawLabelValueLine(doc, 'Official Mail:', supportEmail, margin, leftY, 108, 4.4);
+
+  // Right side alignment: Website
+  doc.setFontSize(9.5);
+  drawRightAlignedLabelValue(doc, 'Website:', 'www.fairmontclub.com', rightEdge - 10, y);
+
+  // ── SECTION HEADINGS: Buyer Details | Payment Details ──
+  const sectionHeadY = Math.max(leftY + 6, 82);
+  doc.setFont('times', 'bold');
+  doc.setFontSize(18);
+  doc.setTextColor(inkBlack);
+  doc.text('Buyer Details', margin, sectionHeadY);
+  doc.text('Payment Details', 124, sectionHeadY);
+
+  // Left Column: Buyer Details
+  let buyerY = sectionHeadY + 10;
   doc.setFontSize(10);
-  doc.setTextColor(textColor);
-  doc.setFont("helvetica", "bold");
-  doc.text("Client Name:", margin, 93);
-  doc.setFont("helvetica", "normal");
-  doc.text(clientName, margin + 25, 93);
+  buyerY = drawLabelValueLine(doc, 'Name:', clientName.toUpperCase(), margin, buyerY, 100, 4.8);
+  buyerY = drawLabelValueLine(doc, 'Email ID:', clientEmail || '—', margin, buyerY, 100, 4.8);
+  buyerY = drawLabelValueLine(doc, 'Address:', (clientAddress || '—').toUpperCase(), margin, buyerY, 100, 4.8);
+  buyerY = drawLabelValueLine(doc, 'Customer ID:', memberId || '—', margin, buyerY, 100, 4.8);
+  buyerY = drawLabelValueLine(doc, 'Mobile No:', clientPhone || '—', margin, buyerY, 100, 4.8);
+  buyerY = drawLabelValueLine(doc, 'State:', clientState || '—', margin, buyerY, 100, 4.8);
 
-  doc.setFont("helvetica", "bold");
-  doc.text("Address:", margin, 99);
-  doc.setFont("helvetica", "normal");
-  doc.text(clientAddress || 'N/A', margin + 25, 99);
+  // Right Column: Payment Details
+  let payY = sectionHeadY + 10;
+  payY = drawLabelValueLine(doc, 'Pay Mode:', paymentMethod, 124, payY, 72, 4.8);
+  payY = drawLabelValueLine(doc, 'Payment Type:', paymentType, 124, payY, 72, 4.8);
+  payY = drawLabelValueLine(doc, 'Transaction ID:', transactionId, 124, payY, 72, 4.8);
+  payY = drawLabelValueLine(doc, 'Bank Name:', bankName, 124, payY, 72, 4.8);
+  payY = drawLabelValueLine(doc, 'Cheque/Card No:', chequeCardNo, 124, payY, 72, 4.8);
+  payY = drawLabelValueLine(doc, 'Amount:', `Rs. ${Math.round(billedAmount)}`, 124, payY, 72, 4.8);
 
-  doc.setFont("helvetica", "bold");
-  doc.text("Phone:", margin, 105);
-  doc.setFont("helvetica", "normal");
-  doc.text(clientPhone || 'N/A', margin + 25, 105);
+  // ── PARTICULARS TABLE (Sample Minimal Style) ──
+  let tableY = Math.max(buyerY, payY) + 12;
+  doc.setFont('times', 'bold');
+  doc.setFontSize(10.5);
+  doc.setTextColor(inkBlack);
+  doc.text('S.No.', margin, tableY);
+  doc.text('Particulars', margin + 22, tableY);
+  doc.text('Amount', rightEdge, tableY, { align: 'right' });
 
-  doc.setFont("helvetica", "bold");
-  doc.text("Email:", margin, 111);
-  doc.setFont("helvetica", "normal");
-  doc.text(clientEmail || 'N/A', margin + 25, 111);
+  tableY += 6;
+  doc.setFont('times', 'bold');
+  doc.text('1.', margin, tableY);
+  doc.setFont('times', 'normal');
+  const partLines = doc.splitTextToSize(serviceDesc, 115);
+  doc.text(partLines, margin + 22, tableY);
+  doc.text(`Rs. ${formatINRDecimal(baseAmount)}`, rightEdge, tableY, { align: 'right' });
 
-  // Description of Service
-  doc.setFontSize(12);
-  doc.setTextColor(fairmontInk);
-  doc.setFont("helvetica", "bold");
-  doc.text("Description of Service", margin, 125);
+  const rowEndY = tableY + Math.max(1, partLines.length) * 4.8 + 4;
 
-  // Table
-  const tableData = [
-    ["1.", serviceDesc, `${totalValue}`, `${amountReceived}`]
+  // Subtotal line on right
+  doc.setDrawColor(15, 15, 15);
+  doc.setLineWidth(0.5);
+  doc.line(150, rowEndY, rightEdge, rowEndY);
+
+  let calcY = rowEndY + 5;
+  doc.setFont('times', 'bold');
+  doc.text(`Rs. ${formatINRDecimal(baseAmount)}`, rightEdge, calcY, { align: 'right' });
+
+  if (gstRate > 0) {
+    calcY += 5.5;
+    doc.text('Add :', 118, calcY);
+    doc.text(`IGST @${gstRate}%`, 148, calcY, { align: 'center' });
+    doc.text(`Rs. ${formatINRDecimal(gstAmount)}`, rightEdge, calcY, { align: 'right' });
+  }
+
+  calcY += 5;
+  doc.line(150, calcY, rightEdge, calcY);
+  calcY += 5;
+  doc.text('Total Amount', 148, calcY, { align: 'center' });
+  doc.text(`Rs. ${formatINRDecimal(billedAmount)}`, rightEdge, calcY, { align: 'right' });
+  doc.line(150, calcY + 2, rightEdge, calcY + 2);
+
+  if (packageTotal > billedAmount) {
+    calcY += 8;
+    doc.setFont('times', 'normal');
+    doc.setFontSize(9);
+    doc.text(`Total Package Value: Rs. ${formatINRDecimal(packageTotal)}   |   Balance Remaining: Rs. ${formatINRDecimal(dueAmount)}`, rightEdge, calcY, { align: 'right' });
+  }
+
+  // ── TERMS AND CONDITIONS (Sample Minimal Style) ──
+  let termsY = calcY + 14;
+  doc.setFont('times', 'bold');
+  doc.setFontSize(10.5);
+  doc.setTextColor(inkBlack);
+  doc.text('Terms and Conditions', margin, termsY);
+
+  termsY += 7;
+  doc.setFont('times', 'normal');
+  doc.setFontSize(10);
+  const sampleTerms = [
+    'All Cheques are subject to clearing from Bank.',
+    'Holiday Amount is Non-Refundable.',
+    'Sale of Holiday Package is Considered as "Sale" / "Supply of Service" under GST Act.',
   ];
-
-  doc.autoTable({
-    startY: 128,
-    head: [["SR NO.", "DESCRIPTION OF SERVICES", "TOTAL AMOUNT (Rs.)", "AMOUNT RECEIVED (Rs.)"]],
-    body: tableData,
-    theme: 'grid',
-    headStyles: {
-      fillColor: [240, 240, 240],
-      textColor: [50, 50, 50],
-      fontStyle: 'bold',
-      fontSize: 9,
-      halign: 'center'
-    },
-    bodyStyles: {
-      fontSize: 9,
-      textColor: [60, 60, 60]
-    },
-    columnStyles: {
-      0: { cellWidth: 20, halign: 'center' },
-      1: { cellWidth: 80 },
-      2: { cellWidth: 40, halign: 'right' },
-      3: { cellWidth: 40, halign: 'right' }
-    },
-    margin: { left: margin, right: margin }
+  sampleTerms.forEach((line) => {
+    doc.text('•', margin + 4, termsY);
+    doc.text(line, margin + 9, termsY);
+    termsY += 5.2;
   });
 
-  const finalY = doc.lastAutoTable.finalY + 10;
-
-  // Totals Area
+  // Footer Receipt Note
+  doc.setFont('times', 'bold');
   doc.setFontSize(10);
-  doc.setFont("helvetica", "bold");
-  const totalsXLabel = 110; // moved further left to prevent overlap
-  const totalsXValue = 186; // Right aligned
-  
-  doc.text("Total Package Value:", totalsXLabel, finalY);
-  doc.setFont("helvetica", "normal");
-  doc.text(`${totalValue}`, totalsXValue, finalY, { align: 'right' });
-
-  doc.setFont("helvetica", "bold");
-  doc.text("Total Advance Amount Received:", totalsXLabel, finalY + 6);
-  doc.setFont("helvetica", "normal");
-  doc.text(`${amountReceived}`, totalsXValue, finalY + 6, { align: 'right' });
-
-  doc.setFont("helvetica", "bold");
-  doc.text("Due Amount Remaining:", totalsXLabel, finalY + 12);
-  doc.setFont("helvetica", "normal");
-  doc.text(`${dueAmount}`, totalsXValue, finalY + 12, { align: 'right' });
-
-  doc.setFont("helvetica", "bold");
-  doc.text("Total Cost with GST (as per", totalsXLabel, finalY + 18);
-  doc.text("Agreement):", totalsXLabel, finalY + 22);
-  doc.setFont("helvetica", "normal");
-  doc.text(`${totalValue}`, totalsXValue, finalY + 22, { align: 'right' });
-
-  // Payment Method
-  const pmY = finalY + 35;
-  doc.setFontSize(11);
-  doc.setTextColor(fairmontInk);
-  doc.setFont("helvetica", "normal");
-  doc.text("Payment Method: ", margin, pmY);
-  doc.setTextColor(textColor);
-  doc.text(paymentMethod, margin + 35, pmY);
-
-  // Additional Details Box
-  const adY = pmY + 8;
-  doc.setFillColor(235, 243, 250);
-  doc.setDrawColor(200, 220, 240);
-  doc.roundedRect(margin, adY, 200 - (margin * 2), 40, 3, 3, 'FD');
-
-  doc.setFontSize(11);
-  doc.setTextColor(fairmontInk);
-  doc.setFont("helvetica", "normal");
-  doc.text("Additional Details:", margin + 5, adY + 8);
-
-  doc.setFontSize(9);
-  doc.setTextColor(textColor);
-  const terms = [
-    "• All disputes are subject to applicable agreed jurisdiction per Member Terms.",
-    "• Prices are inclusive of all taxes.",
-    "• All cheques are subject to clearing from bank.",
-    "• Holiday amount is Non-Refundable."
-  ];
-  let currentAdY = adY + 16;
-  terms.forEach(term => {
-    doc.text(term, margin + 5, currentAdY);
-    currentAdY += 6;
-  });
-
-  // Declaration
-  const decY = adY + 50;
-  doc.setFontSize(11);
-  doc.setTextColor(fairmontInk);
-  doc.text("Declaration:", margin, decY);
-
-  doc.setFontSize(9);
-  doc.setTextColor(textColor);
-  doc.text("We declare that this invoice shows the actual price of the services described and that all particulars are true and correct.", margin, decY + 6);
-
-  // Signatures / Footer
-  const footY = decY + 25;
-  
-  doc.setDrawColor(220, 220, 220);
-  doc.setLineDashPattern([1, 1], 0);
-  doc.line(margin, footY, 200 - margin, footY);
-  doc.setLineDashPattern([], 0); // Reset
-
-  doc.setFontSize(9);
-  doc.setFont("helvetica", "bold");
-  doc.text("Date:", margin, footY + 8);
-  doc.setFont("helvetica", "normal");
-  doc.text(formattedDate, margin, footY + 13);
-
-  doc.setTextColor(fairmontInk);
-  doc.setFont("helvetica", "bold");
-  doc.text("From Fairmont Club International", 200 - margin, footY + 8, { align: 'right' });
-
-  // GST Number centered
-  doc.setTextColor(textColor);
-  doc.setFontSize(10);
-  doc.text("GSTIN: Updated Upon Final Compliance Filing", 105, footY + 25, { align: 'center' });
-
-  doc.setFontSize(8);
-  doc.setFont("helvetica", "italic");
-  doc.text("Note: This is a system-generated invoice and does not require a signature or stamp.", 105, footY + 30, { align: 'center' });
+  doc.text('This receipt is computer generated and no signature is required.', margin + 12, termsY + 9);
 
   // Save the PDF locally
   const safeName = clientName.replace(/[^a-z0-9]/gi, '_').toLowerCase();
-  const filename = `Invoice_${safeName}_${invoiceNo}.pdf`;
+  const safeInv = invoiceNo.replace(/[^a-z0-9]/gi, '_');
+  const filename = `Fairmont_Invoice_${safeName}_${safeInv}.pdf`;
   doc.save(filename);
 
   // Send Email if clientEmail is provided

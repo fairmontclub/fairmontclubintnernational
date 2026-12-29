@@ -1904,17 +1904,22 @@
                   <input type="email" id="invClientEmail" placeholder="Email Address">
                 </div>
                 <div class="admin-fg">
-                  <label>Client Address</label>
-                  <input type="text" id="invClientAddress" placeholder="Full Postal Address">
+                  <label>State</label>
+                  <input type="text" id="invClientState" placeholder="e.g. Maharashtra, Uttar Pradesh">
                 </div>
               </div>
 
-              <h3 class="form-section-title" style="margin-top:20px;">Description of Services</h3>
+              <div class="admin-fg">
+                <label>Client Address</label>
+                <input type="text" id="invClientAddress" placeholder="Full Postal Address">
+              </div>
+
+              <h3 class="form-section-title" style="margin-top:20px;">Particulars &amp; Payment Details</h3>
               <div class="form-section-line"></div>
 
               <div class="admin-fg">
-                <label>Service Description</label>
-                <input type="text" id="invServiceDesc" placeholder="e.g. 5 Year Travel Package (T1) - Advance Payment">
+                <label>Particulars / Service Description</label>
+                <input type="text" id="invServiceDesc" placeholder="Holiday Package (Sheet Attached For Details)">
               </div>
 
               <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
@@ -1924,17 +1929,48 @@
                 </div>
                 <div class="admin-fg">
                   <label>Amount Received (₹)</label>
-                  <input type="number" id="invAmountReceived" placeholder="Advance Amount">
+                  <input type="number" id="invAmountReceived" placeholder="Amount Received">
                 </div>
                 <div class="admin-fg">
-                  <label>Payment Method</label>
+                  <label>GST Rate</label>
+                  <select id="invGstRate">
+                    <option value="5" selected>IGST @5% (Inclusive)</option>
+                    <option value="18">IGST @18% (Inclusive)</option>
+                    <option value="0">0% (No GST Split)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
+                <div class="admin-fg">
+                  <label>Pay Mode</label>
                   <select id="invPaymentMethod">
-                    <option value="Cash">Cash</option>
-                    <option value="Card">Card</option>
+                    <option value="Transfer">Transfer</option>
                     <option value="UPI">UPI</option>
+                    <option value="Card">Card</option>
                     <option value="Net Banking">Net Banking</option>
                     <option value="Cheque">Cheque</option>
+                    <option value="Cash">Cash</option>
                   </select>
+                </div>
+                <div class="admin-fg">
+                  <label>Payment Type</label>
+                  <input type="text" id="invPaymentType" placeholder="e.g. NEFT, IMPS, UPI, Credit Card">
+                </div>
+                <div class="admin-fg">
+                  <label>Transaction ID</label>
+                  <input type="text" id="invTransactionId" placeholder="NONE or Transaction Ref">
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                <div class="admin-fg">
+                  <label>Bank Name</label>
+                  <input type="text" id="invBankName" placeholder="e.g. HDFC, ICICI, SBI">
+                </div>
+                <div class="admin-fg">
+                  <label>Cheque / Card No.</label>
+                  <input type="text" id="invChequeCardNo" placeholder="NONE or Cheque / Last 4 digits">
                 </div>
               </div>
 
@@ -3226,7 +3262,7 @@
   <script src="/crm/js/brand-logo.js?v=2026122802"></script>
   <script src="/crm/js/pdf-generator.js?v=2026122802"></script>
   <script src="/crm/js/agreements-v2.js?v=2026122802"></script>
-  <script src="/crm/js/invoice-generator.js?v=2026122802"></script>
+  <script src="/crm/js/invoice-generator.js?v=2026122901"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
   <script src="/crm/js/vouchers.js?v=2026122802"></script>
