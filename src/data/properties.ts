@@ -85,7 +85,7 @@ export const HERO_SLIDES: HeroSlide[] = [
       "From beachfront resort sanctuaries to sun-drenched infinity pools, our curated hotels place you at the heart of the world's finest holidays.",
     ctaLabel: "Discover More",
     ctaHref: "/destinations",
-    video: "/videos/hero-resort-aerial.mp4",
+    video: "/videos/hero-coastal-sanctuary.mp4",
     image: HERO_1.url,
     fallbackImage: HERO_1.fallback,
     imageAlt: HERO_1.alt,
