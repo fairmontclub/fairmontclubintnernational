@@ -2,13 +2,17 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Pause, Play } from "lucide-react";
+import { ResilientImage } from "@/components/ResilientImage";
+import { getUnsplashAsset } from "@/lib/unsplashMedia";
+
+const SHOWCASE_POSTER = getUnsplashAsset("showcase-banner");
 
 export function NewOpeningsSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
   const [failed, setFailed] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   useEffect(() => {
@@ -89,26 +93,28 @@ export function NewOpeningsSection() {
 
       {/* Edge-to-Edge Full-Width Video Showcase */}
       <div className="relative w-full h-[64vh] min-h-[420px] max-h-[780px] overflow-hidden bg-[#0a0a0a]">
-        {!failed ? (
+        <ResilientImage
+          slot="showcase-banner"
+          alt={SHOWCASE_POSTER.alt}
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        {!failed && (
           <video
             ref={videoRef}
             src={shouldLoadVideo ? "/videos/design-architectural.mp4" : undefined}
-            poster="/images/residence-villa.jpg"
+            poster={SHOWCASE_POSTER.url}
             autoPlay={shouldLoadVideo}
             muted
             loop
             playsInline
             preload="none"
+            onCanPlay={() => setVideoReady(true)}
             onError={() => setFailed(true)}
-            className="h-full w-full object-cover object-center"
-          />
-        ) : (
-          <Image
-            src="/images/residence-villa.jpg"
-            alt="Architectural cliffside sanctuary terrace and infinity pool"
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
+            className={`relative h-full w-full object-cover object-center transition-opacity duration-700 ${
+              videoReady ? "opacity-100" : "opacity-0"
+            }`}
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 pointer-events-none" />

@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import { ResilientImage } from "@/components/ResilientImage";
 
 export const metadata: Metadata = {
   title: "Private Residences & Villa Rentals",
@@ -25,10 +25,11 @@ export default function ResidencesPage() {
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 space-y-20">
         <section id="rentals" className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 relative aspect-[16/10] bg-[#d8d4cd] overflow-hidden">
-            <Image
-              src="/images/residence-villa.jpg"
+            <ResilientImage
+              slot="residences-hero"
               alt="Cliffside private coastal villa"
               fill
+              priority
               sizes="(max-width: 1024px) 100vw, 56vw"
               className="object-cover"
             />
@@ -61,8 +62,8 @@ export default function ResidencesPage() {
             </Link>
           </div>
           <div className="lg:col-span-7 relative aspect-[16/10] bg-[#d8d4cd] overflow-hidden order-1 lg:order-2">
-            <Image
-              src="/images/dest-paris.jpg"
+            <ResilientImage
+              slot="residences-urban"
               alt="Private residence salon interior"
               fill
               sizes="(max-width: 1024px) 100vw, 56vw"

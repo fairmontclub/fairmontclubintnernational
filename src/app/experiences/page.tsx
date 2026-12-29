@@ -1,9 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { EXPERIENCES } from "@/data/editorial";
+import { ResilientImage } from "@/components/ResilientImage";
 
 export const metadata: Metadata = {
   title: "Signature Experiences & Culinary Arts",
@@ -36,7 +36,7 @@ export default function ExperiencesPage() {
                 idx % 2 === 1 ? "lg:order-2" : ""
               }`}
             >
-              <Image
+              <ResilientImage
                 src={exp.image}
                 alt={exp.title}
                 fill

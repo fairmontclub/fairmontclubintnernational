@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import { ResilientImage } from "@/components/ResilientImage";
 import {
   ArrowRight,
   Building2,
@@ -538,8 +539,8 @@ export function Header() {
                   className="group block"
                 >
                   <div className="relative aspect-square w-full overflow-hidden bg-white/5 mb-3">
-                    <Image
-                      src="/images/dest-amalfi.jpg"
+                    <ResilientImage
+                      slot="header-featured-1"
                       alt="Fairmont Club Ravello Cliffside"
                       fill
                       sizes="260px"
@@ -560,8 +561,8 @@ export function Header() {
                   className="group block"
                 >
                   <div className="relative aspect-square w-full overflow-hidden bg-white/5 mb-3">
-                    <Image
-                      src="/images/voyage-yacht.jpg"
+                    <ResilientImage
+                      slot="header-featured-2"
                       alt="Fairmont Club Cruises & Private Air"
                       fill
                       sizes="260px"

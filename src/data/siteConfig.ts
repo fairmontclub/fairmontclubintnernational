@@ -2,6 +2,7 @@ import {
   DOMESTIC_CITY_COUNT,
   INTL_COUNTRY_COUNT,
 } from "./destinationsCatalog";
+import { getUnsplashAsset } from "@/lib/unsplashMedia";
 
 export interface NavSubLink {
   label: string;
@@ -132,7 +133,7 @@ export const PRIMARY_NAV: NavItem[] = [
       eyebrow: "Private Retreats",
       title: "Architecture in Solitude",
       description: "Multi-bedroom coastal villas and alpine chalets arranged for family holidays.",
-      image: "/images/residence-villa.jpg",
+      image: getUnsplashAsset("residences-hero").url,
       href: "/residences",
     },
   },
@@ -154,7 +155,7 @@ export const PRIMARY_NAV: NavItem[] = [
       eyebrow: "Signature Sailings",
       title: "Horizons by Air & Sea",
       description: "Multi-destination voyages curated with dedicated concierge coordination.",
-      image: "/images/voyage-jet.jpg",
+      image: getUnsplashAsset("voyage-private-jet").url,
       href: "/voyages",
     },
   },
@@ -177,7 +178,7 @@ export const PRIMARY_NAV: NavItem[] = [
       eyebrow: "Holistic Rituals",
       title: "The Mineral Sanctuaries",
       description: "Architectural thermal baths and restorative retreats tailored to the season.",
-      image: "/images/exp-wellness.jpg",
+      image: getUnsplashAsset("exp-wellness").url,
       href: "/experiences",
     },
   },

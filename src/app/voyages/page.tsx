@@ -1,8 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { VOYAGES } from "@/data/editorial";
+import { ResilientImage } from "@/components/ResilientImage";
 
 export const metadata: Metadata = {
   title: "Private Jet & Yacht Voyages",
@@ -31,10 +31,11 @@ export default function VoyagesPage() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center"
           >
             <div className="lg:col-span-7 relative aspect-[16/10] bg-[#171717] overflow-hidden">
-              <Image
+              <ResilientImage
                 src={voyage.image}
                 alt={voyage.title}
                 fill
+                priority
                 sizes="(max-width: 1024px) 100vw, 56vw"
                 className="object-cover"
               />

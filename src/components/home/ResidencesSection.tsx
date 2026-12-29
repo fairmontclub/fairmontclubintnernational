@@ -2,12 +2,13 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ResilientImage } from "@/components/ResilientImage";
+import type { UnsplashSlotId } from "@/lib/unsplashMedia";
 
 interface ShowcaseSlide {
   title: string;
-  image: string;
+  slot: UnsplashSlotId;
   href: string;
   cta: string;
 }
@@ -34,25 +35,25 @@ const COLLECTIONS: TabCollection[] = [
     slides: [
       {
         title: "Ravello Cliffside Sea Suite",
-        image: "/images/dest-amalfi.jpg",
+        slot: "res-suite-1",
         href: "/destinations/amalfi-ravello",
         cta: "View Sanctuary",
       },
       {
         title: "Place Vendôme Salon Suite",
-        image: "/images/dest-paris.jpg",
+        slot: "res-suite-2",
         href: "/destinations/paris-vendome",
         cta: "View Sanctuary",
       },
       {
         title: "Higashiyama Hinoki Pavilion",
-        image: "/images/dest-kyoto.jpg",
+        slot: "res-suite-3",
         href: "/destinations/kyoto-higashiyama",
         cta: "View Sanctuary",
       },
       {
         title: "Noonu Overwater Pool Villa",
-        image: "/images/dest-maldives.jpg",
+        slot: "res-suite-4",
         href: "/destinations/maldives-noonu",
         cta: "View Sanctuary",
       },
@@ -69,19 +70,19 @@ const COLLECTIONS: TabCollection[] = [
     slides: [
       {
         title: "Big Sur Cliffside Estate",
-        image: "/images/residence-villa.jpg",
+        slot: "res-villa-1",
         href: "/destinations/big-sur-headlands",
         cta: "View Residence",
       },
       {
         title: "St. Moritz Timber Chalet",
-        image: "/images/dest-stmoritz.jpg",
+        slot: "res-villa-2",
         href: "/destinations/st-moritz-suvretta",
         cta: "View Residence",
       },
       {
         title: "Marrakech Private Riad",
-        image: "/images/dest-marrakech.jpg",
+        slot: "res-villa-3",
         href: "/destinations/marrakech-palmeraie",
         cta: "View Residence",
       },
@@ -98,19 +99,19 @@ const COLLECTIONS: TabCollection[] = [
     slides: [
       {
         title: "Fairmont Club Private Jet Salon",
-        image: "/images/voyage-jet.jpg",
+        slot: "res-voyage-1",
         href: "/voyages#private-jet",
         cta: "View Private Air",
       },
       {
         title: "Fairmont Club Cruise Marina",
-        image: "/images/voyage-yacht.jpg",
+        slot: "res-voyage-2",
         href: "/voyages#yachts",
         cta: "View Cruises",
       },
       {
         title: "Serengeti Dawn Flight",
-        image: "/images/dest-serengeti.jpg",
+        slot: "res-voyage-3",
         href: "/destinations/serengeti-plains",
         cta: "View Expedition",
       },
@@ -232,8 +233,8 @@ export function ResidencesSection() {
                   href={slide.href}
                   className="group relative shrink-0 w-[82vw] sm:w-[47%] aspect-[4/4.6] overflow-hidden bg-[#141414] snap-start block"
                 >
-                  <Image
-                    src={slide.image}
+                  <ResilientImage
+                    slot={slide.slot}
                     alt={slide.title}
                     fill
                     sizes="(max-width: 640px) 82vw, (max-width: 1024px) 47vw, 32vw"

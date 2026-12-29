@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { VOYAGES } from "@/data/editorial";
+import { ResilientImage } from "@/components/ResilientImage";
 
 export function PrivateVoyagesSection() {
   const [activeId, setActiveId] = useState<"private-jet" | "yachts">(
@@ -62,7 +62,7 @@ export function PrivateVoyagesSection() {
         {/* Active Voyage Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-14 items-center">
           <div className="lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden bg-[#171717]">
-            <Image
+            <ResilientImage
               src={current.image}
               alt={current.title}
               fill

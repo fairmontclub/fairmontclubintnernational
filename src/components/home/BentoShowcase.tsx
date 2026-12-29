@@ -1,8 +1,19 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { ResilientImage } from "@/components/ResilientImage";
+import { getUnsplashAsset, type UnsplashSlotId } from "@/lib/unsplashMedia";
 
-const BENTO_TILES = [
+interface BentoTile {
+  id: string;
+  eyebrow: string;
+  title: string;
+  href: string;
+  image: string;
+  slot?: UnsplashSlotId;
+  span: string;
+}
+
+const BENTO_TILES: BentoTile[] = [
   {
     id: "safari",
     eyebrow: "Safari",
@@ -16,7 +27,8 @@ const BENTO_TILES = [
     eyebrow: "Hotels & Suites",
     title: "Welcome Home",
     href: "/destinations/paris-vendome",
-    image: "/images/dest-paris.jpg",
+    image: getUnsplashAsset("bento-suites").url,
+    slot: "bento-suites",
     span: "lg:col-span-4 min-h-[280px] lg:min-h-[288px]",
   },
   {
@@ -24,7 +36,8 @@ const BENTO_TILES = [
     eyebrow: "Private Voyages",
     title: "Cruises & Private Air",
     href: "/voyages",
-    image: "/images/voyage-yacht.jpg",
+    image: getUnsplashAsset("bento-voyages").url,
+    slot: "bento-voyages",
     span: "lg:col-span-4 min-h-[280px] lg:min-h-[288px]",
   },
   {
@@ -32,7 +45,8 @@ const BENTO_TILES = [
     eyebrow: "Experiences",
     title: "Inspired For You",
     href: "/experiences",
-    image: "/images/dest-maldives.jpg",
+    image: getUnsplashAsset("bento-experiences").url,
+    slot: "bento-experiences",
     span: "lg:col-span-5 min-h-[280px] lg:min-h-[288px]",
   },
   {
@@ -40,7 +54,8 @@ const BENTO_TILES = [
     eyebrow: "Outdoor & Leisure",
     title: "Adventures & Activities",
     href: "/experiences",
-    image: "/images/dest-rishikesh.jpg",
+    image: getUnsplashAsset("bento-adventures").url,
+    slot: "bento-adventures",
     span: "lg:col-span-3 min-h-[280px] lg:min-h-[288px]",
   },
 ];
@@ -66,7 +81,8 @@ export function BentoShowcase() {
               href={tile.href}
               className={`group relative overflow-hidden bg-[#141414] block ${tile.span}`}
             >
-              <Image
+              <ResilientImage
+                slot={tile.slot}
                 src={tile.image}
                 alt={tile.title}
                 fill

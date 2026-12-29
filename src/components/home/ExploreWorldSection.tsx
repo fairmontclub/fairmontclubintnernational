@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ResilientImage";
 import "./explore-world.css";
 
 interface CounterSpec {
@@ -95,10 +96,11 @@ export function ExploreWorldSection() {
       {/* 1. EXPLORE THE WORLD MEMBERSHIP CTA BANNER */}
       <section className="fm-explore-banner" aria-label="Explore the World Membership">
         <div className="fm-explore-bg">
-          <img
-            src="/images/dest-udaipur.jpg"
-            alt="Luxury heritage lake palace resort shimmering across tranquil waters in Udaipur"
-            loading="eager"
+          <ResilientImage
+            slot="explore-world"
+            alt="Luxury waterfront palace resort reflecting golden twilight waters"
+            sizes="100vw"
+            className="h-full w-full object-cover"
           />
         </div>
 

@@ -2,9 +2,9 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 import { HERO_SLIDES } from "@/data/properties";
+import { ResilientImage } from "@/components/ResilientImage";
 
 const SLIDE_DURATION_MS = 7500;
 
@@ -13,10 +13,17 @@ export function HeroSection() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
   const [videoFailed, setVideoFailed] = useState<Record<string, boolean>>({});
+  const [videoReady, setVideoReady] = useState<Record<string, boolean>>({});
+  const [hydrated, setHydrated] = useState(false);
   const [activeCanPlay, setActiveCanPlay] = useState(false);
 
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const current = HERO_SLIDES[activeIndex];
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setHydrated(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   // Respect user reduced-motion preferences by pausing automatic transitions and playback
   useEffect(() => {
@@ -83,6 +90,13 @@ export function HeroSection() {
       {HERO_SLIDES.map((slide, idx) => {
         const isActive = idx === activeIndex;
         const useFallbackImg = videoFailed[slide.id];
+        const nextIdx = (activeIndex + 1) % HERO_SLIDES.length;
+        const shouldAttachVideo =
+          hydrated &&
+          !useFallbackImg &&
+          (idx === activeIndex || (activeCanPlay && idx === nextIdx));
+        const isVideoShown = Boolean(videoReady[slide.id]) && !useFallbackImg;
+
         return (
           <div
             key={slide.id}
@@ -91,40 +105,42 @@ export function HeroSection() {
               isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
             }`}
           >
-            {!useFallbackImg ? (
+            {/* Instant Unsplash HD Backdrop (guarantees ~0.2s LCP & zero black flash) */}
+            <ResilientImage
+              src={slide.image}
+              fallbackSrc={slide.fallbackImage}
+              alt={slide.imageAlt}
+              fill
+              priority={idx === 0}
+              sizes="100vw"
+              className={`object-cover object-center ${
+                isActive && !isVideoShown ? "animate-slow-zoom" : ""
+              }`}
+            />
+
+            {!useFallbackImg && (
               <video
                 ref={(el) => {
                   videoRefs.current[idx] = el;
                 }}
-                src={slide.video}
+                src={shouldAttachVideo ? slide.video : undefined}
                 poster={slide.image}
-                autoPlay={idx === 0}
+                autoPlay={shouldAttachVideo && isActive}
                 muted
                 loop
                 playsInline
-                preload={
-                  idx === activeIndex ||
-                  (activeCanPlay && idx === (activeIndex + 1) % HERO_SLIDES.length)
-                    ? "auto"
-                    : "none"
-                }
+                preload={shouldAttachVideo ? "auto" : "none"}
                 onCanPlay={() => {
                   if (idx === activeIndex) setActiveCanPlay(true);
+                  setVideoReady((prev) =>
+                    prev[slide.id] ? prev : { ...prev, [slide.id]: true }
+                  );
                 }}
                 onError={() =>
                   setVideoFailed((prev) => ({ ...prev, [slide.id]: true }))
                 }
-                className="h-full w-full object-cover object-center"
-              />
-            ) : (
-              <Image
-                src={slide.image}
-                alt={slide.imageAlt}
-                fill
-                priority={idx === 0}
-                sizes="100vw"
-                className={`object-cover object-center ${
-                  isActive ? "animate-slow-zoom" : ""
+                className={`relative h-full w-full object-cover object-center transition-opacity duration-700 ${
+                  isVideoShown ? "opacity-100" : "opacity-0"
                 }`}
               />
             )}

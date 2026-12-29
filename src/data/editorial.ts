@@ -1,3 +1,5 @@
+import { getUnsplashAsset } from "@/lib/unsplashMedia";
+
 export interface CommitmentPillar {
   id: "hospitality" | "planning" | "cruises" | "customer-centric";
   title: string;
@@ -11,6 +13,7 @@ export const BRAND_COMMITMENT: {
   ctaLabel: string;
   ctaHref: string;
   image: string;
+  fallbackImage?: string;
   imageAlt: string;
   pillars: CommitmentPillar[];
 } = {
@@ -20,7 +23,8 @@ export const BRAND_COMMITMENT: {
     "At Fairmont Club International, we believe that a perfect holiday is about more than just visiting a destination. It is about exceptional service, effortless travel, and meaningful experiences. Our commitment is to deliver thoughtfully planned holidays, combining premium hospitality, remarkable destinations, and personalised services to make every journey truly rewarding.",
   ctaLabel: "Plan Your Holiday",
   ctaHref: "/stays",
-  image: "/images/residence-villa.jpg",
+  image: getUnsplashAsset("commitment-estate").url,
+  fallbackImage: getUnsplashAsset("commitment-estate").fallback,
   imageAlt: "Private cliffside luxury resort terrace overlooking tranquil azure waters",
   pillars: [
     {
@@ -75,7 +79,8 @@ export const ABOUT_FAIRMONT = {
   ],
   closingLine:
     "Fairmont Club International — Where Luxury Meets Leisure, and Every Journey Becomes a Lifetime Memory.",
-  image: "/images/dest-udaipur.jpg",
+  image: getUnsplashAsset("about-hero").url,
+  fallbackImage: getUnsplashAsset("about-hero").fallback,
   imageAlt: "Lakeside heritage architecture reflecting golden twilight waters",
 } as const;
 
@@ -139,7 +144,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Amalfi Coast · Paris · Kyoto",
     summary:
       "Intimate chef-led tasting menus rooted in heirloom provenance, coastal fisheries, and rare grower champagnes.",
-    image: "/images/exp-dining.jpg",
+    image: getUnsplashAsset("exp-dining").url,
     href: "/experiences#culinary",
   },
   {
@@ -150,7 +155,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "St. Moritz · Kyoto · Marrakech",
     summary:
       "Geothermal mineral circuits, breathwork mastery, and unhurried restorative rituals shaped by natural stone and light.",
-    image: "/images/exp-wellness.jpg",
+    image: getUnsplashAsset("exp-wellness").url,
     href: "/experiences#wellness",
   },
   {
@@ -172,7 +177,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Higashiyama · Kyoto",
     summary:
       "Private curator walks through heritage gardens, ceramicists' kilns, and quiet architectural landmarks.",
-    image: "/images/dest-kyoto.jpg",
+    image: getUnsplashAsset("exp-culture").url,
     href: "/destinations/kyoto-higashiyama",
   },
 ];
@@ -186,7 +191,7 @@ export const VOYAGES: VoyageOption[] = [
     subtitle: "Forty-eight hand-stitched seats. One dedicated journey crew.",
     description:
       "Step directly from tarmac to sanctuary aboard our custom-configured long-range aircraft. Every departure includes an onboard expedition physician, culinary director, and seamless private ground logistics across continents.",
-    image: "/images/voyage-jet.jpg",
+    image: getUnsplashAsset("voyage-private-jet").url,
     stats: [
       { label: "Cabin Capacity", value: "48 Guests" },
       { label: "Destinations", value: "7 Sanctuaries" },
@@ -207,7 +212,7 @@ export const VOYAGES: VoyageOption[] = [
     subtitle: "Boutique residential suites designed for coastal access.",
     description:
       "Purpose-built to anchor in secluded Mediterranean coves and coastal anchorages unreachable by large vessels, offering open-air sea lounges and unhurried coastal pacing.",
-    image: "/images/voyage-yacht.jpg",
+    image: getUnsplashAsset("voyage-cruise-ship").url,
     stats: [
       { label: "Suite Class", value: "All-Suite" },
       { label: "Service", value: "Dedicated Crew" },
@@ -231,7 +236,7 @@ export const SEASONAL_OFFERS: OfferItem[] = [
     description:
       "Tailored multi-night stay privileges and seasonal booking windows arranged in accordance with approved membership tier terms.",
     terms: "Terms, inclusions & validity pending client confirmation",
-    image: "/images/dest-amalfi.jpg",
+    image: getUnsplashAsset("res-suite-1").url,
     href: "/membership",
   },
   {
@@ -242,7 +247,7 @@ export const SEASONAL_OFFERS: OfferItem[] = [
     description:
       "Curated wellness immersion, regional mountain guiding access, and seasonal culinary experiences arranged per confirmed itinerary.",
     terms: "Seasonal availability · Final inclusions pending client confirmation",
-    image: "/images/dest-stmoritz.jpg",
+    image: getUnsplashAsset("res-villa-2").url,
     href: "/membership",
   },
   {
@@ -253,7 +258,7 @@ export const SEASONAL_OFFERS: OfferItem[] = [
     description:
       "Bespoke seaside transfers and curated sunset maritime experiences prepared upon inquiry once seasonal calendars open.",
     terms: "Eligibility governed by membership tier & partner confirmation",
-    image: "/images/dest-maldives.jpg",
+    image: getUnsplashAsset("res-suite-4").url,
     href: "/membership",
   },
 ];
@@ -268,7 +273,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     readTime: "6 min read",
     date: "Editorial Issue (Sample)",
     author: "Fairmont Club Editorial Desk (Placeholder)",
-    image: "/images/residence-villa.jpg",
+    image: getUnsplashAsset("res-villa-1").url,
     body: [
       "True luxury in contemporary hospitality rarely announces itself through ornament. Instead, it resides in the weight of a cedar door, the acoustic hush of thick limestone walls, and the deliberate framing of morning light across a still basin of water.",
       "Across our curated coastal and mountain destinations, architectural harmony begins with a geological and botanical survey—ensuring every roofline follows natural ridge contours rather than competing with them.",
@@ -284,7 +289,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     readTime: "4 min read",
     date: "Culinary Dispatch (Sample)",
     author: "Fairmont Club Editorial Desk (Placeholder)",
-    image: "/images/exp-dining.jpg",
+    image: getUnsplashAsset("exp-dining").url,
     body: [
       "Japanese culinary tradition recognizes seventy-two micro-seasons across the calendar year—each marked by subtle shifts in mist, blossom, and river catch.",
       "Across Higashiyama and surrounding valleys, seasonal menus celebrate hyper-local harvests prepared in quiet dialogue with the time of year.",
@@ -299,7 +304,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     readTime: "5 min read",
     date: "Wellness Study (Sample)",
     author: "Fairmont Club Editorial Desk (Placeholder)",
-    image: "/images/exp-wellness.jpg",
+    image: getUnsplashAsset("exp-wellness").url,
     body: [
       "Alternating immersion between mineral-rich thermal water and crisp mountain air engages the senses in a way few indoor treatments can replicate.",
       "Mountain mineral bathhouses pair natural gneiss stone with open-air plunge terraces overlooking quiet pine forests.",

@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowRight,
   Building2,
@@ -9,6 +8,7 @@ import {
   Ship,
 } from "lucide-react";
 import { BRAND_COMMITMENT, type CommitmentPillar } from "@/data/editorial";
+import { ResilientImage } from "@/components/ResilientImage";
 
 const PILLAR_ICONS: Record<CommitmentPillar["id"], React.ReactNode> = {
   hospitality: <Building2 className="w-4 h-4 stroke-[1.5]" />,
@@ -78,8 +78,9 @@ export function CommitmentSection() {
         {/* Right Column: Editorial Imagery Frame */}
         <div className="lg:col-span-5">
           <div className="group relative aspect-[4/3] lg:aspect-[4/5] w-full overflow-hidden bg-[#e5e2dc] border border-[#e5e2dc]">
-            <Image
+            <ResilientImage
               src={BRAND_COMMITMENT.image}
+              fallbackSrc={BRAND_COMMITMENT.fallbackImage}
               alt={BRAND_COMMITMENT.imageAlt}
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"

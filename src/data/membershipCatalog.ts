@@ -1,3 +1,5 @@
+import { getUnsplashAsset } from "@/lib/unsplashMedia";
+
 export interface MembershipRoomType {
   id: string;
   badge: string;
@@ -56,7 +58,8 @@ export const MEMBERSHIP_BANNER = {
   ctaHref: "/membership",
   scriptLine1: "Let's Discover",
   scriptLine2: "The Whole World !",
-  image: "/images/membership/discover-3.jpg",
+  image: getUnsplashAsset("membership-banner").url,
+  fallbackImage: getUnsplashAsset("membership-banner").fallback,
   video: "/videos/hero-resort-garden.mp4",
 };
 
@@ -68,7 +71,8 @@ export const MEMBERSHIP_HERO = {
   description:
     "Affordable holiday membership plans for luxury vacations across India and international destinations. Unlock a lifetime of curated holidays with flexible, inflation-conscious vacation credits that grant exclusive access to premier resorts worldwide, backed by 24/7 personalised concierge support.",
   chips: ["Priority Booking", "Exclusive Upgrades", "500+ Destinations"],
-  image: "/images/membership/hero-membership.jpg",
+  image: getUnsplashAsset("membership-hero").url,
+  fallbackImage: getUnsplashAsset("membership-hero").fallback,
 };
 
 export const MEMBERSHIP_WELCOME = {
@@ -190,8 +194,8 @@ export const MEMBER_EXCLUSIVE_NARRATIVE = {
     "Our dedicated holiday concierge team guides you with personalised recommendations, seamless reservation support, and tailored itinerary planning — whether you seek a coastal retreat, family vacation, or mountain escape.",
     "Members also enjoy curated member privileges, complimentary room upgrades where available, and attentive hospitality designed for exceptional comfort and lasting memories.",
   ],
-  imageMain: "/images/membership/1.jpg",
-  imageSecondary: "/images/membership/2.jpg",
+  imageMain: getUnsplashAsset("membership-narrative-1").url,
+  imageSecondary: getUnsplashAsset("membership-narrative-2").url,
 };
 
 export const SPACIOUS_ROOMS: MembershipRoomType[] = [
@@ -201,7 +205,7 @@ export const SPACIOUS_ROOMS: MembershipRoomType[] = [
     name: "Deluxe Room",
     description:
       "Elegantly appointed room with refined amenities crafted for a comfortable two-person escape.",
-    image: "/images/membership/3.jpg",
+    image: getUnsplashAsset("membership-room-deluxe").url,
   },
   {
     id: "double-deluxe",
@@ -209,7 +213,7 @@ export const SPACIOUS_ROOMS: MembershipRoomType[] = [
     name: "Double Deluxe Room",
     description:
       "Generously proportioned dual-area accommodation with elevated interiors and enhanced space for families.",
-    image: "/images/membership/4.jpg",
+    image: getUnsplashAsset("membership-room-double").url,
   },
   {
     id: "standard",
@@ -217,7 +221,7 @@ export const SPACIOUS_ROOMS: MembershipRoomType[] = [
     name: "Standard Room",
     description:
       "Warm, thoughtfully equipped room offering every essential for a restful and memorable stay.",
-    image: "/images/membership/5.jpg",
+    image: getUnsplashAsset("membership-room-standard").url,
   },
   {
     id: "suite",
@@ -225,7 +229,7 @@ export const SPACIOUS_ROOMS: MembershipRoomType[] = [
     name: "Suite Room",
     description:
       "Our flagship residence tier — expansive living areas, signature furnishings, and elevated personalised service.",
-    image: "/images/membership/6.jpg",
+    image: getUnsplashAsset("membership-room-suite").url,
   },
 ];
 
@@ -240,9 +244,9 @@ export const ADDITIONAL_FEATURES: string[] = [
 ];
 
 export const ADDITIONAL_FEATURES_IMAGES = {
-  top: "/images/membership/7.jpg",
-  bottom: "/images/membership/8.jpg",
-  deco: "/images/membership/9.jpg",
+  top: getUnsplashAsset("membership-extra-top").url,
+  bottom: getUnsplashAsset("membership-extra-bottom").url,
+  deco: getUnsplashAsset("membership-extra-deco").url,
   badgeIcon: "/images/membership/10.png",
 };
 
@@ -253,7 +257,7 @@ export const ROOM_CATEGORIES_SEASONS = [
     description:
       "This room type is equivalent to 1 room and can accommodate 2 adults and 2 kids below 6 years.",
     capacity: "2 Adults + 2 Kids (below 6)",
-    image: "/images/membership/11.jpg",
+    image: getUnsplashAsset("membership-cat-t1").url,
   },
   {
     id: "t2",
@@ -261,7 +265,7 @@ export const ROOM_CATEGORIES_SEASONS = [
     description:
       "This room type is significantly larger — equivalent to 2 rooms and can accommodate 4 adults and 2 kids below 6 years.",
     capacity: "4 Adults + 2 Kids (below 6)",
-    image: "/images/membership/12.jpg",
+    image: getUnsplashAsset("membership-cat-t2").url,
   },
 ];
 

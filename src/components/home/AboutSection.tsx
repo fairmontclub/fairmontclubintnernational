@@ -1,8 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { ABOUT_FAIRMONT } from "@/data/editorial";
+import { ResilientImage } from "@/components/ResilientImage";
 
 export function AboutSection() {
   return (
@@ -73,8 +73,9 @@ export function AboutSection() {
             </div>
 
             <div className="group relative aspect-[16/10] w-full overflow-hidden bg-[#e5e2dc] border border-[#e5e2dc]">
-              <Image
+              <ResilientImage
                 src={ABOUT_FAIRMONT.image}
+                fallbackSrc={ABOUT_FAIRMONT.fallbackImage}
                 alt={ABOUT_FAIRMONT.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"

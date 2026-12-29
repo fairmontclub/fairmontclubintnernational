@@ -28,6 +28,7 @@ import {
   type MembershipDestinationCategory,
 } from "@/data/membershipCatalog";
 import { ApplyMembershipModal } from "./ApplyMembershipModal";
+import { ResilientImage } from "@/components/ResilientImage";
 import "./membership-fern.css";
 
 function FeatureIcon({ name }: { name: MembershipBenefitCard["icon"] }) {
@@ -143,9 +144,14 @@ export function MembershipExperience() {
     <div className="fm-mem-scope">
       {/* 1. HERO BANNER */}
       <section className="page-hero" aria-label="Membership Plans Hero">
-        <div
-          className="page-hero-bg"
-          style={{ backgroundImage: `url("${MEMBERSHIP_HERO.image}")` }}
+        <ResilientImage
+          src={MEMBERSHIP_HERO.image}
+          fallbackSrc={MEMBERSHIP_HERO.fallbackImage}
+          alt={MEMBERSHIP_HERO.title}
+          fill
+          priority
+          sizes="100vw"
+          className="page-hero-bg object-cover object-center"
         />
         <div className="page-hero-ov" />
         <div className="h-ring h-ring-1" />
@@ -306,17 +312,19 @@ export function MembershipExperience() {
               </div>
               <div className="bv-sq" aria-hidden="true" />
               <div className="bv-img-main">
-                <img
+                <ResilientImage
                   src={MEMBER_EXCLUSIVE_NARRATIVE.imageMain}
                   alt="Fairmont Club International luxury resort pool view"
-                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  className="h-full w-full object-cover"
                 />
               </div>
               <div className="bv-img-sec">
-                <img
+                <ResilientImage
                   src={MEMBER_EXCLUSIVE_NARRATIVE.imageSecondary}
                   alt="Fairmont Club International member holiday escape"
-                  loading="lazy"
+                  sizes="300px"
+                  className="h-full w-full object-cover"
                 />
               </div>
               <div className="bv-stat">
@@ -355,7 +363,7 @@ export function MembershipExperience() {
             {SPACIOUS_ROOMS.map((room) => (
               <article key={room.id} className="room-card">
                 <div className="room-img-wrap">
-                  <img src={room.image} alt={room.name} loading="lazy" />
+                  <ResilientImage src={room.image} alt={room.name} sizes="(max-width: 768px) 100vw, 320px" className="h-full w-full object-cover" />
                   <span className="room-badge">{room.badge}</span>
                 </div>
                 <div className="room-info">
@@ -403,21 +411,28 @@ export function MembershipExperience() {
                 <div className="fv-badge-lbl">Member Only</div>
               </div>
               <div className="fv-img-top">
-                <img
+                <ResilientImage
                   src={ADDITIONAL_FEATURES_IMAGES.top}
                   alt="Signature travel lounge and experiences"
-                  loading="lazy"
+                  sizes="420px"
+                  className="h-full w-full object-cover"
                 />
               </div>
               <div className="fv-img-bot">
-                <img
+                <ResilientImage
                   src={ADDITIONAL_FEATURES_IMAGES.bottom}
                   alt="Relaxing resort terrace experience"
-                  loading="lazy"
+                  sizes="360px"
+                  className="h-full w-full object-cover"
                 />
               </div>
               <div className="fv-img-deco" aria-hidden="true">
-                <img src={ADDITIONAL_FEATURES_IMAGES.deco} alt="" loading="lazy" />
+                <ResilientImage
+                  src={ADDITIONAL_FEATURES_IMAGES.deco}
+                  alt=""
+                  sizes="240px"
+                  className="h-full w-full object-cover"
+                />
               </div>
               <img
                 src={ADDITIONAL_FEATURES_IMAGES.badgeIcon}
@@ -443,7 +458,7 @@ export function MembershipExperience() {
             {ROOM_CATEGORIES_SEASONS.map((cat) => (
               <article key={cat.id} className="season-card">
                 <div className="season-card-img">
-                  <img src={cat.image} alt={cat.name} loading="lazy" />
+                  <ResilientImage src={cat.image} alt={cat.name} sizes="(max-width: 768px) 100vw, 560px" className="h-full w-full object-cover" />
                 </div>
                 <div className="season-card-body">
                   <h3 className="season-card-name">{cat.name}</h3>

@@ -1,10 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Check, MapPin } from "lucide-react";
 import { ABOUT_FAIRMONT, BRAND_COMMITMENT } from "@/data/editorial";
 import { SITE_BRAND } from "@/data/siteConfig";
+import { ResilientImage } from "@/components/ResilientImage";
 
 export const metadata: Metadata = {
   title: "About Fairmont Club International",
@@ -50,8 +50,9 @@ export default function AboutPage() {
 
         <div className="lg:col-span-5">
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f4f2ef] border border-[#e5e2dc]">
-            <Image
+            <ResilientImage
               src={ABOUT_FAIRMONT.image}
+              fallbackSrc={ABOUT_FAIRMONT.fallbackImage}
               alt={ABOUT_FAIRMONT.imageAlt}
               fill
               priority

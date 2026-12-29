@@ -1,5 +1,7 @@
 import type { DestinationScope, TravelTheme } from "@/types/domain";
 
+import { getUnsplashAsset } from "@/lib/unsplashMedia";
+
 export type Region =
   | "India"
   | "Europe"
@@ -16,6 +18,7 @@ export interface HeroSlide {
   ctaHref: string;
   video: string;
   image: string;
+  fallbackImage?: string;
   imageAlt: string;
 }
 
@@ -68,6 +71,11 @@ export interface Property {
   nearestAirport: string;
 }
 
+const HERO_1 = getUnsplashAsset("hero-1");
+const HERO_2 = getUnsplashAsset("hero-2");
+const HERO_3 = getUnsplashAsset("hero-3");
+const HERO_4 = getUnsplashAsset("hero-4");
+
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "season-invitation",
@@ -78,8 +86,9 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: "Discover More",
     ctaHref: "/destinations",
     video: "/videos/hero-resort-aerial.mp4",
-    image: "/images/dest-goa.jpg",
-    imageAlt: "Aerial view of luxury coastal resort complex with swimming pools and private beach",
+    image: HERO_1.url,
+    fallbackImage: HERO_1.fallback,
+    imageAlt: HERO_1.alt,
   },
   {
     id: "resort-sanctuaries",
@@ -90,8 +99,9 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: "Explore Destinations",
     ctaHref: "/destinations",
     video: "/videos/hero-resort-pool.mp4",
-    image: "/images/dest-maldives.jpg",
-    imageAlt: "Luxury resort infinity pool lined with shaded cabanas and tropical palms",
+    image: HERO_2.url,
+    fallbackImage: HERO_2.fallback,
+    imageAlt: HERO_2.alt,
   },
   {
     id: "kyoto-sanctuary",
@@ -102,8 +112,9 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: "Explore Stays",
     ctaHref: "/stays",
     video: "/videos/design-architectural.mp4",
-    image: "/images/hero-kyoto.jpg",
-    imageAlt: "Serene architectural villa and infinity pool framed by sunlit foliage",
+    image: HERO_3.url,
+    fallbackImage: HERO_3.fallback,
+    imageAlt: HERO_3.alt,
   },
   {
     id: "alpine-heights",
@@ -114,8 +125,9 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: "Explore Alpine Stays",
     ctaHref: "/destinations/st-moritz-suvretta",
     video: "/videos/hero-alps.mp4",
-    image: "/images/hero-alps.jpg",
-    imageAlt: "High alpine peaks and misty mountain ridges in morning light",
+    image: HERO_4.url,
+    fallbackImage: HERO_4.fallback,
+    imageAlt: HERO_4.alt,
   },
 ];
 

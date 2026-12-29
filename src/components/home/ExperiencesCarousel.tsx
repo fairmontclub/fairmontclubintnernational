@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { EXPERIENCES } from "@/data/editorial";
+import { ResilientImage } from "@/components/ResilientImage";
 
 export function ExperiencesCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -47,7 +47,7 @@ export function ExperiencesCarousel() {
                   isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
                 }`}
               >
-                <Image
+                <ResilientImage
                   src={exp.image}
                   alt={exp.title}
                   fill
