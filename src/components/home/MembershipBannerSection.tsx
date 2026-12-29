@@ -8,7 +8,6 @@ import "@/components/membership/membership-fern.css";
 
 export function MembershipBannerSection() {
   const [videoFailed, setVideoFailed] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -63,15 +62,7 @@ export function MembershipBannerSection() {
           </div>
 
           <div className="fm-deal-right">
-            <ResilientImage
-              src={MEMBERSHIP_BANNER.image}
-              fallbackSrc={MEMBERSHIP_BANNER.fallbackImage}
-              alt="Scenic horizon highlighting global holiday membership access"
-              fill
-              sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover object-center"
-            />
-            {!videoFailed && (
+            {!videoFailed ? (
               <video
                 ref={videoRef}
                 src={shouldLoadVideo ? MEMBERSHIP_BANNER.video : undefined}
@@ -81,15 +72,17 @@ export function MembershipBannerSection() {
                 loop
                 playsInline
                 preload="none"
-                onCanPlay={() => setVideoReady(true)}
                 onError={() => setVideoFailed(true)}
                 aria-label="Live travel destination video showcasing global holiday membership access"
-                style={{
-                  position: "relative",
-                  zIndex: 1,
-                  opacity: videoReady ? 1 : 0,
-                  transition: "opacity 0.6s ease",
-                }}
+              />
+            ) : (
+              <ResilientImage
+                src={MEMBERSHIP_BANNER.image}
+                fallbackSrc={MEMBERSHIP_BANNER.fallbackImage}
+                alt="Scenic horizon highlighting global holiday membership access"
+                fill
+                sizes="(max-width: 1024px) 100vw, 55vw"
+                className="object-cover object-center"
               />
             )}
             <div className="fm-deal-script-overlay">

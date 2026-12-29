@@ -12,7 +12,6 @@ export function NewOpeningsSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
   const [failed, setFailed] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   useEffect(() => {
@@ -93,14 +92,7 @@ export function NewOpeningsSection() {
 
       {/* Edge-to-Edge Full-Width Video Showcase */}
       <div className="relative w-full h-[64vh] min-h-[420px] max-h-[780px] overflow-hidden bg-[#0a0a0a]">
-        <ResilientImage
-          slot="showcase-banner"
-          alt={SHOWCASE_POSTER.alt}
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        {!failed && (
+        {!failed ? (
           <video
             ref={videoRef}
             src={shouldLoadVideo ? "/videos/design-architectural.mp4" : undefined}
@@ -110,11 +102,16 @@ export function NewOpeningsSection() {
             loop
             playsInline
             preload="none"
-            onCanPlay={() => setVideoReady(true)}
             onError={() => setFailed(true)}
-            className={`relative h-full w-full object-cover object-center transition-opacity duration-700 ${
-              videoReady ? "opacity-100" : "opacity-0"
-            }`}
+            className="h-full w-full object-cover object-center"
+          />
+        ) : (
+          <ResilientImage
+            slot="showcase-banner"
+            alt={SHOWCASE_POSTER.alt}
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 pointer-events-none" />
