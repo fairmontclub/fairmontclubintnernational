@@ -114,6 +114,145 @@ function compressImageToDataUrl(file: File): Promise<string> {
   });
 }
 
+function escPrintHtml(str: string): string {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function printVoucherOnly(voucher: VoucherLookupItem) {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+
+  const certRows = Object.entries(voucher.codes || {})
+    .map(([typeKey, codeVal]) => {
+      const meta = VOUCHER_META[typeKey] || {
+        title: `${typeKey.toUpperCase()} Voucher`,
+        subtitle: "Fairmont Club Privilege Certificate",
+        highlight: "1 Year Validity",
+        accentBg: "",
+        accentBorder: "",
+        badgeText: "",
+      };
+      return `
+        <div style="border:1.5px solid #d6b884;border-radius:10px;padding:14px 18px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:#faf8f4;break-inside:avoid;">
+          <div>
+            <div style="font-size:14px;font-weight:700;color:#141b2d;margin-bottom:3px;">${escPrintHtml(meta.title)}</div>
+            <div style="font-size:12px;color:#334155;">${escPrintHtml(meta.subtitle)}</div>
+            <div style="font-size:10px;color:#64748b;margin-top:2px;">${escPrintHtml(meta.highlight)}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:9px;text-transform:uppercase;letter-spacing:1.2px;color:#64748b;margin-bottom:3px;">Voucher Code</div>
+            <div style="font-family:monospace;font-size:15px;font-weight:700;letter-spacing:1.5px;color:#0f6b5e;background:#ffffff;border:1.5px dashed #141b2d;border-radius:8px;padding:7px 14px;">
+              ${escPrintHtml(codeVal)}
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fairmont Club International — Privilege Voucher</title>
+  <style>
+    @page { size: A4 landscape; margin: 10mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #141b2d; background: #ffffff; }
+    .sheet { border: 2px solid #b08d57; border-radius: 14px; overflow: hidden; max-width: 1020px; margin: 0 auto; }
+    .hdr { background: #141b2d; color: #ffffff; padding: 18px 26px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #b08d57; }
+    .hdr-brand { font-size: 20px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin: 0; }
+    .hdr-sub { font-size: 10px; color: #d6b884; letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; }
+    .body { padding: 18px 26px; }
+    .meta-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; font-size: 12px; }
+    .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 9px; line-height: 1.45; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 10px; }
+    .ftr { background: #faf8f4; border-top: 1px solid #e6dfd3; padding: 10px 26px; text-align: center; font-size: 10px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="hdr">
+      <div>
+        <div class="hdr-brand">Fairmont Club International</div>
+        <div class="hdr-sub">Premium Privilege Voucher Pass &bull; A Unit of Accor Club and Fivestar Alliance</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="display:inline-block;background:#0f6b5e;color:#ffffff;font-size:10px;font-weight:700;letter-spacing:1.2px;padding:4px 10px;border-radius:999px;text-transform:uppercase;">
+          ${escPrintHtml((voucher.status || "ACTIVE").toUpperCase())} &bull; ${escPrintHtml(voucher.customerType)}
+        </div>
+        <div style="font-size:11px;color:#cbd5e1;margin-top:4px;">Pass ID: ${escPrintHtml(voucher.voucherId)}</div>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="meta-grid">
+        <div><span style="color:#64748b;">Issued To:</span> <strong>${escPrintHtml(voucher.name)}</strong></div>
+        <div><span style="color:#64748b;">Issued Date:</span> <strong>${escPrintHtml(voucher.issueDate || "—")}</strong></div>
+        <div><span style="color:#64748b;">Valid Until:</span> <strong style="color:#0f6b5e;">${escPrintHtml(voucher.expiryDate || "1 Year")}</strong></div>
+      </div>
+
+      ${certRows}
+
+      <div class="terms">
+        <div>
+          <strong>1. MOVIE VOUCHER:</strong> Max limit Rs.500 for movie tickets (Mon–Thu only, 7 working days prior notice).<br/>
+          <strong>2. HOLIDAY VOUCHER:</strong> 1 Year validity. Studio unit for 2 adults &amp; 2 children below 8 yrs (same bed), off-peak availability, 15 working days prior notice. Food &amp; travel at recipient&apos;s expense.
+        </div>
+        <div>
+          <strong>3. SAVINGS COUPON:</strong> ₹10,000 Off International / ₹5,000 Off Domestic first One Time Holiday Package (cannot be clubbed).<br/>
+          <strong>4. GENERAL &amp; REDEMPTION:</strong> Subject to availability &amp; utility charges. Carry confirmation &amp; Govt photo ID. Visit fairmontclub.com/vouchers or email sales@fairmontclub.com.
+        </div>
+      </div>
+    </div>
+
+    <div class="ftr">
+      Fairmont Club International (A Unit of Accor Club and Fivestar Alliance Private Limited) &bull;
+      LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, UP-201301 &bull; sales@fairmontclub.com
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const prevTitle = document.title;
+  document.title = "Fairmont Club International - Voucher";
+
+  const iframe = document.createElement("iframe");
+  iframe.style.position = "fixed";
+  iframe.style.right = "0";
+  iframe.style.bottom = "0";
+  iframe.style.width = "0";
+  iframe.style.height = "0";
+  iframe.style.border = "0";
+  iframe.style.visibility = "hidden";
+  document.body.appendChild(iframe);
+
+  const cleanup = () => {
+    document.title = prevTitle;
+    if (iframe.parentNode) {
+      iframe.parentNode.removeChild(iframe);
+    }
+  };
+
+  iframe.onload = () => {
+    const win = iframe.contentWindow;
+    if (!win) {
+      cleanup();
+      return;
+    }
+    win.onafterprint = cleanup;
+    setTimeout(() => {
+      win.focus();
+      win.print();
+      setTimeout(cleanup, 3000);
+    }, 150);
+  };
+
+  iframe.srcdoc = html;
+}
+
 export function VouchersExperience() {
   const [activeTab, setActiveTab] = useState<"lookup" | "claim" | "redeem">(
     "lookup"
@@ -705,11 +844,11 @@ export function VouchersExperience() {
                         </p>
                         <button
                           type="button"
-                          onClick={() => window.print()}
+                          onClick={() => printVoucherOnly(record)}
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#141b2d] hover:text-[#0f6b5e] cursor-pointer"
                         >
                           <Printer className="w-3.5 h-3.5" />
-                          <span>Print Voucher Pass</span>
+                          <span>Print / Save Voucher PDF</span>
                         </button>
                       </div>
                     </div>
@@ -1012,11 +1151,11 @@ export function VouchersExperience() {
                       </span>
                       <button
                         type="button"
-                        onClick={() => window.print()}
+                        onClick={() => printVoucherOnly(claimedResult.voucher)}
                         className="inline-flex items-center gap-1.5 font-semibold text-[#141b2d] hover:text-[#0f6b5e] cursor-pointer"
                       >
                         <Printer className="w-3.5 h-3.5" />
-                        <span>Print Voucher Pass</span>
+                        <span>Print / Save Voucher PDF</span>
                       </button>
                     </div>
                   </div>
