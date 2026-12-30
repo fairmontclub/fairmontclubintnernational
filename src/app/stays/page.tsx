@@ -84,7 +84,8 @@ export default async function StaysPage({
           <span className="text-[#1a1a1a] font-medium">
             {suites} {suites === 1 ? "suite" : "suites"}
           </span>{" "}
-          ({checkIn} to {checkOut}). Full live booking engine integration is scheduled for Phase 2.
+          ({checkIn} to {checkOut}). Submit your request below for direct concierge confirmation via{" "}
+          <span className="text-[#1a1a1a] font-medium">sales@fairmontclub.com</span>.
         </p>
       </div>
 

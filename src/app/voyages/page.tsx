@@ -6,9 +6,9 @@ import { VOYAGES } from "@/data/editorial";
 import { ResilientImage } from "@/components/ResilientImage";
 
 export const metadata: Metadata = {
-  title: "Fairmont Club Luxury Cruises — Ocean & Fjord Voyages",
+  title: "Luxury Ocean Cruises — Fjord & Sea Holidays",
   description:
-    "Explore signature Fairmont Club International ocean cruises, ocean-balcony suites, all-inclusive culinary decks, and guided shore excursions.",
+    "Explore ocean cruise holidays, balcony cabins, onboard dining, and guided shore excursions arranged through Fairmont Club International.",
 };
 
 const CRUISE_INCLUSIONS = [
@@ -43,7 +43,7 @@ export default function VoyagesPage() {
             <span>Signature Ocean Cruises</span>
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light max-w-3xl leading-[1.08] mb-5 text-white">
-            Fairmont Club Luxury Cruises
+            Luxury Ocean Cruises
           </h1>
           <p className="text-sm sm:text-base text-[#d8d4cd] max-w-2xl leading-relaxed mb-8">
             Sail past dramatic Norwegian fjords, azure Mediterranean bays, Indian Ocean atolls, and Arabian Gulf skylines aboard curated all-suite ocean vessels.

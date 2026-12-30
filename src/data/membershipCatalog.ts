@@ -288,20 +288,71 @@ export const SEASON_MATRIX_ROWS: SeasonAvailabilityRow[] = [
   { criterion: "On Special Days i.e. New Year's Eve", highPeak: true, peak: false, mid: false, off: false },
 ];
 
+export interface SeasonPlanCard {
+  key: "of" | "md" | "pk" | "hp";
+  field: "off" | "mid" | "peak" | "highPeak";
+  title: string;
+  badge: string;
+  tagline: string;
+  t1Price: string;
+  t2Price: string;
+  featured?: boolean;
+}
+
+export const SEASON_PLAN_CARDS: SeasonPlanCard[] = [
+  {
+    key: "of",
+    field: "off",
+    title: "Off Season",
+    badge: "Value Escape",
+    tagline: "Peaceful uncrowded retreats & lush monsoon getaways",
+    t1Price: "₹5.25 Lakhs",
+    t2Price: "₹7.25 Lakhs",
+  },
+  {
+    key: "md",
+    field: "mid",
+    title: "Mid Season",
+    badge: "Balanced Travel",
+    tagline: "Flexible weekday & non-peak escapes across India & abroad",
+    t1Price: "₹6.61 Lakhs",
+    t2Price: "₹8.61 Lakhs",
+  },
+  {
+    key: "pk",
+    field: "peak",
+    title: "Peak Season",
+    badge: "Family Holidays",
+    tagline: "School vacations, major festivals & national holiday windows",
+    t1Price: "₹9.02 Lakhs",
+    t2Price: "₹11.02 Lakhs",
+  },
+  {
+    key: "hp",
+    field: "highPeak",
+    title: "High-Peak",
+    badge: "Signature 365 Access",
+    tagline: "Unrestricted full-year privileges including New Year's Eve",
+    t1Price: "₹10.78 Lakhs",
+    t2Price: "₹12.78 Lakhs",
+    featured: true,
+  },
+];
+
 export const PACKAGE_PRICE_ROWS: PackagePriceRow[] = [
   {
     tierLabel: "Package Price (30 Yrs T1 Standard Room)",
-    highPeak: "Rs : 9.78 Lakhs",
-    peak: "Rs : 8.02 Lakhs",
-    mid: "Rs : 6.11 Lakhs",
-    off: "Rs : 4.75 Lakhs",
+    highPeak: "Rs : 10.78 Lakhs",
+    peak: "Rs : 9.02 Lakhs",
+    mid: "Rs : 6.61 Lakhs",
+    off: "Rs : 5.25 Lakhs",
   },
   {
     tierLabel: "Package Price (30 Yrs T2 Suite Room)",
-    highPeak: "Rs : 11.78 Lakhs",
-    peak: "Rs : 10.02 Lakhs",
-    mid: "Rs : 8.11 Lakhs",
-    off: "Rs : 6.75 Lakhs",
+    highPeak: "Rs : 12.78 Lakhs",
+    peak: "Rs : 11.02 Lakhs",
+    mid: "Rs : 8.61 Lakhs",
+    off: "Rs : 7.25 Lakhs",
   },
 ];
 
@@ -441,7 +492,7 @@ export const MEMBERSHIP_FAQS: MembershipFaqItem[] = [
     id: "faq-2",
     question: "How much does a holiday membership cost in India?",
     answer:
-      "Pricing varies by room category (T1 Standard Room or T2 Suite Room) and chosen season plan (Off Season, Mid Season, Peak, or High-Peak). Plans range from Rs : 4.75 Lakhs to Rs : 11.78 Lakhs over a 30-year tenure, plus an annual subscription fee.",
+      "Pricing varies by room category (T1 Standard Room or T2 Suite Room) and chosen season plan (Off Season, Mid Season, Peak, or High-Peak). Plans range from Rs : 5.25 Lakhs to Rs : 12.78 Lakhs over a 30-year tenure, plus an annual subscription fee.",
   },
   {
     id: "faq-3",

@@ -7,7 +7,7 @@ import { INTL_COUNTRY_COUNT } from "@/data/destinationsCatalog";
 export const metadata: Metadata = {
   title: `International Hotels & Resorts — ${INTL_COUNTRY_COUNT} Countries`,
   description:
-    `Browse international partner hotels and resorts across ${INTL_COUNTRY_COUNT} countries and 6 continents with continent & country filters and complete detail pages.`,
+    `Browse international hotels and resorts across ${INTL_COUNTRY_COUNT} countries and 6 continents with continent & country filters and complete detail pages.`,
 };
 
 export default function InternationalDestinationsPage() {

@@ -28,7 +28,7 @@ export function PrivateVoyagesSection() {
               id="voyages-heading"
               className="font-serif text-3xl sm:text-4xl lg:text-[3.2rem] font-light leading-[1.12] text-white"
             >
-              Fairmont Club Luxury Cruises
+              Curated Luxury Cruises
             </h2>
           </div>
 

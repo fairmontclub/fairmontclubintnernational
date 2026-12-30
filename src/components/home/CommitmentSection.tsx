@@ -89,7 +89,7 @@ export function CommitmentSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
               <p className="text-[10px] uppercase tracking-[0.22em] text-white/80 mb-1.5">
-                Fairmont Club Standard
+                Holiday Travel Commitment
               </p>
               <p className="font-serif text-xl sm:text-2xl font-light leading-snug">
                 Carefully Selected Sanctuaries &amp; Personalised Journeys

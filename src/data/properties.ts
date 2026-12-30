@@ -82,7 +82,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     eyebrow: "COASTAL RESORTS · SEASONAL PORTFOLIO",
     title: "Your Invitation To the Season",
     subtitle:
-      "From beachfront resort sanctuaries to sun-drenched infinity pools, our curated hotels place you at the heart of the world's finest holidays.",
+      "From beachfront resort sanctuaries to sun-drenched infinity pools, handpicked hotels and resorts place you at the heart of the world's finest holidays.",
     ctaLabel: "Discover More",
     ctaHref: "/destinations",
     video: "/videos/hero-coastal-sanctuary.mp4",
@@ -92,10 +92,10 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "resort-sanctuaries",
-    eyebrow: "FAIRMONT CLUB HOTELS & RESORTS",
+    eyebrow: "CURATED HOTELS & RESORT STAYS",
     title: "Refined Stays Across Every Horizon",
     subtitle:
-      "Five-star partner resorts, private poolside cabanas, and bespoke holiday stays curated across India and worldwide destinations.",
+      "Five-star hotels, private poolside cabanas, and bespoke holiday stays curated across India and worldwide destinations.",
     ctaLabel: "Explore Destinations",
     ctaHref: "/destinations",
     video: "/videos/hero-luxury-suite.mp4",
@@ -134,7 +134,7 @@ export const HERO_SLIDES: HeroSlide[] = [
 export const PROPERTIES: Property[] = [
   {
     slug: "udaipur-lake-pichola",
-    name: "Fairmont Club Lake Pichola Sanctuary",
+    name: "Lake Pichola Heritage Sanctuary",
     location: "Udaipur, Rajasthan",
     country: "India",
     region: "India",
@@ -204,14 +204,14 @@ export const PROPERTIES: Property[] = [
       "Eklingji & Nagda Heritage Temple Circuit",
     ],
     membershipAccessNote:
-      "Availability, suite categories, and peak seasonal allocation in Udaipur depend on confirmed Fairmont Club International membership tier, advance booking windows, and approved partner hotel inventory (Phase 3).",
+      "Availability, suite categories, and seasonal room allocations in Udaipur depend on your Fairmont Club International membership tier, advance booking windows, and independent hotel availability.",
     suitesCount: 44,
     diningCount: 3,
     nearestAirport: "Maharana Pratap Airport (UDR)",
   },
   {
     slug: "goa-south-coast",
-    name: "Fairmont Club South Goa Retreat",
+    name: "South Goa Coastal Retreat",
     location: "Palolem & Canacona, South Goa",
     country: "India",
     region: "India",
@@ -279,14 +279,14 @@ export const PROPERTIES: Property[] = [
       "Fontainhas & Margao Heritage Quarter Walks",
     ],
     membershipAccessNote:
-      "South Goa access varies by membership plan, peak winter holiday calendars, and partner resort room allocations to be finalized in Phase 3.",
+      "South Goa stay access varies by membership plan, winter holiday calendars, and resort room availability booked through our travel desk.",
     suitesCount: 52,
     diningCount: 3,
     nearestAirport: "Goa Dabolim (GOI) / Mopa (GOX)",
   },
   {
     slug: "rishikesh-himalayan-foothills",
-    name: "Fairmont Club Rishikesh Foothills",
+    name: "Rishikesh Himalayan Foothills Retreat",
     location: "Rishikesh, Uttarakhand",
     country: "India",
     region: "India",
@@ -353,14 +353,14 @@ export const PROPERTIES: Property[] = [
       "Devprayag Confluence Scenic Mountain Drive",
     ],
     membershipAccessNote:
-      "Hill-station and wellness suite eligibility in Uttarakhand is subject to seasonal retreat calendars, group capacity rules, and confirmed Phase 3 partner arrangements.",
+      "Hill-station and wellness suite availability in Uttarakhand is subject to seasonal retreat calendars, group capacity rules, and advance booking windows.",
     suitesCount: 34,
     diningCount: 2,
     nearestAirport: "Jolly Grant Dehradun (DED)",
   },
   {
     slug: "munnar-tea-highlands",
-    name: "Fairmont Club Munnar Tea Highlands",
+    name: "Munnar Tea Highlands Sanctuary",
     location: "Munnar, Western Ghats, Kerala",
     country: "India",
     region: "India",
@@ -435,7 +435,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     slug: "amalfi-ravello",
-    name: "Fairmont Club Ravello Cliffside",
+    name: "Amalfi Ravello Cliffside Sanctuary",
     location: "Ravello, Amalfi Coast",
     country: "Italy",
     region: "Europe",
@@ -511,14 +511,14 @@ export const PROPERTIES: Property[] = [
       "Pompeii & Herculaneum Guided Archaeological Excursion",
     ],
     membershipAccessNote:
-      "European high-season Mediterranean dates require early reservation priority per membership tier and partner property availability.",
+      "European high-season Mediterranean dates require early reservation priority per membership tier and independent hotel room availability.",
     suitesCount: 54,
     diningCount: 3,
     nearestAirport: "Naples International (NAP)",
   },
   {
     slug: "kyoto-higashiyama",
-    name: "Fairmont Club Kyoto Higashiyama",
+    name: "Kyoto Higashiyama Ryokan Retreat",
     location: "Higashiyama Ward, Kyoto",
     country: "Japan",
     region: "Asia-Pacific",
@@ -596,7 +596,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     slug: "maldives-noonu",
-    name: "Fairmont Club Noonu Atoll",
+    name: "Maldives Noonu Atoll Lagoon Retreat",
     location: "Noonu Atoll",
     country: "Maldives",
     region: "Asia-Pacific",
@@ -664,14 +664,14 @@ export const PROPERTIES: Property[] = [
       "Noonu Deep-Channel Reef Exploration",
     ],
     membershipAccessNote:
-      "Seaplane transfers, all-inclusive meal supplements, and overwater suite upgrades follow approved resort partner rules and membership tier terms.",
+      "Seaplane transfers, all-inclusive meal supplements, and overwater suite upgrades follow resort operator policies and membership tier terms.",
     suitesCount: 36,
     diningCount: 4,
     nearestAirport: "Malé International (MLE)",
   },
   {
     slug: "paris-vendome",
-    name: "Fairmont Club Paris Place Vendôme",
+    name: "Paris Place Vendôme Boutique Suites",
     location: "1st Arrondissement, Paris",
     country: "France",
     region: "Europe",
@@ -745,7 +745,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     slug: "st-moritz-suvretta",
-    name: "Fairmont Club St. Moritz Suvretta",
+    name: "St. Moritz Suvretta Alpine Chalet",
     location: "Engadin Valley, St. Moritz",
     country: "Switzerland",
     region: "Europe",
@@ -823,7 +823,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     slug: "serengeti-plains",
-    name: "Fairmont Club Serengeti Escarpment",
+    name: "Serengeti Escarpment Safari Lodge",
     location: "Central Serengeti",
     country: "Tanzania",
     region: "Middle East & Africa",
@@ -898,7 +898,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     slug: "marrakech-palmeraie",
-    name: "Fairmont Club Marrakech Palmeraie",
+    name: "Marrakech Palmeraie Desert Riad",
     location: "Palmeraie Oasis, Marrakech",
     country: "Morocco",
     region: "Middle East & Africa",
@@ -972,7 +972,7 @@ export const PROPERTIES: Property[] = [
   },
   {
     slug: "big-sur-headlands",
-    name: "Fairmont Club Big Sur Headlands",
+    name: "Big Sur Pacific Headlands Retreat",
     location: "Big Sur Coast, California",
     country: "United States",
     region: "Americas",
@@ -1039,7 +1039,7 @@ export const PROPERTIES: Property[] = [
       "Bixby Creek Coastal Scenic Drive",
     ],
     membershipAccessNote:
-      "Americas partner allocations, minimum stay nights, and seasonal rate adjustments apply according to approved Club rules.",
+      "Americas hotel allocations, minimum stay nights, and seasonal rate guidelines apply per membership booking terms.",
     suitesCount: 32,
     diningCount: 2,
     nearestAirport: "Monterey Regional (MRY) / San Francisco (SFO)",

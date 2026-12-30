@@ -20,6 +20,7 @@ import {
   ROOM_CATEGORIES_SEASONS,
   SEASON_LEGENDS,
   SEASON_MATRIX_ROWS,
+  SEASON_PLAN_CARDS,
   SPACIOUS_ROOMS,
   STANDS_APART_CARD,
   TRAVELLER_AUDIENCE_TAGS,
@@ -138,6 +139,8 @@ function ArrowRightIcon() {
 export function MembershipExperience() {
   const [openFaqId, setOpenFaqId] = useState<string>(MEMBERSHIP_FAQS[0]?.id ?? "faq-1");
   const [selectedSeason, setSelectedSeason] = useState<"hp" | "pk" | "md" | "of" | null>(null);
+  const [roomView, setRoomView] = useState<"both" | "t1" | "t2">("both");
+  const [showCompareTable, setShowCompareTable] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
@@ -477,73 +480,318 @@ export function MembershipExperience() {
         </div>
       </section>
 
-      {/* 9. HOLIDAY MEMBERSHIP PRICE LIST MATRIX */}
-      <section className="ws-alt" id="pricing-matrix">
-        <div className="ws-inner">
-          <div className="sec-center">
-            <span className="sec-script">Pricing</span>
-            <h2 className="sec-title">Holiday Membership Price List</h2>
-            <p className="sec-sub">
-              Choose the season plan that suits your holiday lifestyle — from all-access High-Peak to value-driven
-              Off-season.
+      {/* 9. HOLIDAY MEMBERSHIP PRICE ARCHITECTURE (BESPOKE FAIRMONT CARDS) */}
+      <section className="py-20 bg-[#faf8f4] border-y border-[#e6dfd3]" id="pricing-matrix">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="sec-script">Privilege Tiers · 30 Years Tenure</span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#141b2d] mt-1 mb-3">
+              Holiday Membership Investment Plans
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+              Select your preferred apartment category and holiday season window — built for 30 years of luxury family vacations.
             </p>
           </div>
 
-          <div className="legend-pills" role="group" aria-label="Filter highlight season column">
-            {SEASON_LEGENDS.map((leg) => (
-              <button
-                key={leg.key}
-                type="button"
-                className={`lp ${leg.key} ${selectedSeason === leg.key ? "active" : ""}`}
-                onClick={() => setSelectedSeason((prev) => (prev === leg.key ? null : leg.key))}
-              >
-                <span className="dot" />
-                {leg.label}
-              </button>
-            ))}
+          {/* Room Category Switcher + Season Filter */}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
+            <div
+              className="inline-flex p-1.5 rounded-2xl bg-[#141b2d] text-white shadow-md"
+              role="group"
+              aria-label="Room pricing toggle"
+            >
+              {[
+                { id: "both", label: "Compare T1 & T2" },
+                { id: "t1", label: "T1 Standard (2+2)" },
+                { id: "t2", label: "T2 Suite (4+2)" },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setRoomView(opt.id as "both" | "t1" | "t2")}
+                  className={`px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-[0.1em] transition-all cursor-pointer ${
+                    roomView === opt.id
+                      ? "bg-[#b08d57] text-[#141b2d] shadow-sm"
+                      : "text-[#cbd5e1] hover:text-white"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Highlight season">
+              {SEASON_LEGENDS.map((leg) => {
+                const active = selectedSeason === leg.key;
+                return (
+                  <button
+                    key={leg.key}
+                    type="button"
+                    onClick={() => setSelectedSeason((prev) => (prev === leg.key ? null : leg.key))}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                      active
+                        ? "bg-[#0f6b5e] text-white border-[#0f6b5e] shadow-sm"
+                        : "bg-white text-[#475569] border-[#d6cfc2] hover:border-[#141b2d]"
+                    }`}
+                  >
+                    {leg.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="tbl-wrap">
-            <table className="ptbl">
-              <thead>
-                <tr>
-                  <th className="th-label">When do you prefer to holiday</th>
-                  <th className="th-hp">High-Peak</th>
-                  <th className="th-pk">Peak</th>
-                  <th className="th-md">Mid</th>
-                  <th className="th-of">Off</th>
-                </tr>
-              </thead>
-              <tbody>
-                {SEASON_MATRIX_ROWS.map((row) => (
-                  <tr key={row.criterion}>
-                    <td className="td-label">{row.criterion}</td>
-                    <td className={`td-cell ${selectedSeason === "hp" ? "hl" : ""}`}>
-                      {row.highPeak ? <span className="chk">✓</span> : <span className="crs">✕</span>}
-                    </td>
-                    <td className={`td-cell ${selectedSeason === "pk" ? "hl" : ""}`}>
-                      {row.peak ? <span className="chk">✓</span> : <span className="crs">✕</span>}
-                    </td>
-                    <td className={`td-cell ${selectedSeason === "md" ? "hl" : ""}`}>
-                      {row.mid ? <span className="chk">✓</span> : <span className="crs">✕</span>}
-                    </td>
-                    <td className={`td-cell ${selectedSeason === "of" ? "hl" : ""}`}>
-                      {row.off ? <span className="chk">✓</span> : <span className="crs">✕</span>}
-                    </td>
-                  </tr>
-                ))}
+          {/* 4 Unique Tier Architecture Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+            {SEASON_PLAN_CARDS.map((plan) => {
+              const isHighlighted =
+                selectedSeason === plan.key || (!selectedSeason && plan.featured);
+              const isDark = Boolean(plan.featured);
 
-                {PACKAGE_PRICE_ROWS.map((row) => (
-                  <tr key={row.tierLabel} className="price-row">
-                    <td className="td-label">{row.tierLabel}</td>
-                    <td className="td-price hp">{row.highPeak}</td>
-                    <td className="td-price pk">{row.peak}</td>
-                    <td className="td-price md">{row.mid}</td>
-                    <td className="td-price of">{row.off}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+              return (
+                <article
+                  key={plan.key}
+                  className={`rounded-2xl border p-6 flex flex-col justify-between transition-all duration-300 ${
+                    isDark
+                      ? "bg-[#141b2d] text-white border-[#b08d57] shadow-[0_20px_50px_rgba(20,27,45,0.22)] xl:-translate-y-1.5"
+                      : "bg-white text-[#141b2d] border-[#e6dfd3] shadow-[0_10px_30px_rgba(20,27,45,0.06)] hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(20,27,45,0.1)]"
+                  } ${
+                    isHighlighted && !isDark
+                      ? "ring-2 ring-[#0f6b5e] border-[#0f6b5e]"
+                      : ""
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span
+                        className={`text-[10px] font-bold uppercase tracking-[0.16em] px-2.5 py-1 rounded-full ${
+                          isDark
+                            ? "bg-[#b08d57] text-[#141b2d]"
+                            : "bg-[#eef6f4] text-[#0f6b5e] border border-[#0f6b5e]/20"
+                        }`}
+                      >
+                        {plan.badge}
+                      </span>
+                      <span
+                        className={`text-[11px] font-medium ${
+                          isDark ? "text-[#d6b884]" : "text-[#64748b]"
+                        }`}
+                      >
+                        30 Yrs
+                      </span>
+                    </div>
+
+                    <h3
+                      className={`font-serif text-3xl font-light mb-1.5 ${
+                        isDark ? "text-white" : "text-[#141b2d]"
+                      }`}
+                    >
+                      {plan.title}
+                    </h3>
+                    <p
+                      className={`text-xs leading-relaxed min-h-[34px] mb-5 ${
+                        isDark ? "text-[#cbd5e1]" : "text-[#64748b]"
+                      }`}
+                    >
+                      {plan.tagline}
+                    </p>
+
+                    {/* Pricing Box */}
+                    <div
+                      className={`rounded-xl p-4 mb-5 border ${
+                        isDark
+                          ? "bg-white/[0.06] border-white/15"
+                          : "bg-[#faf8f4] border-[#e6dfd3]"
+                      }`}
+                    >
+                      {(roomView === "both" || roomView === "t1") && (
+                        <div className={roomView === "both" ? "pb-3 mb-3 border-b border-dashed border-current/15" : ""}>
+                          <span
+                            className={`block text-[10px] uppercase tracking-[0.15em] font-semibold ${
+                              isDark ? "text-[#cbd5e1]" : "text-[#64748b]"
+                            }`}
+                          >
+                            T1 Standard Room (2+2)
+                          </span>
+                          <span
+                            className={`font-serif text-2xl sm:text-[1.7rem] font-semibold ${
+                              isDark ? "text-[#f0dfc2]" : "text-[#0f6b5e]"
+                            }`}
+                          >
+                            {plan.t1Price}
+                          </span>
+                        </div>
+                      )}
+
+                      {(roomView === "both" || roomView === "t2") && (
+                        <div>
+                          <span
+                            className={`block text-[10px] uppercase tracking-[0.15em] font-semibold ${
+                              isDark ? "text-[#cbd5e1]" : "text-[#64748b]"
+                            }`}
+                          >
+                            T2 Suite Room (4+2)
+                          </span>
+                          <span
+                            className={`font-serif text-2xl sm:text-[1.7rem] font-semibold ${
+                              isDark ? "text-white" : "text-[#141b2d]"
+                            }`}
+                          >
+                            {plan.t2Price}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Eligibility Checklist */}
+                    <p
+                      className={`text-[10px] font-bold uppercase tracking-[0.16em] mb-2.5 ${
+                        isDark ? "text-[#d6b884]" : "text-[#94a3b8]"
+                      }`}
+                    >
+                      Holiday Windows Included
+                    </p>
+                    <ul className="space-y-2 mb-6">
+                      {SEASON_MATRIX_ROWS.map((row) => {
+                        const allowed = row[plan.field];
+                        return (
+                          <li
+                            key={row.criterion}
+                            className={`flex items-start gap-2 text-xs leading-snug ${
+                              allowed
+                                ? isDark
+                                  ? "text-[#e2e8f0]"
+                                  : "text-[#334155]"
+                                : isDark
+                                  ? "text-white/30 line-through"
+                                  : "text-[#94a3b8]/70 line-through"
+                            }`}
+                          >
+                            <span
+                              className={`font-bold shrink-0 ${
+                                allowed
+                                  ? isDark
+                                    ? "text-[#8be0d2]"
+                                    : "text-[#0f6b5e]"
+                                  : "opacity-50"
+                              }`}
+                            >
+                              {allowed ? "✓" : "✕"}
+                            </span>
+                            <span>{row.criterion}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setModalOpen(true)}
+                    className={`w-full rounded-xl py-3 px-4 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                      isDark
+                        ? "bg-[#b08d57] hover:bg-[#c8a36a] text-[#141b2d]"
+                        : "bg-[#141b2d] hover:bg-[#0f6b5e] text-white"
+                    }`}
+                  >
+                    Enquire {plan.title} →
+                  </button>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Optional Compact Side-by-Side Comparison Matrix Toggle */}
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={() => setShowCompareTable((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#d6cfc2] bg-white hover:border-[#141b2d] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#141b2d] transition-colors cursor-pointer"
+            >
+              <span>
+                {showCompareTable
+                  ? "Hide Full Comparison Table ↑"
+                  : "View Full Side-by-Side Matrix ↓"}
+              </span>
+            </button>
+
+            {showCompareTable && (
+              <div className="mt-6 overflow-x-auto rounded-2xl border border-[#e6dfd3] bg-white shadow-sm text-left">
+                <table className="w-full min-w-[680px] border-collapse text-sm">
+                  <thead>
+                    <tr className="bg-[#141b2d] text-white">
+                      <th className="py-4 px-5 text-left font-medium text-xs uppercase tracking-[0.14em]">
+                        When Do You Prefer To Holiday
+                      </th>
+                      <th className="py-4 px-4 text-center font-semibold text-xs uppercase tracking-[0.12em] text-[#f0dfc2]">
+                        High-Peak
+                      </th>
+                      <th className="py-4 px-4 text-center font-semibold text-xs uppercase tracking-[0.12em]">
+                        Peak
+                      </th>
+                      <th className="py-4 px-4 text-center font-semibold text-xs uppercase tracking-[0.12em]">
+                        Mid Season
+                      </th>
+                      <th className="py-4 px-4 text-center font-semibold text-xs uppercase tracking-[0.12em]">
+                        Off Season
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {SEASON_MATRIX_ROWS.map((row) => (
+                      <tr key={row.criterion} className="border-b border-[#efe9de]">
+                        <td className="py-3 px-5 text-xs sm:text-sm font-medium text-[#334155]">
+                          {row.criterion}
+                        </td>
+                        <td className="py-3 px-4 text-center text-[#0f6b5e] font-bold">
+                          {row.highPeak ? "✓" : "✕"}
+                        </td>
+                        <td className="py-3 px-4 text-center font-bold">
+                          {row.peak ? (
+                            <span className="text-[#0f6b5e]">✓</span>
+                          ) : (
+                            <span className="text-[#cbd5e1]">✕</span>
+                          )}
+                        </td>
+                        <td className="py-3 px-4 text-center font-bold">
+                          {row.mid ? (
+                            <span className="text-[#0f6b5e]">✓</span>
+                          ) : (
+                            <span className="text-[#cbd5e1]">✕</span>
+                          )}
+                        </td>
+                        <td className="py-3 px-4 text-center font-bold">
+                          {row.off ? (
+                            <span className="text-[#0f6b5e]">✓</span>
+                          ) : (
+                            <span className="text-[#cbd5e1]">✕</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                    {PACKAGE_PRICE_ROWS.map((row) => (
+                      <tr key={row.tierLabel} className="bg-[#faf8f4] border-b border-[#e6dfd3] font-semibold">
+                        <td className="py-3.5 px-5 text-xs sm:text-sm text-[#141b2d]">
+                          {row.tierLabel}
+                        </td>
+                        <td className="py-3.5 px-4 text-center text-[#141b2d]">
+                          {row.highPeak}
+                        </td>
+                        <td className="py-3.5 px-4 text-center text-[#0f6b5e]">
+                          {row.peak}
+                        </td>
+                        <td className="py-3.5 px-4 text-center text-[#334155]">
+                          {row.mid}
+                        </td>
+                        <td className="py-3.5 px-4 text-center text-[#475569]">
+                          {row.off}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         </div>
       </section>

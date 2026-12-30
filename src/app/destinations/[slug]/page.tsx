@@ -238,17 +238,17 @@ export default async function PropertyDetailPage({
               </ul>
             </div>
 
-            {/* Partner Properties & Accommodations Placeholder (Phase 3 Dependency) */}
+            {/* Holiday Accommodation Arrangements */}
             <div className="pt-6 border-t border-[#e5e2dc]">
               <div className="border border-[#e5e2dc] bg-[#f8f7f5] p-6 sm:p-8 space-y-3">
                 <p className="eyebrow text-[#666666] flex items-center gap-2">
-                  <Building2 className="w-3.5 h-3.5 text-[#8e795e]" /> Properties &amp; Accommodation Arrangements
+                  <Building2 className="w-3.5 h-3.5 text-[#8e795e]" /> Destination Accommodation Arrangements
                 </p>
                 <h3 className="font-serif text-2xl font-light text-[#0f0f0f]">
-                  Partner Resorts &amp; Sanctuary Portfolio — Pending Phase 3 Confirmation
+                  Curated Hotels, Resorts &amp; Suites in {property.location}
                 </h3>
                 <p className="text-sm text-[#4a4a4a] leading-relaxed">
-                  Verified affiliate hotels, partner resorts, room categories ({property.suitesCount} illustrative sanctuary keys), and curated dining venues for {property.location} are scheduled for structured onboarding in Phase 3 once client partner contracts and brand imagery are supplied.
+                  Fairmont Club International operates strictly as a holiday planning and reservation desk, arranging verified hotel rooms, boutique resorts, and curated stay experiences across {property.location} based on your selected travel dates and availability.
                 </p>
               </div>
             </div>

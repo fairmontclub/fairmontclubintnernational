@@ -550,7 +550,7 @@ export function Header() {
               </Link>
 
               <Link
-                href="/stays"
+                href="/travel-desk"
                 onClick={() => setMenuOpen(false)}
                 className="flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl text-[#141b2d] hover:bg-white transition-colors"
               >
@@ -705,17 +705,17 @@ export function Header() {
                   <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-white/5 mb-3">
                     <ResilientImage
                       slot="header-featured-1"
-                      alt="Fairmont Club Ravello Cliffside"
+                      alt="Amalfi Ravello Cliffside Sanctuary"
                       fill
                       sizes="260px"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.2em] text-[#d6b884] mb-1">
-                    Featured Sanctuary
+                    Featured Destination
                   </p>
                   <p className="font-serif text-lg text-white group-hover:text-[#8be0d2] transition-colors">
-                    Fairmont Club Ravello Cliffside
+                    Amalfi Ravello Cliffside
                   </p>
                 </Link>
 
@@ -727,7 +727,7 @@ export function Header() {
                   <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-white/5 mb-3">
                     <ResilientImage
                       slot="header-featured-2"
-                      alt="Fairmont Club Luxury Ocean Cruises"
+                      alt="Luxury Ocean Cruises"
                       fill
                       sizes="260px"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"

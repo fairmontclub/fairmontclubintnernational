@@ -79,7 +79,7 @@ export const PRIMARY_NAV: NavItem[] = [
           {
             label: "India / Domestic",
             href: "/india",
-            description: `Explore partner hotels & resorts across Indian cities`,
+            description: `Explore curated hotels & resorts across Indian cities`,
           },
           {
             label: "International",
@@ -101,24 +101,24 @@ export const PRIMARY_NAV: NavItem[] = [
       },
     ],
     featured: {
-      eyebrow: "Complete Portfolio",
-      title: "Partner Hotels Worldwide",
-      description: "Browse every domestic city and international resort with dedicated property detail pages.",
+      eyebrow: "Complete Collection",
+      title: "Curated Hotels Worldwide",
+      description: "Browse every domestic city and international resort with dedicated destination detail pages.",
       image: "/images/destinations/india-hero.jpg",
       href: "/india",
     },
   },
   {
     id: "residences",
-    label: "Resorts & Properties",
+    label: "Resorts & Villas",
     href: "/residences",
     columns: [
       {
-        heading: "Property Arrangements",
+        heading: "Holiday Stays",
         links: [
-          { label: "Villas & Resort Stays", href: "/residences#rentals", description: "Serviced resort suites & private villas" },
-          { label: "Club Estate Privileges", href: "/residences#ownership", description: "Long-term architectural retreats" },
-          { label: "Island Sanctuary Estates", href: "/destinations/maldives-noonu", description: "Overwater & beachfront villas" },
+          { label: "Villas & Resort Stays", href: "/residences#rentals", description: "Serviced resort suites & family villas" },
+          { label: "Seasonal Stay Planning", href: "/residences#ownership", description: "Year-round holiday arrangements" },
+          { label: "Maldives Lagoon Stays", href: "/destinations/maldives-noonu", description: "Overwater & beachfront villas" },
         ],
       },
       {
@@ -153,8 +153,8 @@ export const PRIMARY_NAV: NavItem[] = [
     ],
     featured: {
       eyebrow: "Signature Sailings",
-      title: "Fairmont Club Cruises",
-      description: "Multi-destination ocean cruises curated with full onboard hospitality & concierge support.",
+      title: "Luxury Ocean Cruises",
+      description: "Multi-destination cruise holidays curated with full travel desk coordination.",
       image: getUnsplashAsset("voyage-cruise-ship").url,
       href: "/voyages",
     },
@@ -261,7 +261,7 @@ export const FOOTER_COLUMNS = [
       { label: "Holiday Membership", href: "/membership" },
       { label: "Member Portal & Login", href: "/member/login" },
       { label: "Staff & CRM Login", href: "/admin-login" },
-      { label: "Bespoke Travel Desk", href: "/stays" },
+      { label: "Bespoke Travel Desk", href: "/travel-desk" },
     ],
   },
 ];

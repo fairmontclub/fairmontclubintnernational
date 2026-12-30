@@ -35,13 +35,13 @@ export default async function DestinationsPage({
     <div className="pt-28 lg:pt-36 bg-white">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-12">
         <p className="eyebrow text-[#8e795e] mb-4">
-          Global Collection · {TOTAL_CATALOG_COUNT} Partner Properties
+          Global Holiday Collection · {TOTAL_CATALOG_COUNT} Curated Stays
         </p>
         <h1 className="display-serif-upper text-4xl sm:text-5xl lg:text-6xl text-[#0f0f0f] max-w-4xl mb-5">
           All Domestic &amp; International Destinations
         </h1>
         <p className="text-base text-[#555555] max-w-2xl leading-relaxed mb-8">
-          Explore all {TOTAL_CATALOG_COUNT} partner hotels and resorts across {DOMESTIC_CITY_COUNT} Indian cities and {INTL_COUNTRY_COUNT} international destinations across 6 continents — dynamically linked by scope, region, city, travel theme, setting, and amenities.
+          Explore all {TOTAL_CATALOG_COUNT} curated hotels and resorts across {DOMESTIC_CITY_COUNT} Indian cities and {INTL_COUNTRY_COUNT} international destinations across 6 continents — dynamically linked by scope, region, city, travel theme, setting, and amenities.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
@@ -57,7 +57,7 @@ export default async function DestinationsPage({
                 India / Domestic Hotels &amp; Resorts
               </h2>
               <p className="text-sm text-[#555555] leading-relaxed mb-6">
-                Explore all {DOMESTIC_HOTEL_COUNT} partner properties city by city across {DOMESTIC_CITY_COUNT} Indian destinations with interactive city filters, sorting, galleries, and dedicated detail pages.
+                Explore all {DOMESTIC_HOTEL_COUNT} curated hotels city by city across {DOMESTIC_CITY_COUNT} Indian destinations with interactive city filters, sorting, galleries, and dedicated detail pages.
               </p>
             </div>
             <span className="btn-luxury-dark self-start">

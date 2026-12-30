@@ -29,7 +29,7 @@ const COLLECTIONS: TabCollection[] = [
     tabLabel: "Hotels & Suites",
     heading: "Retreat To Exceptional Suites",
     description:
-      "Floor-to-ceiling openings, cantilevered sea terraces, and residential proportions distinguish every suite across our global sanctuaries—with seamless connecting configurations for families and private gatherings.",
+      "Handpicked suite stays, sea-facing terraces, and family-friendly resort rooms arranged across global holiday destinations—tailored for effortless vacations.",
     primaryLink: { label: "Explore Suites", href: "/destinations" },
     secondaryLink: { label: "Explore Membership", href: "/membership" },
     slides: [
@@ -61,18 +61,18 @@ const COLLECTIONS: TabCollection[] = [
   },
   {
     id: "residences",
-    tabLabel: "Private Residences",
-    heading: "Estates In Quiet Solitude",
+    tabLabel: "Holiday Villas",
+    heading: "Villas & Alpine Chalets",
     description:
-      "Multi-bedroom Mediterranean cliffside villas and alpine chalets served by dedicated house managers, private chefs, and round-the-clock estate stewardship.",
-    primaryLink: { label: "Explore Residences", href: "/residences" },
+      "Multi-bedroom Mediterranean cliffside villas and alpine chalets bookable for seasonal family escapes and private group stays through our travel desk.",
+    primaryLink: { label: "Explore Villa Stays", href: "/residences" },
     secondaryLink: { label: "Inquire For Dates", href: "/stays" },
     slides: [
       {
-        title: "Big Sur Cliffside Estate",
+        title: "Big Sur Coastal Retreat",
         slot: "res-villa-1",
         href: "/destinations/big-sur-headlands",
-        cta: "View Residence",
+        cta: "View Destination",
       },
       {
         title: "St. Moritz Timber Chalet",

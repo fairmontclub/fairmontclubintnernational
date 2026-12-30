@@ -23,8 +23,8 @@ export function PartnerArrangementsSection() {
         <div className="fm-pm-dot fm-pm-dot-4" aria-hidden="true" />
 
         <div className="fm-pm-header">
-          <span className="fm-pm-script">Trusted Worldwide</span>
-          <h2 className="fm-pm-heading">Our Properties Arrangements</h2>
+          <span className="fm-pm-script">Holiday Stay Selections</span>
+          <h2 className="fm-pm-heading">Curated Hotel &amp; Resort Bookings</h2>
         </div>
 
         <div className="fm-pm-marquee-wrap">
@@ -57,9 +57,9 @@ export function PartnerArrangementsSection() {
 
         <div className="fm-marquee-bottom">
           <p className="fm-marquee-bottom-text">
-            Trusted by <strong>45+</strong> leading travel &amp; hospitality brands
+            Reservations arranged across <strong>45+</strong> global hospitality styles
             <span className="fm-marquee-bottom-dot" aria-hidden="true" />
-            Growing every day
+            Bookable via our Travel Desk
           </p>
         </div>
       </section>
@@ -134,8 +134,8 @@ export function PartnerArrangementsSection() {
         </div>
 
         <div className="fm-am-header">
-          <span className="fm-am-script">Fly With the Best</span>
-          <h2 className="fm-am-heading">Our Trusted Airline Arrangements</h2>
+          <span className="fm-am-script">Flight Booking Desk</span>
+          <h2 className="fm-am-heading">Domestic &amp; International Air Ticketing</h2>
         </div>
 
         <div className="fm-am-marquee-wrap">
@@ -168,9 +168,9 @@ export function PartnerArrangementsSection() {
 
         <div className="fm-marquee-bottom">
           <p className="fm-marquee-bottom-text">
-            Flying with <strong>10+</strong> premier domestic &amp; international airlines
+            Ticketing across <strong>10+</strong> major domestic &amp; international carriers
             <span className="fm-marquee-bottom-dot" aria-hidden="true" />
-            Worldwide coverage
+            Worldwide flight coordination
           </p>
         </div>
       </section>

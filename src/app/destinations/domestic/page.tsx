@@ -7,7 +7,7 @@ import { DOMESTIC_CITY_COUNT } from "@/data/destinationsCatalog";
 export const metadata: Metadata = {
   title: `Domestic Hotels & Resorts — India (${DOMESTIC_CITY_COUNT} Cities)`,
   description:
-    `Browse domestic partner hotels and resorts across ${DOMESTIC_CITY_COUNT} cities in India with city filters, sorting, pagination, and full hotel detail pages.`,
+    `Browse domestic hotels and resorts across ${DOMESTIC_CITY_COUNT} cities in India with city filters, sorting, pagination, and full hotel detail pages.`,
 };
 
 export default function DomesticDestinationsPage() {
