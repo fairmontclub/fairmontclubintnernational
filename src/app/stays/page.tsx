@@ -29,12 +29,14 @@ export default async function StaysPage({
     safari?: string;
     stay?: string;
     package?: string;
+    activity?: string;
     type?: string;
   }>;
 }) {
   const params = await searchParams;
   const selectedSlug = params.destination || "";
   const packageName = params.package || "";
+  const activityName = params.activity || "";
   const packageType = params.type || "";
 
   const matchedCatalogHotel = ALL_CATALOG_HOTELS.find(
@@ -47,9 +49,11 @@ export default async function StaysPage({
     ? params.stay
       ? `Wildlife Safari Inquiry: ${params.safari} — ${params.stay}`
       : `Wildlife Safari Inquiry: ${params.safari}`
-    : packageName
-      ? `Hotel Stay Inquiry (${packageType || "Curated"}): ${packageName}`
-      : "";
+    : activityName
+      ? `Activity Booking Inquiry: ${activityName}`
+      : packageName
+        ? `${packageType || "Curated"} Booking Inquiry: ${packageName}`
+        : "";
   const matchingProperties = selectedSlug
     ? PROPERTIES.filter((p) => p.slug === selectedSlug)
     : matchedCatalogHotel

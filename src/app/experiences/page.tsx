@@ -19,9 +19,13 @@ export default function ExperiencesPage() {
         <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#1a1a1a] max-w-3xl leading-[1.1] mb-5">
           Rare Access, Shaped by Local Mastery
         </h1>
-        <p className="text-base text-[#555555] max-w-2xl leading-relaxed">
+        <p className="text-base text-[#555555] max-w-2xl leading-relaxed mb-6">
           Every Fairmont Club International sanctuary opens doors normally closed to travelers—from private dawn viewings with temple curators to open-fire coastal harvests and mineral hydrotherapy.
         </p>
+        <Link href="/activities" className="btn-luxury-dark inline-flex items-center gap-2">
+          <span>Book Adventures &amp; Activities</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 space-y-24">

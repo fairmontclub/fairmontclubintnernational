@@ -115,7 +115,32 @@ function compressImageToDataUrl(file: File): Promise<string> {
 }
 
 export function VouchersExperience() {
-  const [activeTab, setActiveTab] = useState<"lookup" | "redeem">("lookup");
+  const [activeTab, setActiveTab] = useState<"lookup" | "claim" | "redeem">(
+    "lookup"
+  );
+
+  // ── Instant Claim / Generate State ──
+  const [claimCustomerType, setClaimCustomerType] = useState<
+    "Non-Member" | "Member"
+  >("Non-Member");
+  const [claimName, setClaimName] = useState("");
+  const [claimEmail, setClaimEmail] = useState("");
+  const [claimPhone, setClaimPhone] = useState("");
+  const [claimMemberId, setClaimMemberId] = useState("");
+  const [claimSelectedTypes, setClaimSelectedTypes] = useState<string[]>([
+    "savings",
+    "holiday",
+  ]);
+  const [claimTerms, setClaimTerms] = useState(false);
+  const [claimHoneypot, setClaimHoneypot] = useState("");
+  const [claimLoadedAt] = useState<number>(() => Date.now());
+  const [claimLoading, setClaimLoading] = useState(false);
+  const [claimError, setClaimError] = useState("");
+  const [claimedResult, setClaimedResult] = useState<{
+    alreadyIssued: boolean;
+    emailSent: boolean;
+    voucher: VoucherLookupItem;
+  } | null>(null);
 
   // ── Lookup State ──
   const [lookupQuery, setLookupQuery] = useState("");
@@ -154,6 +179,58 @@ export function VouchersExperience() {
     }
     return "Detected: Mobile Number lookup (Members & Non-Members)";
   }, [lookupQuery]);
+
+  function toggleClaimType(key: string) {
+    setClaimSelectedTypes((prev) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
+    );
+  }
+
+  async function handleClaimSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setClaimError("");
+    if (claimSelectedTypes.length === 0) {
+      setClaimError("Please select at least one voucher type.");
+      return;
+    }
+    setClaimLoading(true);
+    try {
+      const res = await fetch("/api/vouchers/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: claimName,
+          email: claimEmail,
+          phone: claimPhone,
+          customerType: claimCustomerType,
+          memberId: claimCustomerType === "Member" ? claimMemberId : "",
+          selectedTypes: claimSelectedTypes,
+          acceptedTerms: claimTerms,
+          website: claimHoneypot,
+          formLoadedAt: claimLoadedAt,
+        }),
+      });
+      const data = (await res.json()) as {
+        error?: string;
+        alreadyIssued?: boolean;
+        emailSent?: boolean;
+        voucher?: VoucherLookupItem;
+      };
+      if (!res.ok || !data.voucher) {
+        setClaimError(data.error || "Unable to generate voucher right now.");
+        return;
+      }
+      setClaimedResult({
+        alreadyIssued: Boolean(data.alreadyIssued),
+        emailSent: Boolean(data.emailSent),
+        voucher: data.voucher,
+      });
+    } catch {
+      setClaimError("Network error while generating voucher. Please try again.");
+    } finally {
+      setClaimLoading(false);
+    }
+  }
 
   async function handleLookupSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -318,11 +395,11 @@ export function VouchersExperience() {
             </div>
 
             {/* Distinct Pill Mode Switcher */}
-            <div className="inline-flex p-1.5 rounded-2xl bg-[#0d1322] border border-white/15 shadow-lg self-start lg:self-end">
+            <div className="inline-flex flex-wrap p-1.5 rounded-2xl bg-[#0d1322] border border-white/15 shadow-lg self-start lg:self-end gap-1">
               <button
                 type="button"
                 onClick={() => setActiveTab("lookup")}
-                className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-semibold uppercase tracking-[0.14em] transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl text-xs font-semibold uppercase tracking-[0.12em] transition-all cursor-pointer ${
                   activeTab === "lookup"
                     ? "bg-[#0f6b5e] text-white shadow-md"
                     : "text-[#cbd5e1] hover:text-white"
@@ -333,8 +410,20 @@ export function VouchersExperience() {
               </button>
               <button
                 type="button"
+                onClick={() => setActiveTab("claim")}
+                className={`inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl text-xs font-semibold uppercase tracking-[0.12em] transition-all cursor-pointer ${
+                  activeTab === "claim"
+                    ? "bg-white text-[#141b2d] shadow-md"
+                    : "text-[#cbd5e1] hover:text-white"
+                }`}
+              >
+                <Sparkles className="w-4 h-4 text-[#b08d57]" />
+                <span>Get Instant Voucher</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setActiveTab("redeem")}
-                className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-semibold uppercase tracking-[0.14em] transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl text-xs font-semibold uppercase tracking-[0.12em] transition-all cursor-pointer ${
                   activeTab === "redeem"
                     ? "bg-[#b08d57] text-[#141b2d] shadow-md"
                     : "text-[#cbd5e1] hover:text-white"
@@ -626,6 +715,336 @@ export function VouchersExperience() {
                     </div>
                   </div>
                 ))
+              )}
+            </div>
+          </div>
+        ) : activeTab === "claim" ? (
+          /* ═════════════ GET INSTANT VOUCHER TAB (SELF-CLAIM + EMAIL) ═════════════ */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-6 bg-white rounded-2xl border border-[#e6dfd3] shadow-[0_12px_36px_rgba(20,27,45,0.06)] p-6 sm:p-8">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-10 h-10 rounded-xl bg-[#f8f3ec] border border-[#d6b884]/50 flex items-center justify-center text-[#b08d57]">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="font-serif text-2xl text-[#141b2d] font-medium">
+                    Claim Your Instant Voucher
+                  </h2>
+                  <p className="text-xs text-[#64748b]">
+                    Fill your details to generate a voucher code &amp; receive it via email
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 p-1.5 rounded-xl bg-[#faf8f4] border border-[#e6dfd3] mb-5">
+                <button
+                  type="button"
+                  onClick={() => setClaimCustomerType("Non-Member")}
+                  className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-[0.12em] transition-all cursor-pointer ${
+                    claimCustomerType === "Non-Member"
+                      ? "bg-[#141b2d] text-white shadow-sm"
+                      : "text-[#475569] hover:text-[#141b2d]"
+                  }`}
+                >
+                  <Users className="w-4 h-4" />
+                  <span>Non-Member</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setClaimCustomerType("Member")}
+                  className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-[0.12em] transition-all cursor-pointer ${
+                    claimCustomerType === "Member"
+                      ? "bg-[#0f6b5e] text-white shadow-sm"
+                      : "text-[#475569] hover:text-[#141b2d]"
+                  }`}
+                >
+                  <UserCheck className="w-4 h-4" />
+                  <span>Member</span>
+                </button>
+              </div>
+
+              <form onSubmit={handleClaimSubmit} className="space-y-4">
+                {/* Honeypot anti-bot field (hidden from real users) */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="voucher-hp-website">Website</label>
+                  <input
+                    id="voucher-hp-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={claimHoneypot}
+                    onChange={(e) => setClaimHoneypot(e.target.value)}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#475569] mb-1.5">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={claimName}
+                      onChange={(e) => setClaimName(e.target.value)}
+                      placeholder="Enter your full name"
+                      className="w-full rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-4 py-3 text-sm text-[#141b2d] focus:outline-none focus:border-[#0f6b5e] focus:bg-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#475569] mb-1.5">
+                      10-Digit Mobile Number *
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={claimPhone}
+                      onChange={(e) => setClaimPhone(e.target.value)}
+                      placeholder="9876543210"
+                      className="w-full rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-4 py-3 text-sm text-[#141b2d] focus:outline-none focus:border-[#0f6b5e] focus:bg-white"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className={claimCustomerType === "Member" ? "" : "sm:col-span-2"}>
+                    <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#475569] mb-1.5">
+                      Email Address (Voucher Sent Here) *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={claimEmail}
+                      onChange={(e) => setClaimEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-4 py-3 text-sm text-[#141b2d] focus:outline-none focus:border-[#0f6b5e] focus:bg-white"
+                    />
+                  </div>
+                  {claimCustomerType === "Member" && (
+                    <div>
+                      <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#475569] mb-1.5">
+                        Membership ID *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={claimMemberId}
+                        onChange={(e) => setClaimMemberId(e.target.value)}
+                        placeholder="e.g. FCI-2026-0041"
+                        className="w-full rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-4 py-3 text-sm text-[#141b2d] focus:outline-none focus:border-[#0f6b5e] focus:bg-white"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#475569] mb-2">
+                    Select Vouchers to Generate *
+                  </label>
+                  <div className="space-y-2.5">
+                    {Object.entries(VOUCHER_META).map(([key, meta]) => {
+                      const checked = claimSelectedTypes.includes(key);
+                      return (
+                        <label
+                          key={key}
+                          className={`flex items-start gap-3 rounded-xl border p-3.5 cursor-pointer transition-all ${
+                            checked
+                              ? `${meta.accentBg} ${meta.accentBorder} shadow-sm`
+                              : "bg-[#faf8f4] border-[#e6dfd3] hover:border-[#b08d57]/50"
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleClaimType(key)}
+                            className="mt-1 h-4 w-4 accent-[#0f6b5e] cursor-pointer"
+                          />
+                          <div>
+                            <div className={`text-xs font-bold ${meta.badgeText}`}>
+                              {meta.title}
+                            </div>
+                            <div className="text-[11px] text-[#475569]">
+                              {meta.subtitle}
+                            </div>
+                          </div>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <label className="flex items-start gap-2.5 text-xs text-[#475569] cursor-pointer pt-1">
+                  <input
+                    type="checkbox"
+                    checked={claimTerms}
+                    onChange={(e) => setClaimTerms(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 accent-[#0f6b5e] cursor-pointer"
+                  />
+                  <span>
+                    I accept the{" "}
+                    <Link
+                      href="/legal/terms-and-conditions"
+                      className="text-[#0f6b5e] underline font-medium"
+                    >
+                      Voucher Terms &amp; Conditions
+                    </Link>{" "}
+                    (1-year validity; off-peak availability applies).
+                  </span>
+                </label>
+
+                {claimError && (
+                  <div className="rounded-xl bg-[#fef2f2] border border-[#fecaca] px-4 py-3 text-xs font-medium text-[#991b1b]">
+                    {claimError}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={claimLoading}
+                  className="w-full rounded-xl bg-[#0f6b5e] hover:bg-[#0b5248] text-white py-3.5 px-6 text-xs font-semibold uppercase tracking-[0.16em] transition-all flex items-center justify-center gap-2 shadow-md disabled:opacity-60 cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4 text-[#f0dfc2]" />
+                  <span>
+                    {claimLoading
+                      ? "Generating & Emailing Voucher..."
+                      : "Generate & Email My Voucher"}
+                  </span>
+                </button>
+              </form>
+            </div>
+
+            {/* Right Animated Digital Pass Preview */}
+            <div className="lg:col-span-6 space-y-5">
+              {claimedResult ? (
+                <div className="animate-voucher-enter bg-white rounded-2xl border border-[#d6cfc2] shadow-[0_14px_40px_rgba(20,27,45,0.08)] overflow-hidden">
+                  <div className="voucher-foil-sheen bg-[#141b2d] text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4 border-b border-[#b08d57]/40">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#d6b884] font-semibold block mb-1">
+                        {claimedResult.alreadyIssued
+                          ? `Existing Active Pass • ${claimedResult.voucher.voucherId}`
+                          : `Newly Issued Pass • ${claimedResult.voucher.voucherId}`}
+                      </span>
+                      <h3 className="font-serif text-2xl text-white">
+                        {claimedResult.voucher.name}
+                      </h3>
+                      <p className="text-xs text-[#cbd5e1] mt-1">
+                        {claimedResult.alreadyIssued
+                          ? "An active voucher was already issued for this phone/email. Here is your active pass:"
+                          : claimedResult.emailSent
+                            ? `Emailed to ${claimEmail} from ${SITE_BRAND.conciergeEmail}`
+                            : "Generated & saved to your mobile number for instant redemption."}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>ACTIVE</span>
+                    </span>
+                  </div>
+
+                  <div className="p-6 space-y-3.5">
+                    {Object.entries(claimedResult.voucher.codes || {}).map(
+                      ([typeKey, codeVal], idx) => {
+                        const meta = VOUCHER_META[typeKey] || {
+                          title: `${typeKey.toUpperCase()} Voucher`,
+                          subtitle: "Fairmont Club Privilege Certificate",
+                          highlight: "1 Year Validity",
+                          accentBg: "bg-[#faf8f4]",
+                          accentBorder: "border-[#e6dfd3]",
+                          badgeText: "text-[#141b2d]",
+                        };
+                        return (
+                          <div
+                            key={codeVal}
+                            style={{ animationDelay: `${idx * 80}ms` }}
+                            className={`animate-voucher-enter rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${meta.accentBg} ${meta.accentBorder}`}
+                          >
+                            <div>
+                              <div className={`text-sm font-bold ${meta.badgeText}`}>
+                                {meta.title}
+                              </div>
+                              <div className="text-xs text-[#334155]">
+                                {meta.subtitle}
+                              </div>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <div className="rounded-lg bg-white border border-dashed border-[#141b2d]/35 px-3 py-1.5 font-mono text-sm font-bold tracking-wider text-[#141b2d]">
+                                {codeVal}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => handleCopyCode(codeVal)}
+                                className="inline-flex items-center gap-1 rounded-lg bg-white border border-[#d6cfc2] px-2.5 py-1.5 text-xs font-semibold text-[#141b2d] cursor-pointer"
+                              >
+                                {copiedCode === codeVal ? (
+                                  <>
+                                    <ClipboardCheck className="w-3.5 h-3.5 text-[#0f6b5e]" />
+                                    <span>Copied</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-3.5 h-3.5" />
+                                    <span>Copy</span>
+                                  </>
+                                )}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  jumpToRedeemWithCode(
+                                    codeVal,
+                                    claimedResult.voucher.customerType
+                                  )
+                                }
+                                className="rounded-lg bg-[#0f6b5e] text-white px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                              >
+                                Redeem
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      }
+                    )}
+
+                    <div className="pt-3 border-t border-[#efe9de] flex flex-wrap items-center justify-between gap-3 text-xs text-[#64748b]">
+                      <span>
+                        Valid: {claimedResult.voucher.issueDate} –{" "}
+                        {claimedResult.voucher.expiryDate}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => window.print()}
+                        className="inline-flex items-center gap-1.5 font-semibold text-[#141b2d] hover:text-[#0f6b5e] cursor-pointer"
+                      >
+                        <Printer className="w-3.5 h-3.5" />
+                        <span>Print Voucher Pass</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="bg-[#141b2d] text-white rounded-2xl p-7 sm:p-8 border border-[#b08d57]/35">
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#d6b884] font-semibold mb-2">
+                    Instant Self-Service Pass
+                  </p>
+                  <h3 className="font-serif text-2xl text-white mb-3">
+                    Receive Your Fairmont Code Immediately
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed mb-5">
+                    Once you submit your details, our system generates a unique verified{" "}
+                    <code className="text-[#f0dfc2]">FCI-...</code> privilege code, registers it against your mobile number, and emails your digital pass directly from{" "}
+                    <strong className="text-white">{SITE_BRAND.conciergeEmail}</strong>.
+                  </p>
+                  <div className="rounded-xl bg-white/[0.06] border border-white/10 p-4 space-y-2 text-xs text-[#cbd5e1]">
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-[#8be0d2] shrink-0" />
+                      <span>One active voucher pass issued per unique mobile number / email.</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#d6b884] shrink-0" />
+                      <span>Check or reprint anytime from the Check Voucher tab.</span>
+                    </div>
+                  </div>
+                </div>
               )}
             </div>
           </div>

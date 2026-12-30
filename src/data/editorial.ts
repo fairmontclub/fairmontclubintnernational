@@ -96,13 +96,15 @@ export interface ExperienceItem {
 }
 
 export interface VoyageOption {
-  id: "private-jet" | "yachts";
+  id: "ocean-cruises" | "yachts";
   label: string;
   eyebrow: string;
   title: string;
   subtitle: string;
   description: string;
+  video?: string;
   image: string;
+  highlights?: string[];
   stats: { label: string; value: string }[];
   featuredItinerary: {
     name: string;
@@ -184,45 +186,57 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const VOYAGES: VoyageOption[] = [
   {
-    id: "private-jet",
-    label: "Fairmont Club Private Air",
-    eyebrow: "AROUND-THE-WORLD AIR EXPEDITIONS",
-    title: "Timeless Horizons by Private Air",
-    subtitle: "Forty-eight hand-stitched seats. One dedicated journey crew.",
+    id: "ocean-cruises",
+    label: "Mediterranean & Fjord Cruises",
+    eyebrow: "LUXURY OCEAN CRUISE LINERS",
+    title: "Scenic Horizon Cruises & Sea Suites",
+    subtitle: "Private ocean-balcony suites with gourmet dining & shore excursions.",
     description:
-      "Step directly from tarmac to sanctuary aboard our custom-configured long-range aircraft. Every departure includes an onboard expedition physician, culinary director, and seamless private ground logistics across continents.",
-    image: getUnsplashAsset("voyage-private-jet").url,
+      "Sail past dramatic Norwegian fjords, azure Mediterranean bays, and historic coastal harbors aboard Fairmont Club curated cruise vessels featuring all-inclusive dining, spa decks, entertainment lounges, and guided port excursions.",
+    video: "/videos/cruise-voyage.mp4",
+    image: getUnsplashAsset("voyage-cruise-ship").url,
+    highlights: [
+      "Private ocean-view balcony & suite staterooms",
+      "Multi-cuisine specialty restaurants & twilight deck lounges",
+      "Curated shore excursions & priority port embarkation",
+    ],
     stats: [
-      { label: "Cabin Capacity", value: "48 Guests" },
-      { label: "Destinations", value: "7 Sanctuaries" },
-      { label: "Duration", value: "21 Nights" },
+      { label: "Cabin Class", value: "Ocean Suite" },
+      { label: "Sailings", value: "3 to 14 Nights" },
+      { label: "Dining & Spa", value: "All-Inclusive" },
     ],
     featuredItinerary: {
-      name: "Grand Cultural Odyssey: Kyoto to Marrakech",
-      dates: "Schedule & Seasons — Pending Confirmation",
-      route: "Kyoto · Samarkand · Istanbul · Ravello · Marrakech",
-      rate: "Rates & Departures — On Request",
+      name: "Norwegian Fjords & Coastal Passage",
+      dates: "Year-Round & Summer Sailings",
+      route: "Bergen · Geiranger · Flåm · Copenhagen",
+      rate: "Member & Guest Rates — On Request",
     },
   },
   {
     id: "yachts",
-    label: "Fairmont Club Cruises",
-    eyebrow: "INTIMATE OCEAN VOYAGES",
+    label: "Arabian Gulf & Island Cruises",
+    eyebrow: "INTIMATE COASTAL & ISLAND CRUISES",
     title: "Floating Suites Across Quiet Bays",
-    subtitle: "Boutique residential suites designed for coastal access.",
+    subtitle: "Boutique residential cruise cabins built for island hopping.",
     description:
-      "Purpose-built to anchor in secluded Mediterranean coves and coastal anchorages unreachable by large vessels, offering open-air sea lounges and unhurried coastal pacing.",
+      "Explore Singapore islands, Arabian Gulf skylines, Aegean coves, and tropical Lakshadweep/Maldives waters with unhurried family pacing, water-sports decks, and dedicated hospitality.",
+    video: "/videos/cruise-voyage.mp4",
     image: getUnsplashAsset("voyage-cruise-ship").url,
+    highlights: [
+      "Family & couple panoramic sea cabins",
+      "Live evening entertainment, infinity deck pools & wellness",
+      "Seamless airport-to-port transfer coordination",
+    ],
     stats: [
       { label: "Suite Class", value: "All-Suite" },
-      { label: "Service", value: "Dedicated Crew" },
-      { label: "Sailings", value: "Tailored Duration" },
+      { label: "Service", value: "24/7 Crew" },
+      { label: "Routes", value: "Asia · Gulf · Med" },
     ],
     featuredItinerary: {
-      name: "Aegean & Tyrrhenian Passage",
-      dates: "Schedule & Seasons — Pending Confirmation",
-      route: "Hydra · Milos · Taormina · Amalfi · Capri",
-      rate: "Rates & Departures — On Request",
+      name: "Dubai · Muscat · Sir Bani Yas Island Cruise",
+      dates: "October to April Seasonal Sailings",
+      route: "Dubai · Khasab · Muscat · Abu Dhabi",
+      rate: "Member & Guest Rates — On Request",
     },
   },
 ];

@@ -139,23 +139,23 @@ export const PRIMARY_NAV: NavItem[] = [
   },
   {
     id: "voyages",
-    label: "Cruises & Voyages",
+    label: "Luxury Cruises",
     href: "/voyages",
     columns: [
       {
-        heading: "Air & Sea Journeys",
+        heading: "Ocean & Fjord Sailings",
         links: [
-          { label: "Private Air Journeys", href: "/voyages#private-jet", description: "Bespoke multi-destination air itineraries" },
-          { label: "Cruise & Yacht Holidays", href: "/voyages#yachts", description: "Mediterranean & Caribbean sailings" },
-          { label: "Request Voyage Dossier", href: "/stays" },
+          { label: "Mediterranean & Aegean Cruises", href: "/voyages#ocean-cruises", description: "Intimate coastal & island itineraries" },
+          { label: "Arabian Gulf & Indian Ocean Cruises", href: "/voyages#yachts", description: "Boutique sea voyages & family decks" },
+          { label: "Book Cruise Holiday", href: "/stays?package=Luxury+Ocean+Cruise&type=Cruise" },
         ],
       },
     ],
     featured: {
       eyebrow: "Signature Sailings",
-      title: "Horizons by Air & Sea",
-      description: "Multi-destination voyages curated with dedicated concierge coordination.",
-      image: getUnsplashAsset("voyage-private-jet").url,
+      title: "Fairmont Club Cruises",
+      description: "Multi-destination ocean cruises curated with full onboard hospitality & concierge support.",
+      image: getUnsplashAsset("voyage-cruise-ship").url,
       href: "/voyages",
     },
   },
@@ -167,6 +167,7 @@ export const PRIMARY_NAV: NavItem[] = [
       {
         heading: "Curated Pillars",
         links: [
+          { label: "Adventures & Activities", href: "/activities", description: "Book scuba, rafting, dune safaris, gliding & coastal sports" },
           { label: "Culinary & Dining", href: "/experiences#culinary" },
           { label: "Wellness Sanctuaries", href: "/experiences#wellness" },
           { label: "Safari & Wildlife Expeditions", href: "/safari" },
@@ -218,16 +219,6 @@ export const PRIMARY_NAV: NavItem[] = [
     href: "/membership",
   },
   {
-    id: "partner-associates",
-    label: "Partner Associates",
-    href: "/#partner-associates",
-  },
-  {
-    id: "airline-partners",
-    label: "Airline Partners",
-    href: "/#airline-partners",
-  },
-  {
     id: "about",
     label: "About Us",
     href: "/about",
@@ -239,7 +230,6 @@ export const FOOTER_COLUMNS = [
     title: "Fairmont Club",
     links: [
       { label: "About Us", href: "/about" },
-      { label: "Partner Associates", href: "/#partner-associates" },
       { label: "Membership Plans", href: "/membership" },
       { label: "Check Availability", href: "/stays" },
     ],
@@ -256,8 +246,8 @@ export const FOOTER_COLUMNS = [
   {
     title: "Voyages & Lifestyle",
     links: [
-      { label: "Private Air Journeys", href: "/voyages#private-jet" },
-      { label: "Cruise Holidays", href: "/voyages#yachts" },
+      { label: "Luxury Cruises", href: "/voyages" },
+      { label: "Adventures & Activities", href: "/activities" },
       { label: "Wildlife Safari", href: "/safari" },
       { label: "Culinary & Dining", href: "/experiences#culinary" },
       { label: "Wellness Sanctuaries", href: "/experiences#wellness" },

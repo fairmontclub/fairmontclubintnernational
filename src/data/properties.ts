@@ -98,7 +98,7 @@ export const HERO_SLIDES: HeroSlide[] = [
       "Five-star partner resorts, private poolside cabanas, and bespoke holiday stays curated across India and worldwide destinations.",
     ctaLabel: "Explore Destinations",
     ctaHref: "/destinations",
-    video: "/videos/hero-resort-pool.mp4",
+    video: "/videos/hero-luxury-suite.mp4",
     image: HERO_2.url,
     fallbackImage: HERO_2.fallback,
     imageAlt: HERO_2.alt,

@@ -1,46 +1,127 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Anchor, ArrowRight, Check, Compass, ShieldCheck, Sparkles } from "lucide-react";
 import { VOYAGES } from "@/data/editorial";
 import { ResilientImage } from "@/components/ResilientImage";
 
 export const metadata: Metadata = {
-  title: "Private Jet & Yacht Voyages",
+  title: "Fairmont Club Luxury Cruises — Ocean & Fjord Voyages",
   description:
-    "Explore bespoke around-the-world private air expeditions and intimate Mediterranean & Caribbean superyacht sailings.",
+    "Explore signature Fairmont Club International ocean cruises, ocean-balcony suites, all-inclusive culinary decks, and guided shore excursions.",
 };
+
+const CRUISE_INCLUSIONS = [
+  "Ocean-view & private balcony suite accommodations",
+  "All-day gourmet dining & specialty deck restaurants",
+  "Shore excursions, port shuttles & guided coastal walks",
+  "Onboard thermal spa, infinity deck pool & live evenings",
+];
 
 export default function VoyagesPage() {
   return (
-    <div className="pt-28 lg:pt-36 bg-[#0a0a0a] text-white">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-16 border-b border-[#242424]">
-        <p className="eyebrow text-[#9a8468] mb-4">Bespoke Air &amp; Sea</p>
-        <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light max-w-3xl leading-[1.1] mb-5">
-          Fairmont Club Voyages
-        </h1>
-        <p className="text-base text-[#b5b5b5] max-w-2xl leading-relaxed">
-          Seamless multi-destination travel aboard custom long-range aircraft and ninety-five-suite ocean vessels—extending Fairmont Club International hospitality to sky and sea.
-        </p>
-      </div>
+    <div className="bg-[#0a0a0a] text-white">
+      {/* Full-Width Autoplay Cruise Video Showcase Hero */}
+      <section className="relative min-h-[78vh] w-full overflow-hidden flex items-end pt-28 pb-16 lg:pb-24 border-b border-[#242424]">
+        <video
+          src="/videos/cruise-voyage.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/45 to-black/30"
+        />
 
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 space-y-28">
-        {VOYAGES.map((voyage) => (
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#d6b884]/45 bg-black/45 backdrop-blur-md px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f0dfc2] mb-5">
+            <Anchor className="w-3.5 h-3.5 text-[#d6b884]" />
+            <span>Signature Ocean Cruises</span>
+          </div>
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light max-w-3xl leading-[1.08] mb-5 text-white">
+            Fairmont Club Luxury Cruises
+          </h1>
+          <p className="text-sm sm:text-base text-[#d8d4cd] max-w-2xl leading-relaxed mb-8">
+            Sail past dramatic Norwegian fjords, azure Mediterranean bays, Indian Ocean atolls, and Arabian Gulf skylines aboard curated all-suite ocean vessels.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/stays?package=Fairmont+Club+Luxury+Cruise&type=Cruise"
+              className="btn-luxury-light inline-flex items-center gap-2"
+            >
+              <span>Book Your Cruise</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href="#itineraries"
+              className="rounded-full border border-white/35 bg-black/35 backdrop-blur-sm px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-white hover:bg-white hover:text-black transition-colors"
+            >
+              Explore Cruise Routes
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Onboard Cruise Highlights Strip */}
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-12 border-b border-[#242424]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {CRUISE_INCLUSIONS.map((item) => (
+            <div
+              key={item}
+              className="flex items-start gap-3 rounded-xl border border-[#242424] bg-[#121212] p-5"
+            >
+              <Check className="w-4 h-4 text-[#d6b884] shrink-0 mt-0.5" />
+              <span className="text-xs sm:text-sm text-[#d8d4cd] leading-relaxed">
+                {item}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Curated Cruise Itineraries */}
+      <div
+        id="itineraries"
+        className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 space-y-24"
+      >
+        {VOYAGES.map((voyage, idx) => (
           <section
             key={voyage.id}
             id={voyage.id}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center"
           >
-            <div className="lg:col-span-7 relative aspect-[16/10] bg-[#171717] overflow-hidden">
-              <ResilientImage
-                src={voyage.image}
-                alt={voyage.title}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 56vw"
-                className="object-cover"
-              />
+            <div
+              className={`lg:col-span-7 relative aspect-[16/10] bg-[#171717] overflow-hidden rounded-xl border border-[#262626] ${
+                idx % 2 === 1 ? "lg:order-2" : ""
+              }`}
+            >
+              {idx === 0 && voyage.video ? (
+                <video
+                  src={voyage.video}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <ResilientImage
+                  src={voyage.image}
+                  alt={voyage.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 56vw"
+                  className="object-cover"
+                />
+              )}
             </div>
-            <div className="lg:col-span-5">
+
+            <div className={`lg:col-span-5 ${idx % 2 === 1 ? "lg:order-1" : ""}`}>
               <p className="eyebrow text-[#9a8468] mb-3">{voyage.eyebrow}</p>
               <h2 className="font-serif text-3xl sm:text-4xl font-light mb-3">
                 {voyage.title}
@@ -48,11 +129,25 @@ export default function VoyagesPage() {
               <p className="font-serif italic text-lg text-[#d8d4cd] mb-5">
                 {voyage.subtitle}
               </p>
-              <p className="text-sm text-[#b5b5b5] leading-relaxed mb-8">
+              <p className="text-sm text-[#b5b5b5] leading-relaxed mb-6">
                 {voyage.description}
               </p>
 
-              <div className="grid grid-cols-3 gap-4 border-t border-b border-[#242424] py-5 mb-8">
+              {voyage.highlights && voyage.highlights.length > 0 && (
+                <ul className="space-y-2 mb-7">
+                  {voyage.highlights.map((hl) => (
+                    <li
+                      key={hl}
+                      className="flex items-center gap-2.5 text-xs sm:text-sm text-[#d8d4cd]"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-[#d6b884] shrink-0" />
+                      <span>{hl}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="grid grid-cols-3 gap-4 border-t border-b border-[#242424] py-5 mb-7">
                 {voyage.stats.map((s) => (
                   <div key={s.label}>
                     <span className="block font-serif text-xl">{s.value}</span>
@@ -63,20 +158,41 @@ export default function VoyagesPage() {
                 ))}
               </div>
 
-              <div className="border border-[#262626] bg-[#121212] p-6 mb-8">
+              <div className="border border-[#262626] bg-[#121212] p-6 mb-7 rounded-xl">
                 <p className="text-[10px] uppercase tracking-[0.2em] text-[#9a8468] mb-1">
-                  2027 Flagship Departure
+                  Featured Cruise Route
                 </p>
-                <p className="font-serif text-xl mb-1">{voyage.featuredItinerary.name}</p>
+                <p className="font-serif text-xl mb-1">
+                  {voyage.featuredItinerary.name}
+                </p>
                 <p className="text-xs text-[#a3a3a3] mb-2">
-                  {voyage.featuredItinerary.dates} · {voyage.featuredItinerary.route}
+                  {voyage.featuredItinerary.dates} ·{" "}
+                  {voyage.featuredItinerary.route}
                 </p>
-                <p className="text-xs text-white">{voyage.featuredItinerary.rate}</p>
+                <p className="text-xs text-white flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#d6b884]" />
+                  <span>{voyage.featuredItinerary.rate}</span>
+                </p>
               </div>
 
-              <Link href="/stays" className="btn-luxury-light">
-                Request Voyage Dossier
-              </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href={`/stays?package=${encodeURIComponent(
+                    voyage.featuredItinerary.name
+                  )}&type=Cruise`}
+                  className="btn-luxury-light inline-flex items-center gap-2"
+                >
+                  <span>Book This Cruise</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/activities"
+                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-[#d6b884] hover:text-white px-3 py-2 transition-colors"
+                >
+                  <Compass className="w-3.5 h-3.5" />
+                  <span>Shore Activities</span>
+                </Link>
+              </div>
             </div>
           </section>
         ))}

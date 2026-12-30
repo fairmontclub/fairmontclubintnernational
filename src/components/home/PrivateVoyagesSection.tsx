@@ -7,8 +7,8 @@ import { VOYAGES } from "@/data/editorial";
 import { ResilientImage } from "@/components/ResilientImage";
 
 export function PrivateVoyagesSection() {
-  const [activeId, setActiveId] = useState<"private-jet" | "yachts">(
-    "private-jet"
+  const [activeId, setActiveId] = useState<"ocean-cruises" | "yachts">(
+    "ocean-cruises"
   );
   const current = VOYAGES.find((v) => v.id === activeId) || VOYAGES[0];
 
@@ -22,13 +22,13 @@ export function PrivateVoyagesSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-[#242424]">
           <div className="max-w-2xl">
             <p className="eyebrow text-[#9a8468] mb-3">
-              Bespoke Air &amp; Sea Expeditions
+              Signature Ocean Expeditions
             </p>
             <h2
               id="voyages-heading"
               className="font-serif text-3xl sm:text-4xl lg:text-[3.2rem] font-light leading-[1.12] text-white"
             >
-              Fairmont Club Voyages
+              Fairmont Club Luxury Cruises
             </h2>
           </div>
 

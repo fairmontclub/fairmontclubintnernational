@@ -539,18 +539,14 @@ export function Header() {
 
               {/* Direct Quick Links matching screenshot flow */}
               <Link
-                href="/safari"
+                href="/activities"
                 onClick={() => setMenuOpen(false)}
-                className={`flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl transition-colors ${
-                  isSafari
-                    ? "bg-[#eef6f4] text-[#0f6b5e] font-semibold"
-                    : "text-[#141b2d] hover:bg-white"
-                }`}
+                className="flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl text-[#141b2d] hover:bg-white transition-colors"
               >
                 <span className="w-9 h-9 rounded-lg bg-[#f8f3ec] border border-[#d6b884]/60 flex items-center justify-center text-[#8e6426] shrink-0">
                   <Compass className="w-4 h-4" />
                 </span>
-                <span className="text-sm font-medium">Wildlife Safari</span>
+                <span className="text-sm font-medium">Adventures &amp; Activities</span>
               </Link>
 
               <Link
@@ -731,7 +727,7 @@ export function Header() {
                   <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-white/5 mb-3">
                     <ResilientImage
                       slot="header-featured-2"
-                      alt="Fairmont Club Cruises & Private Air"
+                      alt="Fairmont Club Luxury Ocean Cruises"
                       fill
                       sizes="260px"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -741,7 +737,7 @@ export function Header() {
                     2027 Horizons
                   </p>
                   <p className="font-serif text-lg text-white group-hover:text-[#8be0d2] transition-colors">
-                    Cruises &amp; Private Air
+                    Luxury Ocean Cruises
                   </p>
                 </Link>
               </div>
