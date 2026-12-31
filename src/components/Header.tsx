@@ -43,6 +43,7 @@ export function Header() {
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuClosing, setMenuClosing] = useState(false);
   const [finderOpen, setFinderOpen] = useState(false);
   const [expandedNavId, setExpandedNavId] = useState<string | null>("hotels");
   const [selectedCurrency, setSelectedCurrency] = useState<string>("INR");
@@ -52,8 +53,29 @@ export function Header() {
   const menuDialogRef = useRef<HTMLDivElement>(null);
   const finderDialogRef = useRef<HTMLDivElement>(null);
   const destDropdownRef = useRef<HTMLDivElement>(null);
-  useFocusTrap(menuDialogRef, menuOpen);
+  const closeTimerRef = useRef<number | null>(null);
+  useFocusTrap(menuDialogRef, menuOpen && !menuClosing);
   useFocusTrap(finderDialogRef, finderOpen);
+
+  const openMenu = () => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setMenuClosing(false);
+    setMenuOpen(true);
+    setFinderOpen(false);
+  };
+
+  const closeMenuSmooth = () => {
+    if (!menuOpen || menuClosing) return;
+    setMenuClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      setMenuOpen(false);
+      setMenuClosing(false);
+      closeTimerRef.current = null;
+    }, 230);
+  };
 
   useEffect(() => {
     if (!destDropdownOpen) return;
@@ -81,7 +103,12 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
     setMenuOpen(false);
+    setMenuClosing(false);
     setFinderOpen(false);
     setCurrencyOpen(false);
     setDestDropdownOpen(false);
@@ -91,13 +118,17 @@ export function Header() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMenuOpen(false);
+        setMenuClosing(false);
         setFinderOpen(false);
         setCurrencyOpen(false);
         setDestDropdownOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -281,10 +312,7 @@ export function Header() {
         <div className="flex items-center justify-between sm:justify-center gap-1 sm:gap-1.5 sm:rounded-full bg-[#161818]/94 sm:bg-[#161818]/78 backdrop-blur-md border-t sm:border border-white/15 px-2 pt-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] sm:p-1.5 shadow-[0_-8px_30px_rgba(0,0,0,0.28)] sm:shadow-[0_14px_40px_rgba(0,0,0,0.38)] transition-all duration-500">
           <button
             type="button"
-            onClick={() => {
-              setMenuOpen(true);
-              setFinderOpen(false);
-            }}
+            onClick={openMenu}
             aria-label="Open navigation menu"
             className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-2.5 rounded-full px-2 sm:px-5 py-2.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.22em] text-white bg-white/[0.04] border border-white/25 hover:bg-white/15 transition-colors cursor-pointer whitespace-nowrap"
           >
@@ -322,7 +350,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* Redesigned Luxury Split Menu Drawer (Midnight Slate + Warm Ivory + Emerald Teal Palette) */}
+      {/* Redesigned Luxury Split Menu Drawer (Frosted Crystal Glass Glide Animation) */}
       {menuOpen && (
         <div
           ref={menuDialogRef}
@@ -331,18 +359,24 @@ export function Header() {
           aria-modal="true"
           aria-label="Site navigation"
           data-lenis-prevent
-          className="fixed inset-0 z-[600] bg-[#141b2d]/70 backdrop-blur-md animate-overlay-in flex justify-end lg:justify-stretch focus:outline-none"
+          className={`drawer-frosted-backdrop fixed inset-0 z-[600] bg-[#141b2d]/62 flex justify-end lg:justify-stretch focus:outline-none ${
+            menuClosing ? "animate-drawer-backdrop-out" : "animate-drawer-backdrop-in"
+          }`}
         >
           {/* Backdrop click-to-close on mobile/tablet left sliver */}
           <button
             type="button"
             aria-label="Close navigation backdrop"
-            onClick={() => setMenuOpen(false)}
+            onClick={closeMenuSmooth}
             className="flex-1 lg:hidden cursor-pointer bg-transparent"
           />
 
-          {/* Primary Menu Drawer Column (Warm Ivory Pearl surface) */}
-          <div className="w-[90vw] max-w-[430px] lg:w-[440px] lg:max-w-none h-full bg-[#faf8f4] text-[#141b2d] flex flex-col shadow-2xl border-l lg:border-l-0 lg:border-r border-[#e6dfd3] overflow-hidden">
+          {/* Primary Menu Drawer Column (Warm Ivory Frosted Glass surface on phone & desktop) */}
+          <div
+            className={`drawer-frosted-panel drawer-crystal-sheen w-[90vw] max-w-[430px] lg:w-[440px] lg:max-w-none h-full bg-[#faf8f4]/90 text-[#141b2d] flex flex-col shadow-[0_25px_70px_rgba(10,16,32,0.45)] border-l lg:border-l-0 lg:border-r border-white/50 overflow-hidden ${
+              menuClosing ? "animate-drawer-panel-out" : "animate-drawer-panel-in"
+            }`}
+          >
             {/* Drawer Header Band */}
             <div className="bg-[#141b2d] text-white px-5 py-4 flex items-center justify-between gap-3 border-b border-[#b08d57]/35 shrink-0">
               <Link
@@ -365,9 +399,9 @@ export function Header() {
 
               <button
                 type="button"
-                onClick={() => setMenuOpen(false)}
+                onClick={closeMenuSmooth}
                 aria-label="Close navigation menu"
-                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 hover:rotate-90 border border-white/15 flex items-center justify-center text-white transition-all duration-200 cursor-pointer shrink-0"
               >
                 <X className="w-4.5 h-4.5" />
               </button>
@@ -433,19 +467,20 @@ export function Header() {
               <Link
                 href="/"
                 onClick={() => setMenuOpen(false)}
-                className={`flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl transition-colors ${
+                style={{ animationDelay: "50ms" }}
+                className={`animate-drawer-item group flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl transition-all duration-200 hover:translate-x-1 ${
                   isHome
                     ? "bg-[#eef6f4] text-[#0f6b5e] font-semibold"
-                    : "text-[#141b2d] hover:bg-white"
+                    : "text-[#141b2d] hover:bg-white/90"
                 }`}
               >
-                <span className="w-9 h-9 rounded-lg bg-[#f1ede5] border border-[#e6dfd3] flex items-center justify-center text-[#141b2d] shrink-0">
+                <span className="w-9 h-9 rounded-lg bg-[#f1ede5] border border-[#e6dfd3] group-hover:bg-[#141b2d] group-hover:text-[#f0dfc2] flex items-center justify-center text-[#141b2d] transition-colors shrink-0">
                   <Home className="w-4 h-4" />
                 </span>
                 <span className="text-sm font-medium">Home</span>
               </Link>
 
-              {PRIMARY_NAV.map((item) => {
+              {PRIMARY_NAV.map((item, idx) => {
                 const isActive = expandedNavId === item.id;
                 const isRouteActive = pathname.startsWith(item.href) && item.href !== "/";
 
@@ -459,20 +494,24 @@ export function Header() {
                 };
 
                 return (
-                  <div key={item.id} className="space-y-1">
+                  <div
+                    key={item.id}
+                    style={{ animationDelay: `${85 + idx * 38}ms` }}
+                    className="animate-drawer-item space-y-1"
+                  >
                     {item.columns ? (
                       <button
                         type="button"
                         onMouseEnter={() => setExpandedNavId(item.id)}
                         onClick={() => setExpandedNavId(isActive ? null : item.id)}
-                        className={`w-full flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-xl transition-colors cursor-pointer ${
+                        className={`group w-full flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-xl transition-all duration-200 hover:translate-x-1 cursor-pointer ${
                           isActive || isRouteActive
                             ? "bg-[#eef6f4] text-[#0f6b5e] font-semibold"
-                            : "text-[#141b2d] hover:bg-white"
+                            : "text-[#141b2d] hover:bg-white/90"
                         }`}
                       >
                         <div className="flex items-center gap-3.5 min-w-0">
-                          <span className="w-9 h-9 rounded-lg bg-[#f1ede5] border border-[#e6dfd3] flex items-center justify-center text-[#141b2d] shrink-0">
+                          <span className="w-9 h-9 rounded-lg bg-[#f1ede5] border border-[#e6dfd3] group-hover:bg-[#141b2d] group-hover:text-[#f0dfc2] flex items-center justify-center text-[#141b2d] transition-colors shrink-0">
                             {iconMap[item.id] || <Globe className="w-4 h-4" />}
                           </span>
                           <span className="text-sm font-medium truncate">
@@ -480,7 +519,7 @@ export function Header() {
                           </span>
                         </div>
                         <ChevronRight
-                          className={`w-4 h-4 shrink-0 transition-transform ${
+                          className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                             isActive ? "rotate-90 text-[#0f6b5e]" : "text-[#94a3b8]"
                           }`}
                         />
@@ -489,14 +528,14 @@ export function Header() {
                       <Link
                         href={item.href}
                         onClick={() => setMenuOpen(false)}
-                        className={`flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-xl transition-colors ${
+                        className={`group flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-xl transition-all duration-200 hover:translate-x-1 ${
                           isRouteActive
                             ? "bg-[#eef6f4] text-[#0f6b5e] font-semibold"
-                            : "text-[#141b2d] hover:bg-white"
+                            : "text-[#141b2d] hover:bg-white/90"
                         }`}
                       >
                         <div className="flex items-center gap-3.5 min-w-0">
-                          <span className="w-9 h-9 rounded-lg bg-[#f1ede5] border border-[#e6dfd3] flex items-center justify-center text-[#141b2d] shrink-0">
+                          <span className="w-9 h-9 rounded-lg bg-[#f1ede5] border border-[#e6dfd3] group-hover:bg-[#141b2d] group-hover:text-[#f0dfc2] flex items-center justify-center text-[#141b2d] transition-colors shrink-0">
                             {iconMap[item.id] || <Sparkles className="w-4 h-4" />}
                           </span>
                           <span className="text-sm font-medium truncate">
@@ -513,7 +552,7 @@ export function Header() {
 
                     {/* Accordion Sublinks for expandable sections */}
                     {item.columns && isActive && (
-                      <div className="lg:hidden ml-11 pl-3 py-1.5 space-y-2 border-l border-[#d6cfc2]">
+                      <div className="animate-accordion-unfold lg:hidden ml-11 pl-3 py-1.5 space-y-2 border-l-2 border-[#b08d57]/45">
                         {item.columns.map((col) => (
                           <div key={col.heading} className="space-y-1">
                             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#94a3b8]">
@@ -524,7 +563,7 @@ export function Header() {
                                 key={link.label}
                                 href={link.href}
                                 onClick={() => setMenuOpen(false)}
-                                className="block text-xs font-medium text-[#334155] hover:text-[#0f6b5e] py-1"
+                                className="block text-xs font-medium text-[#334155] hover:text-[#0f6b5e] active:scale-[0.98] transition-all py-1"
                               >
                                 {link.label}
                               </Link>
@@ -541,9 +580,10 @@ export function Header() {
               <Link
                 href="/activities"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl text-[#141b2d] hover:bg-white transition-colors"
+                style={{ animationDelay: "340ms" }}
+                className="animate-drawer-item group flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl text-[#141b2d] hover:bg-white/90 hover:translate-x-1 transition-all duration-200"
               >
-                <span className="w-9 h-9 rounded-lg bg-[#f8f3ec] border border-[#d6b884]/60 flex items-center justify-center text-[#8e6426] shrink-0">
+                <span className="w-9 h-9 rounded-lg bg-[#f8f3ec] border border-[#d6b884]/60 group-hover:bg-[#b08d57] group-hover:text-white flex items-center justify-center text-[#8e6426] transition-colors shrink-0">
                   <Compass className="w-4 h-4" />
                 </span>
                 <span className="text-sm font-medium">Adventures &amp; Activities</span>
@@ -552,9 +592,10 @@ export function Header() {
               <Link
                 href="/travel-desk"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl text-[#141b2d] hover:bg-white transition-colors"
+                style={{ animationDelay: "380ms" }}
+                className="animate-drawer-item group flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl text-[#141b2d] hover:bg-white/90 hover:translate-x-1 transition-all duration-200"
               >
-                <span className="w-9 h-9 rounded-lg bg-[#f1ede5] border border-[#e6dfd3] flex items-center justify-center text-[#141b2d] shrink-0">
+                <span className="w-9 h-9 rounded-lg bg-[#f1ede5] border border-[#e6dfd3] group-hover:bg-[#141b2d] group-hover:text-[#f0dfc2] flex items-center justify-center text-[#141b2d] transition-colors shrink-0">
                   <Plane className="w-4 h-4" />
                 </span>
                 <span className="text-sm font-medium">Travel Desk</span>
@@ -585,7 +626,7 @@ export function Header() {
                 <Link
                   href="/vouchers"
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#141b2d] hover:bg-[#1e2942] text-white py-3 px-4 text-xs font-semibold tracking-wide transition-colors shadow-sm"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#141b2d] hover:bg-[#1e2942] active:scale-[0.97] text-white py-3 px-4 text-xs font-semibold tracking-wide transition-all duration-200 shadow-sm hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <Ticket className="w-4 h-4 text-[#d6b884]" />
                   <span>Voucher</span>
@@ -593,7 +634,7 @@ export function Header() {
                 <Link
                   href="/pay-now"
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f6b5e] hover:bg-[#0b5248] text-white py-3 px-4 text-xs font-semibold tracking-wide transition-colors shadow-sm"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f6b5e] hover:bg-[#0b5248] active:scale-[0.97] text-white py-3 px-4 text-xs font-semibold tracking-wide transition-all duration-200 shadow-sm hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <CreditCard className="w-4 h-4 text-[#8be0d2]" />
                   <span>Pay Now</span>
@@ -603,7 +644,7 @@ export function Header() {
           </div>
 
           {/* Desktop Right Showcase Panel (Deep Midnight Slate) */}
-          <div className="hidden lg:flex flex-1 flex-col justify-between bg-[#141b2d]/97 text-white px-12 xl:px-16 py-10 overflow-y-auto">
+          <div className="animate-drawer-stage-in hidden lg:flex flex-1 flex-col justify-between bg-[#141b2d]/95 backdrop-blur-xl text-white px-12 xl:px-16 py-10 overflow-y-auto">
             <div className="flex items-center justify-between gap-4 border-b border-white/12 pb-6">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.26em] text-[#d6b884] font-semibold">
