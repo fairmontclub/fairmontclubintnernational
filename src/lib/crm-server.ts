@@ -417,13 +417,13 @@ export function isStrictSingleEmail(raw: string): boolean {
 }
 
 export function getMailReplyTo(): string {
-  return process.env.SMTP_FROM_EMAIL?.trim() || "sales@fairmontclub.com";
+  return process.env.SMTP_FROM_EMAIL?.trim() || "info@fairmontclub.com";
 }
 
 export function getMailSender() {
   const fromName =
     process.env.SMTP_FROM_NAME?.trim() || "Fairmont Club International";
   const fromEmail =
-    process.env.SMTP_FROM_EMAIL?.trim() || "sales@fairmontclub.com";
+    process.env.SMTP_FROM_EMAIL?.trim() || "info@fairmontclub.com";
   return `"${fromName.replace(/"/g, "")}" <${fromEmail}>`;
 }

@@ -191,16 +191,22 @@ const CATEGORIES: ActivityCategory[] = [
 
 const ADVENTURE_REELS = [
   {
-    id: "mountain-air",
-    label: "Mountain, Sky & River Reel",
-    src: "/videos/hero-alps.mp4",
-    caption: "Alpine ridges, high-altitude paragliding zones & valley expeditions",
+    id: "paragliding-coast",
+    label: "Paragliding Coastal Flight",
+    src: "/videos/adventure-paragliding.mp4",
+    caption: "Tandem paragliding flights high above dramatic ocean coastlines",
   },
   {
-    id: "ocean-water",
-    label: "Coastal & Water Sports Reel",
-    src: "/videos/hero-coastal-sanctuary.mp4",
-    caption: "Lagoon scuba diving, sunset jet-ski circuits & parasailing bays",
+    id: "scuba-lagoon",
+    label: "Scuba Diving & Coral Reef",
+    src: "/videos/adventure-scuba.mp4",
+    caption: "PADI-guided underwater reef discovery with certified instructors",
+  },
+  {
+    id: "skydiving-drop",
+    label: "Skydiving Over Peaks",
+    src: "/videos/adventure-skydiving.mp4",
+    caption: "13,000 ft aerial drop and canopy glide over sweeping mountain ranges",
   },
 ] as const;
 
@@ -208,7 +214,7 @@ export function ActivitiesExperience() {
   const [selectedCategory, setSelectedCategory] =
     useState<ActivityCategory>("All");
   const [activeReel, setActiveReel] =
-    useState<(typeof ADVENTURE_REELS)[number]["id"]>("mountain-air");
+    useState<(typeof ADVENTURE_REELS)[number]["id"]>("paragliding-coast");
 
   const filtered = useMemo(() => {
     if (selectedCategory === "All") return ACTIVITIES;
@@ -219,11 +225,11 @@ export function ActivitiesExperience() {
     ADVENTURE_REELS.find((r) => r.id === activeReel) || ADVENTURE_REELS[0];
 
   return (
-    <div className="min-h-screen bg-[#faf8f4] text-[#141b2d] pt-24 lg:pt-28 pb-28">
+    <div className="min-h-screen bg-[#faf8f4] text-[#141b2d] pt-20 lg:pt-24 pb-28">
       {/* Full-Width Autoplay Adventure Video Hero */}
-      <section className="relative min-h-[72vh] w-full overflow-hidden flex items-end bg-[#141b2d] text-white border-b border-[#b08d57]/30 py-14 sm:py-20">
+      <section className="relative min-h-[56vh] lg:min-h-[66vh] w-full overflow-hidden flex items-end bg-[#141b2d] text-white border-b border-[#b08d57]/30 pt-12 pb-12 sm:pt-20 sm:pb-16">
         <video
-          src="/videos/hero-alps.mp4"
+          src="/videos/adventure-skydiving.mp4"
           autoPlay
           muted
           loop
@@ -241,7 +247,7 @@ export function ActivitiesExperience() {
             <Compass className="w-3.5 h-3.5" />
             <span>Outdoor &amp; Leisure Desk</span>
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-white leading-[1.08] max-w-3xl mb-4">
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-light text-white leading-[1.08] max-w-3xl mb-4">
             Skydiving, River Rafting &amp; Resort Adventures
           </h1>
           <p className="text-sm sm:text-base text-[#e2e8f0] max-w-2xl leading-relaxed mb-8">

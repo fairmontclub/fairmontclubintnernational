@@ -69,7 +69,7 @@ async function runCronHandler(req: NextRequest) {
     const sender = getMailSender();
     const replyTo = getMailReplyTo();
     const supportEmail =
-      process.env.SMTP_FROM_EMAIL?.trim() || "sales@fairmontclub.com";
+      process.env.SMTP_FROM_EMAIL?.trim() || "info@fairmontclub.com";
 
     const nowMs = Date.now();
     let processed = 0;

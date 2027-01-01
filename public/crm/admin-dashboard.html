@@ -4368,10 +4368,35 @@
     /* ══════════════════════════════════════
        INIT DASHBOARD
     ══════════════════════════════════════ */
+    async function waitForFirebaseAuthReady(timeoutMs = 2500) {
+      try {
+        if (!firebase.apps.length || typeof firebase.auth !== 'function') return null;
+        const auth = firebase.auth();
+        if (auth.currentUser) return auth.currentUser;
+        return await new Promise((resolve) => {
+          let settled = false;
+          const timer = setTimeout(() => {
+            if (!settled) { settled = true; resolve(auth.currentUser || null); }
+          }, timeoutMs);
+          const unsub = auth.onAuthStateChanged((user) => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              try { unsub(); } catch (e) {}
+              resolve(user || null);
+            }
+          });
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
     async function initDashboard() {
       /* Populate nav with admin info */
       const session = AdminAuth.getSession();
       if (!session) return;
+      await waitForFirebaseAuthReady();
 
       const role = (session.role || 'admin').toLowerCase();
       const perms = AdminAuth.getPermissions(role);
@@ -6694,12 +6719,15 @@
       btn.disabled = true; txt.style.opacity = '0.5'; spin.style.display = 'inline-block';
 
       try {
-        /* Sign out any lingering Firebase Auth session FIRST (e.g. leftover from previous signup attempt) */
-        const auth = firebase.apps.length ? firebase.auth() : null;
-        try { await auth.signOut(); } catch (e) { }
+        /* Use an isolated secondary Firebase App so creating a member never logs out the active Admin session */
+        const primaryApp = firebase.app();
+        const memberApp = firebase.apps.find(a => a.name === 'memberSignup')
+          || firebase.initializeApp(primaryApp.options, 'memberSignup');
+        const memberAuth = memberApp.auth();
+        try { await memberAuth.signOut(); } catch (e) { }
 
         /* Create Firebase Auth account for the new member */
-        const cred = await auth.createUserWithEmailAndPassword(email, password);
+        const cred = await memberAuth.createUserWithEmailAndPassword(email, password);
         const fullName = firstName + (lastName ? ' ' + lastName : '');
         await cred.user.updateProfile({ displayName: fullName });
 
@@ -6814,9 +6842,8 @@
 
         await db.collection('users').doc(email).set(userData);
 
-        /* Sign the admin back out of Firebase Auth (since createUser signs them in) */
-        /* We don't want to affect the admin's session */
-        await auth.signOut();
+        /* Sign out only the isolated secondary member-signup instance */
+        try { await memberAuth.signOut(); } catch (e) { }
 
         function renderSignupSuccessCard(mailNoticeText) {
           const cardHtml = `

@@ -176,6 +176,7 @@ function buildPublicVoucherEmailHtml(params: {
   codes: Record<string, string>;
   issueDate: string;
   expiryDate: string;
+  contactEmail: string;
 }): string {
   const rows = params.selectedTypes
     .map((typeKey) => {
@@ -226,7 +227,7 @@ function buildPublicVoucherEmailHtml(params: {
         </div>
 
         <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 14px;">
-          To verify or submit a redemption request anytime, visit <a href="https://fairmontclub.com/vouchers" style="color:#0f6b5e;font-weight:700;">fairmontclub.com/vouchers</a> or reply to <a href="mailto:sales@fairmontclub.com" style="color:#0f6b5e;font-weight:700;">sales@fairmontclub.com</a>.
+          To verify or submit a redemption request anytime, visit <a href="https://fairmontclub.com/vouchers" style="color:#0f6b5e;font-weight:700;">fairmontclub.com/vouchers</a> or reply to <a href="mailto:${escHtml(params.contactEmail)}" style="color:#0f6b5e;font-weight:700;">${escHtml(params.contactEmail)}</a>.
         </p>
 
         <p style="font-size:11px;color:#94a3b8;line-height:1.55;margin:16px 0 0;border-top:1px solid #e6dfd3;padding-top:12px;">
@@ -239,7 +240,7 @@ function buildPublicVoucherEmailHtml(params: {
           <strong>Fairmont Club International</strong><br/>
           (A Unit of Accor Club and Fivestar Alliance Private Limited)<br/>
           LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, UP-201301<br/>
-          sales@fairmontclub.com
+          ${escHtml(params.contactEmail)}
         </p>
       </div>
     </div>
@@ -525,6 +526,7 @@ export async function POST(req: NextRequest) {
             codes,
             issueDate,
             expiryDate,
+            contactEmail: salesCopy,
           }),
         });
         emailSent = true;

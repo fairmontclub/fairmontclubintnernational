@@ -368,7 +368,7 @@
             '<div style="margin-bottom: 8px;"><strong style="color: #0f0f0f;">6. UTILITY CHARGES:</strong> Utility charges are applicable for accommodation of 2 nights (off-peak). Once the accommodation request is confirmed, the utility charges are non-refundable. If any government tax are there in a respective country, the same has to be borne by the recipient of this voucher.</div>' +
             '<div style="margin-bottom: 8px;"><strong style="color: #0f0f0f;">7. GENERAL CONDITIONS:</strong> All accommodations are subject to availability. This Voucher is to be produced to confirm the accommodation and guests are expected to produce the confirmation voucher and a photo identification issued by Govt./State while checking into the resorts. The Management reserves the right to offer alternative accommodation from the one stipulated on the confirmation letter. This voucher is not transferable, cannot be exchanged for cash and if not availed within the stipulated period will lapse.</div>' +
             '<div style="margin-bottom: 8px;"><strong style="color: #0f0f0f;">8. INTRODUCTORY DISCOUNT (SAVINGS COUPON):</strong> An exclusive introductory discount shall be applicable on the first One Time Holiday Package booked through Fairmont Club International (Rs. 10,000 discount on first International One Time Holiday Package, Rs. 5,000 discount on first Domestic One Time Holiday Package). Valid only on first package booking, cannot be clubbed with other offers.</div>' +
-            '<div style="margin-bottom: 8px;"><strong style="color: #0f0f0f;">9. REDEMPTION:</strong> To redeem this voucher, please visit fairmontclub.com/vouchers or email us at sales@fairmontclub.com.</div>' +
+            '<div style="margin-bottom: 8px;"><strong style="color: #0f0f0f;">9. REDEMPTION:</strong> To redeem this voucher, please visit fairmontclub.com/vouchers or email us at info@fairmontclub.com.</div>' +
             '<div style="border-top: 1px solid #e2e8f0; padding-top: 6px; margin-top: 6px; font-weight: bold; color: #0f0f0f;">Note: To redeem these vouchers, active membership with Fairmont Club International is a prerequisite as per our terms and conditions.</div>' +
           '</td>' +
         '</tr>' +
@@ -567,11 +567,11 @@
           '</table>' +
         '</div>' +
         '<p style="font-size: 13px; color: #475569; line-height: 1.6;">📎 <strong>Please download the attached PDF</strong> to view and save your voucher' + (labels.length > 1 ? 's' : '') + '.</p>' +
-        '<p style="font-size: 12px; color: #64748b; line-height: 1.6; margin-top: 16px;">To verify or redeem online, visit <a href="https://fairmontclub.com/vouchers" style="color: #0f6b5e; font-weight: 600;">fairmontclub.com/vouchers</a> or email us at <a href="mailto:sales@fairmontclub.com" style="color: #0f6b5e; font-weight: 600;">sales@fairmontclub.com</a>.</p>' +
+        '<p style="font-size: 12px; color: #64748b; line-height: 1.6; margin-top: 16px;">To verify or redeem online, visit <a href="https://fairmontclub.com/vouchers" style="color: #0f6b5e; font-weight: 600;">fairmontclub.com/vouchers</a> or email us at <a href="mailto:info@fairmontclub.com" style="color: #0f6b5e; font-weight: 600;">info@fairmontclub.com</a>.</p>' +
         '<p style="font-size: 11px; color: #94a3b8; margin-top: 20px; line-height: 1.5;">Terms and conditions apply. To redeem these vouchers, active membership with Fairmont Club International is a prerequisite as per our terms and conditions.</p>' +
       '</div>' +
       '<div style="background: #faf8f4; padding: 16px 24px; text-align: center; border-top: 1px solid #e6dfd3;">' +
-        '<p style="font-size: 12px; color: #64748b; margin: 0;">Thanks &amp; Regards,<br><strong style="color:#141b2d;">Fairmont Club International</strong><br>(A Unit of Accor Club and Fivestar Alliance Private Limited)<br>LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301<br>sales@fairmontclub.com</p>' +
+        '<p style="font-size: 12px; color: #64748b; margin: 0;">Thanks &amp; Regards,<br><strong style="color:#141b2d;">Fairmont Club International</strong><br>(A Unit of Accor Club and Fivestar Alliance Private Limited)<br>LG01, Lower Ground Floor, Triangles Business Park, Plot No. D-233, Sector-63, Noida, Gautam Buddh Nagar, UP-201301<br>info@fairmontclub.com</p>' +
       '</div>' +
     '</div>';
   }
