@@ -137,22 +137,31 @@ export function Footer() {
 
         {/* Bottom Legal & Copyright Strip */}
         <div className="border-t border-white/20 pt-7 flex flex-col gap-4 text-[11px] text-white/75">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <Link href="/stays" className="hover:text-white transition-colors">
-              Privacy Policy
-            </Link>
-            <span>•</span>
-            <Link href="/stays" className="hover:text-white transition-colors">
-              Cookie Policy
-            </Link>
-            <span>•</span>
-            <Link href="/membership" className="hover:text-white transition-colors">
-              Terms &amp; Conditions
-            </Link>
-            <span>•</span>
-            <Link href="/stays" className="hover:text-white transition-colors">
-              Accessibility Policy
-            </Link>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <Link href="/stays" className="hover:text-white transition-colors">
+                Privacy Policy
+              </Link>
+              <span>•</span>
+              <Link href="/stays" className="hover:text-white transition-colors">
+                Cookie Policy
+              </Link>
+              <span>•</span>
+              <Link href="/membership" className="hover:text-white transition-colors">
+                Terms &amp; Conditions
+              </Link>
+              <span>•</span>
+              <Link href="/stays" className="hover:text-white transition-colors">
+                Accessibility Policy
+              </Link>
+            </div>
+
+            <a
+              href="/admin-login"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-white/85 hover:bg-white hover:text-black transition-colors"
+            >
+              Staff Login
+            </a>
           </div>
 
           <p className="text-white/65 text-[11px]">

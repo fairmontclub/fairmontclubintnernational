@@ -2768,6 +2768,7 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
               <Link href="/stays">Privacy Notice</Link>
               <Link href="/stays">Terms of Use</Link>
               <Link href="/stays">Concierge Policy</Link>
+              <a href="/admin-login">Staff Login</a>
             </nav>
           </div>
         </div>

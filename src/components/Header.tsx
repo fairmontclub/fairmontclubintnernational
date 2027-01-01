@@ -432,13 +432,6 @@ export function Header() {
                   <ArrowRight className="w-3.5 h-3.5 text-[#d6b884]" />
                   <span>Member Login</span>
                 </a>
-                <a
-                  href="/admin-login"
-                  onClick={() => setMenuOpen(false)}
-                  className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0f6b5e] hover:underline"
-                >
-                  Office CRM Login
-                </a>
               </div>
             </div>
 
