@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Compass, Globe, Hotel, MapPin } from "lucide-react";
+import { ResilientImage } from "@/components/ResilientImage";
 import { PROPERTIES } from "@/data/properties";
 import {
   ALL_CATALOG_HOTELS,
@@ -75,9 +76,21 @@ export default async function StaysPage({
 
   return (
     <div className="min-h-screen bg-[#faf8f4] text-[#141b2d] pt-24 lg:pt-28 pb-24">
-      {/* Header Band */}
-      <section className="bg-[#141b2d] text-white border-b border-[#b08d57]/30">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-11 sm:py-14">
+      {/* Header Band with Resort Background Photo */}
+      <section className="relative overflow-hidden bg-[#141b2d] text-white border-b border-[#b08d57]/30">
+        <ResilientImage
+          slot="hero-2"
+          alt="Luxury coastal resort infinity pool and cabanas"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-50"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#0d1322]/92 via-[#141b2d]/80 to-[#141b2d]/62"
+        />
+        <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
           <p className="text-[11px] uppercase tracking-[0.22em] text-[#d6b884] font-semibold mb-2">
             Reservations &amp; Curated Stays
           </p>

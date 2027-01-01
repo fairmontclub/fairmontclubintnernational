@@ -197,6 +197,51 @@ export default function VoyagesPage() {
           </section>
         ))}
       </div>
+
+      {/* Cruise Cabin & Onboard Experience Details */}
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-20">
+        <div className="rounded-2xl border border-[#262626] bg-[#121212] p-8 sm:p-10">
+          <p className="eyebrow text-[#9a8468] mb-2">Onboard Cruise Specifications</p>
+          <h2 className="font-serif text-3xl sm:text-4xl font-light text-white mb-6">
+            Suite Categories, Dining &amp; Embarkation Details
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-xl border border-[#242424] bg-[#0a0a0a] p-6">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#d6b884] mb-2">
+                01 · Suites &amp; Staterooms
+              </p>
+              <h3 className="font-serif text-xl text-white mb-2">
+                Ocean Balcony &amp; Family Cabins
+              </h3>
+              <p className="text-xs sm:text-sm text-[#b5b5b5] leading-relaxed">
+                Panoramic sea-view verandahs, private ocean suites, connecting family staterooms, and dedicated cabin concierge service throughout your sailing.
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#242424] bg-[#0a0a0a] p-6">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#d6b884] mb-2">
+                02 · Culinary &amp; Evening Decks
+              </p>
+              <h3 className="font-serif text-xl text-white mb-2">
+                All-Inclusive Global Dining
+              </h3>
+              <p className="text-xs sm:text-sm text-[#b5b5b5] leading-relaxed">
+                Specialty multi-cuisine oceanfront dining, Indian &amp; Continental curated menus, live acoustic deck lounges, thermal spa suites, and infinity pools.
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#242424] bg-[#0a0a0a] p-6">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#d6b884] mb-2">
+                03 · Shore Excursions
+              </p>
+              <h3 className="font-serif text-xl text-white mb-2">
+                Port Transfers &amp; Guided Walks
+              </h3>
+              <p className="text-xs sm:text-sm text-[#b5b5b5] leading-relaxed">
+                Pre-arranged airport-to-port chauffeur transfers, priority cruise boarding assistance, and guided island &amp; harbour excursions at every port of call.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

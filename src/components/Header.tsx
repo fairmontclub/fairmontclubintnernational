@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { ResilientImage } from "@/components/ResilientImage";
 import {
+  Anchor,
   ArrowRight,
   Building2,
   ChevronDown,
@@ -481,7 +482,7 @@ export function Header() {
                   destinations: <MapPin className="w-4 h-4" />,
                   experiences: <Compass className="w-4 h-4" />,
                   residences: <Building2 className="w-4 h-4" />,
-                  voyages: <Plane className="w-4 h-4" />,
+                  voyages: <Anchor className="w-4 h-4" />,
                   membership: <Sparkles className="w-4 h-4" />,
                   about: <Info className="w-4 h-4" />,
                 };

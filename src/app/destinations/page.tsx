@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ResilientImage";
 import { DestinationsDirectory } from "@/components/destinations/DestinationsDirectory";
 import {
   DOMESTIC_CITY_COUNT,
@@ -67,20 +68,31 @@ export default async function DestinationsPage({
 
           <Link
             href="/international"
-            className="group border border-[#0f0f0f] bg-[#041126] text-white p-8 hover:bg-[#0b2447] transition-colors flex flex-col justify-between"
+            className="group relative overflow-hidden border border-[#0f0f0f] bg-[#041126] text-white p-8 transition-colors flex flex-col justify-between"
           >
-            <div>
-              <p className="eyebrow text-white/70 mb-2">
+            <ResilientImage
+              src="/images/destinations/international-hero.jpg"
+              alt="International Hotels & Resorts"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover opacity-45 transition-transform duration-700 group-hover:scale-105"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#041126]/92 via-[#041126]/75 to-[#041126]/60"
+            />
+            <div className="relative z-10">
+              <p className="eyebrow text-white/80 mb-2">
                 {INTL_HOTEL_COUNT} Hotels · {INTL_COUNTRY_COUNT} Countries · 6 Continents
               </p>
               <h2 className="font-serif text-3xl font-light text-white mb-2">
                 International Hotels &amp; Resorts
               </h2>
-              <p className="text-sm text-white/75 leading-relaxed mb-6">
+              <p className="text-sm text-white/85 leading-relaxed mb-6">
                 Browse all {INTL_HOTEL_COUNT} global resorts and city hotels filtered by continent and country across Asia, Europe, America, Africa, Oceania, and the Middle East.
               </p>
             </div>
-            <span className="btn-luxury-light self-start">
+            <span className="btn-luxury-light self-start relative z-10">
               Browse International Portfolio
             </span>
           </Link>

@@ -16,6 +16,7 @@ import {
   Receipt,
   ShieldCheck,
 } from "lucide-react";
+import { ResilientImage } from "@/components/ResilientImage";
 import { SITE_BRAND } from "@/data/siteConfig";
 
 const PURPOSES = [
@@ -111,17 +112,21 @@ export function PayNowExperience() {
 
   return (
     <div className="min-h-screen bg-[#f2f5f7] text-[#141b2d] pt-24 lg:pt-28 pb-28">
-      {/* Header Banner — Deep Midnight Sapphire & Emerald Teal accent */}
+      {/* Header Banner — Resort Vista Background + Sapphire Overlay */}
       <section className="relative overflow-hidden bg-[#141b2d] text-white border-b border-[#b08d57]/30">
+        <ResilientImage
+          slot="membership-banner"
+          alt="Sunlit luxury resort terrace and infinity pool"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-45"
+        />
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 80% 25%, rgba(15, 107, 94, 0.65), transparent 50%), radial-gradient(circle at 12% 85%, rgba(176, 141, 87, 0.45), transparent 45%)",
-          }}
+          className="absolute inset-0 bg-gradient-to-r from-[#0d1322]/92 via-[#141b2d]/82 to-[#141b2d]/68"
         />
-        <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+        <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-[#b08d57]/20 border border-[#d6b884]/40 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f0dfc2] mb-4">

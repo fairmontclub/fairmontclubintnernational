@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import "./fern-destinations.css";
 import {
+  ALL_CATALOG_HOTELS,
   DOMESTIC_CITIES,
   DOMESTIC_CITY_COUNT,
   getDomesticHotels,
@@ -29,6 +30,7 @@ import {
   INTL_CONTINENTS,
   INTL_COUNTRIES,
   INTL_COUNTRY_COUNT,
+  TOTAL_CATALOG_COUNT,
   type CatalogHotel,
   type HotelScope,
   type IntlContinent,
@@ -67,16 +69,30 @@ function AmenityIcon({ label }: { label: string }) {
 export function HotelsDirectoryExperience({
   scope,
 }: {
-  scope: HotelScope;
+  scope: HotelScope | "all";
 }) {
   const searchParams = useSearchParams();
-  const isDomestic = scope === "domestic";
-  const allHotels = useMemo(
-    () => (isDomestic ? getDomesticHotels() : getInternationalHotels()),
-    [isDomestic]
-  );
+  const isAllMode = scope === "all";
+  const [selectedScope, setSelectedScope] = useState<"all" | HotelScope>(() => {
+    if (!isAllMode) return scope;
+    const urlScope = searchParams.get("scope");
+    return urlScope === "domestic" || urlScope === "international" ? urlScope : "all";
+  });
 
-  const sidebarOptions = isDomestic ? DOMESTIC_CITIES : INTL_COUNTRIES;
+  const isDomestic = isAllMode ? selectedScope === "domestic" : scope === "domestic";
+  const isInternational = isAllMode ? selectedScope === "international" : scope === "international";
+
+  const allHotels = useMemo(() => {
+    if (isDomestic) return getDomesticHotels();
+    if (isInternational) return getInternationalHotels();
+    return ALL_CATALOG_HOTELS;
+  }, [isDomestic, isInternational]);
+
+  const sidebarOptions = useMemo(() => {
+    if (isDomestic) return DOMESTIC_CITIES;
+    if (isInternational) return INTL_COUNTRIES;
+    return Array.from(new Set([...DOMESTIC_CITIES, ...INTL_COUNTRIES]));
+  }, [isDomestic, isInternational]);
 
   // Initialize from URL parameters when present
   const [selectedItems, setSelectedItems] = useState<string[]>(() => {
@@ -126,7 +142,7 @@ export function HotelsDirectoryExperience({
         return false;
       }
       if (selectedItems.length > 0) {
-        const key = isDomestic ? h.city : h.filterCountry;
+        const key = h.scope === "domestic" ? h.city : h.filterCountry;
         if (!selectedItems.includes(key)) return false;
       }
       if (q) {
@@ -139,11 +155,11 @@ export function HotelsDirectoryExperience({
     if (sortBy === "name") {
       list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     } else if (sortBy === "state") {
-      list = [...list].sort((a, b) =>
-        isDomestic
-          ? a.state.localeCompare(b.state) || a.name.localeCompare(b.name)
-          : a.country.localeCompare(b.country) || a.name.localeCompare(b.name)
-      );
+      list = [...list].sort((a, b) => {
+        const aGroup = a.scope === "domestic" ? a.state : a.country;
+        const bGroup = b.scope === "domestic" ? b.state : b.country;
+        return aGroup.localeCompare(bGroup) || a.name.localeCompare(b.name);
+      });
     }
 
     return list;
@@ -165,6 +181,7 @@ export function HotelsDirectoryExperience({
   };
 
   const resetAll = () => {
+    if (isAllMode) setSelectedScope("all");
     setSelectedItems([]);
     setSelectedContinent("All");
     setSearchTerm("");
@@ -179,7 +196,10 @@ export function HotelsDirectoryExperience({
   };
 
   const hasActiveFilters =
-    selectedItems.length > 0 || selectedContinent !== "All" || searchTerm.trim().length > 0;
+    (isAllMode && selectedScope !== "all") ||
+    selectedItems.length > 0 ||
+    selectedContinent !== "All" ||
+    searchTerm.trim().length > 0;
 
   return (
     <div className="fd-scope">
@@ -217,23 +237,35 @@ export function HotelsDirectoryExperience({
               <Link href="/">Home</Link>
               <ChevronRight className="w-3.5 h-3.5 text-white/70 shrink-0" />
               <span style={{ color: "#ffffff" }}>
-                {isDomestic
-                  ? "Domestic Hotels & Resorts"
-                  : "International Hotels & Resorts"}
+                {isAllMode && selectedScope === "all"
+                  ? "Hotels & Resorts"
+                  : isDomestic
+                    ? "Domestic Hotels & Resorts"
+                    : "International Hotels & Resorts"}
               </span>
             </nav>
             <span className="fd-type">
               <span className="fd-type-dot" />
-              {isDomestic ? "Domestic Stays" : "Global Stays"}
+              {isAllMode && selectedScope === "all"
+                ? "Hotels & Suites"
+                : isDomestic
+                  ? "Domestic Stays"
+                  : "Global Stays"}
             </span>
           </div>
 
           <span className="fd-script">
-            {isDomestic ? "Explore India" : "Around the World"}
+            {isAllMode && selectedScope === "all"
+              ? "Welcome Home"
+              : isDomestic
+                ? "Explore India"
+                : "Around the World"}
           </span>
 
           <h1 className="fd-title">
-            {isDomestic ? (
+            {isAllMode && selectedScope === "all" ? (
+              <>Hotels &amp; Resorts</>
+            ) : isDomestic ? (
               <>Domestic Hotels &amp; Resorts</>
             ) : (
               <>International Hotels &amp; Resorts</>
@@ -241,26 +273,38 @@ export function HotelsDirectoryExperience({
           </h1>
 
           <p className="fd-desc">
-            {isDomestic
-              ? `Browse luxury hotels and partner resorts connected to your domestic destinations, city by city across ${DOMESTIC_CITY_COUNT} Indian destinations, with dedicated detail pages for every property.`
-              : `Browse our global partner hotel portfolio across ${INTL_COUNTRY_COUNT} international destinations and 6 continents, each opening into a dedicated gallery and concierge inquiry experience.`}
+            {isAllMode && selectedScope === "all"
+              ? `Browse all ${TOTAL_CATALOG_COUNT} partner hotels and resorts across ${DOMESTIC_CITY_COUNT} Indian cities and ${INTL_COUNTRY_COUNT} international destinations — with dedicated property galleries and concierge booking.`
+              : isDomestic
+                ? `Browse luxury hotels and partner resorts connected to your domestic destinations, city by city across ${DOMESTIC_CITY_COUNT} Indian destinations, with dedicated detail pages for every property.`
+                : `Browse our global partner hotel portfolio across ${INTL_COUNTRY_COUNT} international destinations and 6 continents, each opening into a dedicated gallery and concierge inquiry experience.`}
           </p>
 
           <div className="fd-chips">
-            <span className="fd-chip">
-              {isDomestic ? `${DOMESTIC_CITY_COUNT} Cities` : `${INTL_COUNTRY_COUNT} Countries`}
-            </span>
-            {!isDomestic && <span className="fd-chip">6 Continents</span>}
-            <Link
-              href={isDomestic ? "/international" : "/india"}
-              className="fd-chip hover:bg-white hover:text-[#041126] transition-colors"
-            >
-              <span>
-                {isDomestic
-                  ? "Switch to International →"
-                  : "Switch to Domestic (India) →"}
-              </span>
-            </Link>
+            {isAllMode && selectedScope === "all" ? (
+              <>
+                <span className="fd-chip">{TOTAL_CATALOG_COUNT} Hotels &amp; Resorts</span>
+                <span className="fd-chip">{DOMESTIC_CITY_COUNT} Indian Cities</span>
+                <span className="fd-chip">{INTL_COUNTRY_COUNT} Countries</span>
+              </>
+            ) : (
+              <>
+                <span className="fd-chip">
+                  {isDomestic ? `${DOMESTIC_CITY_COUNT} Cities` : `${INTL_COUNTRY_COUNT} Countries`}
+                </span>
+                {!isDomestic && <span className="fd-chip">6 Continents</span>}
+                <Link
+                  href={isDomestic ? "/international" : "/india"}
+                  className="fd-chip hover:bg-white hover:text-[#041126] transition-colors"
+                >
+                  <span>
+                    {isDomestic
+                      ? "Switch to International →"
+                      : "Switch to Domestic (India) →"}
+                  </span>
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -268,7 +312,24 @@ export function HotelsDirectoryExperience({
       {/* Navy Stats Bar */}
       <div className="fd-sbar">
         <div className="fd-sbar-in">
-          {!isDomestic ? (
+          {isAllMode && selectedScope === "all" ? (
+            <>
+              <div className="fd-sp">
+                <span className="fd-sp-n">{TOTAL_CATALOG_COUNT}</span>
+                <span className="fd-sp-l">Hotels &amp; Resorts</span>
+              </div>
+              <div className="fd-sp-d" />
+              <div className="fd-sp">
+                <span className="fd-sp-n">{DOMESTIC_CITIES.length}</span>
+                <span className="fd-sp-l">Indian Cities</span>
+              </div>
+              <div className="fd-sp-d" />
+              <div className="fd-sp">
+                <span className="fd-sp-n">{INTL_COUNTRIES.length}</span>
+                <span className="fd-sp-l">Countries</span>
+              </div>
+            </>
+          ) : !isDomestic ? (
             <>
               <div className="fd-sp">
                 <span className="fd-sp-n">6</span>
@@ -289,28 +350,59 @@ export function HotelsDirectoryExperience({
         </div>
       </div>
 
-      {/* Continent Pill Strip (International) */}
-      {!isDomestic && (
-        <nav className="fd-cont-bar" aria-label="Filter by continent">
+      {/* Scope / Continent Pill Strip */}
+      {(isAllMode || !isDomestic) && (
+        <nav className="fd-cont-bar" aria-label="Filter hotels by region">
           <div className="fd-cont-inner">
-            {INTL_CONTINENTS.map((cont) => {
-              const active = selectedContinent === cont;
-              return (
-                <button
-                  key={cont}
-                  type="button"
-                  onClick={() => {
-                    setSelectedContinent(cont);
-                    setPage(1);
-                  }}
-                  aria-pressed={active}
-                  className={`fd-cont-pill ${active ? "active" : ""}`}
-                >
-                  <Globe className="w-3.5 h-3.5 shrink-0" />
-                  <span>{CONTINENT_META[cont]}</span>
-                </button>
-              );
-            })}
+            {isAllMode && (
+              <>
+                {(
+                  [
+                    { id: "all", label: "All Hotels & Resorts" },
+                    { id: "domestic", label: "India (Domestic)" },
+                    { id: "international", label: "International" },
+                  ] as const
+                ).map((item) => {
+                  const active = selectedScope === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedScope(item.id);
+                        setSelectedItems([]);
+                        if (item.id === "domestic") setSelectedContinent("All");
+                        setPage(1);
+                      }}
+                      aria-pressed={active}
+                      className={`fd-cont-pill ${active ? "active" : ""}`}
+                    >
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+                {!isDomestic && <span className="mx-1 h-4 w-px bg-gray-300 self-center" aria-hidden="true" />}
+              </>
+            )}
+            {!isDomestic &&
+              INTL_CONTINENTS.map((cont) => {
+                const active = selectedContinent === cont;
+                return (
+                  <button
+                    key={cont}
+                    type="button"
+                    onClick={() => {
+                      setSelectedContinent(cont);
+                      setPage(1);
+                    }}
+                    aria-pressed={active}
+                    className={`fd-cont-pill ${active ? "active" : ""}`}
+                  >
+                    <Globe className="w-3.5 h-3.5 shrink-0" />
+                    <span>{CONTINENT_META[cont]}</span>
+                  </button>
+                );
+              })}
           </div>
         </nav>
       )}
@@ -331,8 +423,13 @@ export function HotelsDirectoryExperience({
           )}
         </button>
         <span className="text-xs font-semibold text-gray-600">
-          {isDomestic ? "Domestic Stays" : "Global Stays"} · Page{" "}
-          <strong className="text-[#041126]">{safePage}</strong> of {totalPages}
+          {isAllMode && selectedScope === "all"
+            ? "Hotels & Resorts"
+            : isDomestic
+              ? "Domestic Stays"
+              : "Global Stays"}{" "}
+          · Page <strong className="text-[#041126]">{safePage}</strong> of{" "}
+          {totalPages}
         </span>
       </div>
 
@@ -418,7 +515,11 @@ export function HotelsDirectoryExperience({
 
               <div>
                 <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#041126] mb-2">
-                  {isDomestic ? "City" : "Country"}
+                  {isAllMode && selectedScope === "all"
+                    ? "City / Country"
+                    : isDomestic
+                      ? "City"
+                      : "Country"}
                 </p>
                 <ul className="fd-city-list max-h-[340px]">
                   {sidebarOptions.map((opt) => (
@@ -519,7 +620,7 @@ export function HotelsDirectoryExperience({
                 <div className="fd-s-head">
                   <div className="fd-s-head-left">
                     <MapPin className="w-3.5 h-3.5 text-white" />
-                    <h3>{isDomestic ? "City" : "Country"}</h3>
+                    <h3>{isAllMode && selectedScope === "all" ? "City / Country" : isDomestic ? "City" : "Country"}</h3>
                   </div>
                 </div>
                 <div className="fd-s-body">
@@ -564,7 +665,11 @@ export function HotelsDirectoryExperience({
                   Page <strong>{safePage}</strong> of{" "}
                   <strong>{totalPages}</strong> &nbsp;·&nbsp;{" "}
                   <span>
-                    {isDomestic ? "Domestic Collection" : "Global Collection"}
+                    {isAllMode && selectedScope === "all"
+                      ? "All Hotels & Resorts"
+                      : isDomestic
+                        ? "Domestic Collection"
+                        : "Global Collection"}
                   </span>
                 </div>
 
@@ -581,7 +686,11 @@ export function HotelsDirectoryExperience({
                     <option value="default">Latest</option>
                     <option value="name">Name A–Z</option>
                     <option value="state">
-                      {isDomestic ? "By State" : "By Country"}
+                      {isAllMode && selectedScope === "all"
+                        ? "By State / Country"
+                        : isDomestic
+                          ? "By State"
+                          : "By Country"}
                     </option>
                   </select>
                 </div>
@@ -686,7 +795,7 @@ export function HotelsDirectoryExperience({
                               img.src = "/images/dest-udaipur.jpg";
                             }}
                           />
-                          {!isDomestic && (
+                          {hotel.scope === "international" && hotel.continent && (
                             <span className="fd-card-cont">
                               <Globe className="w-3 h-3" />
                               {hotel.continent}

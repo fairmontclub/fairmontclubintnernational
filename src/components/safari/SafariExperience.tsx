@@ -2725,7 +2725,7 @@ export function SafariExperience({ initialData }: { initialData: SafariDataset }
                   <Link href="/residences">Resorts &amp; Properties</Link>
                 </li>
                 <li>
-                  <Link href="/voyages">Cruises &amp; Private Air</Link>
+                  <Link href="/voyages">Luxury Cruises</Link>
                 </li>
                 <li>
                   <Link href="/membership">Holiday Membership</Link>

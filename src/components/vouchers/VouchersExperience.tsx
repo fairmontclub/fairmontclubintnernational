@@ -19,6 +19,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { ResilientImage } from "@/components/ResilientImage";
 import { SITE_BRAND } from "@/data/siteConfig";
 
 interface VoucherLookupItem {
@@ -504,17 +505,21 @@ export function VouchersExperience() {
 
   return (
     <div className="min-h-screen bg-[#faf8f4] text-[#141b2d] pt-24 lg:pt-28 pb-28">
-      {/* Top Sapphire / Slate Banner — visually distinct from monochrome homepage */}
+      {/* Top Sapphire / Slate Banner with Twilight Ocean Resort Photo */}
       <section className="relative overflow-hidden bg-[#141b2d] text-[#faf8f4] border-b border-[#b08d57]/30">
+        <ResilientImage
+          slot="membership-hero"
+          alt="Twilight oceanfront resort vista"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-48"
+        />
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 18% 20%, rgba(15, 107, 94, 0.55), transparent 48%), radial-gradient(circle at 82% 80%, rgba(176, 141, 87, 0.45), transparent 45%)",
-          }}
+          className="absolute inset-0 bg-gradient-to-r from-[#0d1322]/92 via-[#141b2d]/80 to-[#141b2d]/68"
         />
-        <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+        <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#0f6b5e]/30 border border-[#45b8a7]/35 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8be0d2] mb-4">

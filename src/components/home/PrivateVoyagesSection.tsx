@@ -62,13 +62,26 @@ export function PrivateVoyagesSection() {
         {/* Active Voyage Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-14 items-center">
           <div className="lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden bg-[#171717]">
-            <ResilientImage
-              src={current.image}
-              alt={current.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              className="object-cover transition-opacity duration-700"
-            />
+            {current.video ? (
+              <video
+                src={current.video}
+                poster={current.image}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <ResilientImage
+                src={current.image}
+                alt={current.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover transition-opacity duration-700"
+              />
+            )}
           </div>
 
           <div className="lg:col-span-5">

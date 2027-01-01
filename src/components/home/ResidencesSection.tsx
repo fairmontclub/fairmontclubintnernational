@@ -99,7 +99,7 @@ const COLLECTIONS: TabCollection[] = [
     slides: [
       {
         title: "Mediterranean & Fjord Cruises",
-        slot: "res-voyage-1",
+        slot: "voyage-cruise-ship",
         href: "/voyages#ocean-cruises",
         cta: "View Cruises",
       },
@@ -110,10 +110,10 @@ const COLLECTIONS: TabCollection[] = [
         cta: "View Itineraries",
       },
       {
-        title: "Serengeti Safari Horizons",
-        slot: "res-voyage-3",
-        href: "/safari",
-        cta: "View Safari",
+        title: "Indian Ocean Sunset Deck Sailings",
+        slot: "header-featured-2",
+        href: "/voyages#ocean-cruises",
+        cta: "Explore Sailings",
       },
     ],
   },

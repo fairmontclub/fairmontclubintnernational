@@ -26,7 +26,7 @@ const BENTO_TILES: BentoTile[] = [
     id: "suites",
     eyebrow: "Hotels & Suites",
     title: "Welcome Home",
-    href: "/destinations/paris-vendome",
+    href: "/hotels",
     image: getUnsplashAsset("bento-suites").url,
     slot: "bento-suites",
     span: "lg:col-span-4 min-h-[280px] lg:min-h-[288px]",
